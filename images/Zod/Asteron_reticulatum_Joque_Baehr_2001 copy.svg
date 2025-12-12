@@ -1,0 +1,154 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+
+
+<svg
+width="500mm"
+height="500mm"
+viewBox="0 0 500 500"
+version="1.1"
+id="svg1"
+xml:space="preserve"
+xmlns:xlink="http://www.w3.org/1999/xlink"
+xmlns="http://www.w3.org/2000/svg"
+xmlns:svg="http://www.w3.org/2000/svg" style="width:100%; height:100%; background-color:white">
+
+<defs id="defs1">
+  <symbol width="400" height="505" viewBox="0 0 400 505" preserveAspectRatio="none" id="image_link"><image x="0" y="0" preserveAspectRatio="none" href="habronestes_hunti_cwpaine_ALA.webp">
+  </image>
+  </symbol>
+  <style>
+  #bye_box * {animation: 10000ms linear infinite normal both running;offset-rotate:0deg}
+
+  #bye_box:hover * {animation-play-state:paused}
+
+  @keyframes keyfranimation{0%{opacity:1}10%{opacity:0}50%{opacity:0}59.83%,100%{opacity:1}}
+
+  #text2{
+  font-size:53.3333px;line-height:1.2;font-family:'Blackadder ITC';-inkscape-font-specification:'Blackadder ITC';text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect2);display:inline;fill:#483737;stroke-width:7.55906;stroke-linecap:round;stroke-linejoin:round
+  }
+  #text4{
+    font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:53.3333px;line-height:1.2;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect4);display:inline;fill:#2b2200;stroke-width:7.55906;stroke-linecap:round;stroke-linejoin:round
+  }
+  </style>
+
+  <rect
+  x="606.12401" y="1219.5728" width="192.27499" height="78.741185" id="rect6"/>
+  <rect
+  x="499.91497" y="1045.6097" width="578.65615" height="168.46951" id="rect4"/>
+  
+  <rect x="234.39236" y="880.80256" width="1265.3525" height="223.40522" id="rect2" />
+  
+  <filter
+    style="color-interpolation-filters:sRGB;"
+    id="filter2"
+    x="-0.038641994"
+    y="-0.20639729"
+    width="1.0680835"
+    height="1.4772937"><feFlood
+    result="flood"
+    in="SourceGraphic"
+    flood-opacity="0.850980"
+    flood-color="rgb(0,0,0)"
+    id="feFlood1" /><feGaussianBlur
+    result="blur"
+    in="SourceGraphic"
+    stdDeviation="4.000000"
+    id="feGaussianBlur1" /><feOffset
+    result="offset"
+    in="blur"
+    dx="-3.000000"
+    dy="3.000000"
+    id="feOffset1" /><feComposite
+    result="comp1"
+    operator="in"
+    in="flood"
+    in2="offset"
+    id="feComposite1" /><feComposite
+    result="comp2"
+    operator="over"
+    in="SourceGraphic"
+    in2="comp1"
+    id="feComposite2" /></filter><filter
+    style="color-interpolation-filters:sRGB;"
+    id="filter4"
+    x="-0.13134375"
+    y="-0.29573343"
+    width="1.2314152"
+    height="1.6838836"><feFlood
+    result="flood"
+    in="SourceGraphic"
+    flood-opacity="0.850980"
+    flood-color="rgb(0,0,0)"
+    id="feFlood3" /><feGaussianBlur
+    result="blur"
+    in="SourceGraphic"
+    stdDeviation="4.000000"
+    id="feGaussianBlur3" /><feOffset
+    result="offset"
+    in="blur"
+    dx="-3.000000"
+    dy="3.000000"
+    id="feOffset3" /><feComposite
+    result="comp1"
+    operator="in"
+    in="flood"
+    in2="offset"
+    id="feComposite3" /><feComposite
+    result="comp2"
+    operator="over"
+    in="SourceGraphic"
+    in2="comp1"
+    id="feComposite4" /></filter><filter
+    style="color-interpolation-filters:sRGB;"
+    id="filter7"
+    x="-0.19407509"
+    y="-0.2573265"
+    width="1.3419418"
+    height="1.5950675"><feFlood
+    result="flood"
+    in="SourceGraphic"
+    flood-opacity="0.850980"
+    flood-color="rgb(0,0,0)"
+    id="feFlood6" /><feGaussianBlur
+    result="blur"
+    in="SourceGraphic"
+    stdDeviation="4.000000"
+    id="feGaussianBlur6" /><feOffset
+    result="offset"
+    in="blur"
+    dx="-3.000000"
+    dy="3.000000"
+    id="feOffset6" /><feComposite
+    result="comp1"
+    operator="in"
+    in="flood"
+    in2="offset"
+    id="feComposite6" /><feComposite
+    result="comp2"
+    operator="over"
+    in="SourceGraphic"
+    in2="comp1"
+    id="feComposite7" />
+    
+  </filter>
+
+
+</defs>
+
+<image width="499.55222" height="501.4902"
+preserveAspectRatio="none" style="image-rendering:optimizeQuality" xlink:href="Habronestes_hunti_teaa981_iNat_Baehr_2003.webp" id="image1" x="0.1454138" y="-1.5935313" />
+
+<g id="bye_box">
+
+<use href="#image_link" width="446" height="505" style="animation-name: keyfranimation;"></use>
+</g>
+<g>
+
+
+
+
+
+
+
+</g>
+</svg>

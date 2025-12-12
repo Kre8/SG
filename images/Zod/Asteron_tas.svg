@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+
+<svg
+   width="500mm"
+   height="500mm"
+   viewBox="0 0 500 500"
+   version="1.1"
+   id="svg1"
+   xml:space="preserve"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg" style="width:100%; height:100%; background-color:white"><defs
+     id="defs1"><rect
+       x="1106.039"
+       y="1034.6225"
+       width="736.13852"
+       height="89.728327"
+       id="rect5" /><rect
+       x="1128.0133"
+       y="710.50186"
+       width="712.33305"
+       height="93.390708"
+       id="rect4" /><rect
+       x="1199.4297"
+       y="849.67232"
+       width="737.96972"
+       height="252.70427"
+       id="rect3" /><filter
+       style="color-interpolation-filters:sRGB;"
+       id="filter3"
+       x="-0.060890915"
+       y="-0.086485731"
+       width="1.107284"
+       height="1.1999983"><feFlood
+         result="flood"
+         in="SourceGraphic"
+         flood-opacity="0.850980"
+         flood-color="rgb(0,0,0)"
+         id="feFlood2" /><feGaussianBlur
+         result="blur"
+         in="SourceGraphic"
+         stdDeviation="4.000000"
+         id="feGaussianBlur2" /><feOffset
+         result="offset"
+         in="blur"
+         dx="-3.000000"
+         dy="3.000000"
+         id="feOffset2" /><feComposite
+         result="comp1"
+         operator="in"
+         in="flood"
+         in2="offset"
+         id="feComposite2" /><feComposite
+         result="comp2"
+         operator="over"
+         in="SourceGraphic"
+         in2="comp1"
+         id="feComposite3" /></filter></defs><g
+     id="layer1"><image
+       width="500.28201"
+       height="503.50726"
+       preserveAspectRatio="none"
+       style="image-rendering:optimizeQuality"
+       xlink:href="Asteron_tas.webp"
+       id="image1"
+       x="-1.1486233"
+       y="-1.5311353" />
+       <text class="eaf-cc1b-0" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:15px;line-height:1.2;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect4);display:inline;fill:#000000;stroke-width:7.55906;stroke-linecap:round;stroke-linejoin:round"><tspan
+         x="240"
+         y="423.4105"
+         id="tspan1"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjcSt8y7iwYviq168HPIK747dXRWpcp_ZKs4KUPL4Fp2OXYH4peY9P1YIgso26E4_JvQyVFECMccYkbm2aWm5CrCwzwtp5LC8ymS4gi8rJ6aAiEZO20FKhQgf-GEYVXGAifcLnIV5PZXF1jGGZSbKAeMKIQ_pK0kRfuE4RDRD8C56sJkugk57EXCYvEtS0/s500/Asteron_tas.jpg" target="_new">🔍</a></tspan></text>
+       <path
+       id="rect1"
+       style="fill:#ececec;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:url(#filter3)"
+       d="M 296.4093 188.42726 C 290.8693 188.42726 286.40939 192.88716 286.40939 198.42716 L 286.40939 289.42781 C 286.40939 294.96781 290.8693 299.42823 296.4093 299.42823 L 483.33691 299.42823 C 488.87691 299.42823 493.33681 294.96781 493.33681 289.42781 L 493.33681 198.42716 C 493.33681 192.88716 488.87691 188.42726 483.33691 188.42726 L 296.4093 188.42726 z M 301.53663 234.55829 A 7.5370893 7.7134285 0 0 1 309.07364 242.27152 A 7.5370893 7.7134285 0 0 1 301.53663 249.98526 A 7.5370893 7.7134285 0 0 1 293.99963 242.27152 A 7.5370893 7.7134285 0 0 1 301.53663 234.55829 z " /><text
+       xml:space="preserve"
+       transform="matrix(0.2590325,0,0,0.26458333,-7.761134,-12.559205)"
+       id="text3"
+       style="font-size:53.3333px;line-height:1.2;font-family:'Blackadder ITC';-inkscape-font-specification:'Blackadder ITC';text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect3);fill:#483737;stroke-width:7.55906;stroke-linecap:round;stroke-linejoin:round"><tspan
+         x="1218.0038"
+         y="892.27964"
+         id="tspan1">Revisions of Genera in the Asteron-</tspan><tspan
+         x="1254.1549"
+         y="956.27958"
+         id="tspan2">complex (Araneae: Zodariidae). </tspan><tspan
+         x="1219.9028"
+         y="1020.2795"
+         id="tspan6">Asteron Jocqué and the New Genus </tspan><tspan
+         x="1439.8844"
+         y="1084.2795"
+         id="tspan7">Pseudasteron</tspan></text><text
+       xml:space="preserve"
+       transform="matrix(0.27740182,0,0,0.36276225,-18.975206,-70.529843)"
+       id="text4"
+       style="text-decoration:underline;stroke-linejoin:round;stroke-linecap:round;stroke-width:7.55906;fill:#483737;shape-inside:url(#rect4);white-space:pre;direction:ltr;writing-mode:lr-tb;word-spacing:0px;letter-spacing:1.7px;text-align:center;-inkscape-font-specification:'Arial Bold';font-family:Arial;line-height:1.2;font-size:53.3333px;font-stretch:normal;font-weight:bold;font-variant:normal;font-style:normal"><a href="https://journals.australian.museum/media/Uploads/Journals/17905/1321_complete.pdf" target="_new"><tspan
+         x="1214.808"
+         y="757.20883"
+         id="tspan8">Joque &amp; Baehr 2001</tspan></a></text>
+         <text
+       xml:space="preserve"
+       transform="matrix(0.26458333,0,0,0.26458333,3.8760196,3.8760196)"
+       id="text5"
+       style="text-decoration:underline;stroke-linejoin:round;stroke-linecap:round;stroke-width:7.55906;fill:#483737;shape-inside:url(#rect5);white-space:pre;direction:ltr;writing-mode:lr-tb;word-spacing:0px;letter-spacing:1.7px;text-align:center;-inkscape-font-specification:'Arial Bold';font-family:Arial;line-height:1.2;font-size:53.3333px;font-stretch:normal;font-weight:bold;font-variant:normal;font-style:normal"><tspan
+         x="1243.4288"
+         y="1081.3299"
+         id="tspan10"><a href="https://images.ala.org.au/store/3/4/5/1/9e579682-f8f8-40aa-87b2-e0c160551543/original" target="_new"><tspan
+           style="font-weight:normal;-inkscape-font-specification:Arial"
+           id="tspan9">Photos: Baehr _ALA</tspan></a></tspan></text></g></svg>

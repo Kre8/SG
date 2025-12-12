@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider Info</title>
+    <script src="/js/tooltip_dictionary.js"></script>
+    <link href="/css/jquery.magnify.css" rel="stylesheet">
+    <link href="/css/PDF_style.css" rel="stylesheet">
+    <style>
+        .tooltip-word{
+        color:rgb(97, 97, 97);
+        z-index: 1 !important;
+        cursor: pointer;
+        pointer-events: all;
+        z-index: 999999999999999999999999999!important;
+        
+        }
+        .tooltip-word span{
+        color:rgb(40, 40, 139);
+        z-index: 999999999999999999999999999999999999999999999999999999999 !important;
+        background-color: white;
+        cursor: pointer;
+        position:absolute !important;
+        font-size: 16px;
+        border-radius:20px;
+        height:fit-content;
+        z-index: 999999999999999999999999999!important;
+        padding:10px;
+        margin-left:-70px;
+        box-shadow: 2px 5px 6px rgba(0, 0, 0, 0.505);
+        margin-top:-60px;
+        
+        }
+        
+        .tooltip-text{
+        z-index: 1;
+        cursor: pointer;
+        pointer-events: none;
+        color:rgb(189, 88, 21);
+        font-size: 16px;
+        text-align: left;
+        }
+        
+        .tooltip-text span{
+        z-index: 999999999999999999999999999!important;
+        cursor: pointer;
+        pointer-events: none;
+        
+        }
+        
+                body::-webkit-scrollbar {
+        width: 0.01px;
+        pointer-events: none;
+        background-color: transparent;
+        display:none;
+        height:0.001px;
+        --scrollbarBG: #cfd8dc00;
+        --thumbBG: #90a4ae00;
+        opacity:0;
+        background-color: #00000000;
+        }
+        body::-webkit-scrollbar-track {
+        width: 0.01px;
+        pointer-events: none;
+        background-color: transparent;
+        display:none;
+        height:0.001px;
+        --scrollbarBG: #cfd8dc00;
+        --thumbBG: #90a4ae00;
+        opacity:0;
+        background-color: #00000000;
+        }
+        body::-webkit-scrollbar-track-piece {
+        width: 0.01px;
+        pointer-events: none;
+        background-color: transparent;
+        display:none;
+        height:0.001px;
+        --scrollbarBG: #cfd8dc00;
+        --thumbBG: #90a4ae00;
+        opacity:0;
+        background-color: #00000000;
+        }
+            body{
+            height:100vh;
+            width:100vw;
+            padding:0vw;
+            background-color: rgba(255, 244, 208, 0);
+            color:rgb(0, 0, 0);
+           
+            }
+     
+        .header1{
+            width:48%;
+            float:left;
+            text-align: center;
+            padding-right:2px;
+            background-color: rgb(255, 255, 255);
+        
+            
+        }
+        .header2{
+            width:48%;
+            float:right;
+            border:1px solid black;
+            box-shadow: -1px 4px 12px black;
+            background-color: white;
+        }
+        .mask{
+            width:100%;
+            height:300px;
+            overflow: hidden;
+            background-color: white;
+        }
+        
+        
+        .headers{
+            height:320px;
+            width:100%;
+            border-bottom: 2px solid black;
+            position: relative;
+        }
+        .poster3{
+            position:absolute;
+            width:102%;
+            margin-left:-1%;
+            margin-top:-1vh;
+            height:700vh;
+            background: linear-gradient(90deg, rgba(222, 222, 222, 0.32) 0%, rgba(255, 250, 241, 0.53) 11%, rgba(255,250,239,1) 32%, rgba(67, 67, 67, 0.345) 50%, rgba(45, 34, 3, 0.24) 50%, rgba(255,255,255,1) 73%, rgba(254, 254, 253, 0.333) 90%, rgba(245, 238, 225, 0.279) 100%);z-index: -1 !important;opacity:1
+        }
+        .poster4{
+            position:absolute;
+            width:102%;
+            margin-top:-1vh;
+            margin-left:-1%;
+            height:700vh;
+          z-index: -2 !important;
+        }
+        .main_text p{
+            width:80% !important;
+            margin-left: 10%;
+            display:inline-block;
+           
+         
+        }
+        .red{
+            color:red;
+            display:inline;
+        }
+        .p_alt{
+         
+            width:80% !important;
+            margin-left: 10%;
+            display:inline-block;
+           
+         
+        
+        }
+            </style>
+</head>
+<body>
+
+    <p class="get_family">022991</p>
+    <p class="get_genus">022991</p>
+    <p class="get_species">005469</p>
+    <p class="get_fam_gen_spec">005471</p>
+    <p class="get_gen_spec">022991</p>
+
+    <script>
+        async function fetchSpiderData(speciesNumber) {
+            const url = `https://cors-anywhere.herokuapp.com/https://wsc.nmbe.ch/api/lsid/urn:lsid:nmbe.ch:spidersp:022991?apiKey=78dc74b032cc45e676c6979b31026a99wohSXylni4`;
+fetch(url)
+  .then(response => response.json())
+  .then(data => console.log(data))
+  .catch(error => console.error(error));
+
+            try {
+                const response = await fetch(url);
+                if (!response.ok) throw new Error("Network response was not ok");
+
+                const data = await response.json();
+                const taxon = data.taxon;
+
+                return {
+                    family: taxon.family,
+                    genus: taxon.genus,
+                    species: taxon.species
+                };
+            } catch (error) {
+                console.error(`Error fetching data for species ${speciesNumber}:`, error);
+                return null;
+            }
+        }
+
+        async function updateSpiderData() {
+            // Get all elements with dynamic spider numbers
+            const elements = document.querySelectorAll("p");
+
+            // Create a mapping of species numbers to their elements
+            const speciesMap = {};
+
+            elements.forEach(el => {
+                const speciesNumber = el.textContent.trim();
+                if (!speciesMap[speciesNumber]) {
+                    speciesMap[speciesNumber] = [];
+                }
+                speciesMap[speciesNumber].push(el);
+            });
+
+            // Fetch data for each unique species number
+            for (const speciesNumber in speciesMap) {
+                const spiderData = await fetchSpiderData(speciesNumber);
+                if (!spiderData) continue;
+
+                speciesMap[speciesNumber].forEach(el => {
+                    if (el.classList.contains("get_family")) {
+                        el.textContent = spiderData.family;
+                    } else if (el.classList.contains("get_genus")) {
+                        el.textContent = spiderData.genus;
+                    } else if (el.classList.contains("get_species")) {
+                        el.textContent = spiderData.species;
+                    } else if (el.classList.contains("get_fam_gen_spec")) {
+                        el.textContent = `${spiderData.family} ${spiderData.genus} ${spiderData.species}`;
+                    } else if (el.classList.contains("get_gen_spec")) {
+                        el.textContent = `${spiderData.genus} ${spiderData.species}`;
+                    }
+                });
+            }
+        }
+
+        // Run the function when the page loads
+        updateSpiderData();
+    </script>
+
+</body>
+</html>

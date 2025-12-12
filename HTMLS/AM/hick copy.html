@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" ><head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <title>Oztira</title>
+    <script src="/js/tooltip_dictionary.js"></script>
+    <link href="/css/jquery.magnify.css" rel="stylesheet">
+    <link href="/css/PDF_style.css" rel="stylesheet">
+    <style>
+        .tooltip-word{
+        color:rgb(97, 97, 97);
+        z-index: 1 !important;
+        cursor: pointer;
+        pointer-events: all;
+        z-index: 999999999999999999999999999!important;
+        
+        }
+        .tooltip-word span{
+        color:rgb(40, 40, 139);
+        z-index: 999999999999999999999999999999999999999999999999999999999 !important;
+        background-color: white;
+        cursor: pointer;
+        position:absolute !important;
+        font-size: 16px;
+        border-radius:20px;
+        height:fit-content;
+        z-index: 999999999999999999999999999!important;
+        padding:10px;
+        margin-left:-70px;
+        box-shadow: 2px 5px 6px rgba(0, 0, 0, 0.505);
+        margin-top:-60px;
+        
+        }
+        
+        .tooltip-text{
+        z-index: 1;
+        cursor: pointer;
+        pointer-events: none;
+        color:rgb(189, 88, 21);
+        font-size: 16px;
+        text-align: left;
+        }
+        
+        .tooltip-text span{
+        z-index: 999999999999999999999999999!important;
+        cursor: pointer;
+        pointer-events: none;
+        
+        }
+        
+                body::-webkit-scrollbar {
+        width: 0.01px;
+        pointer-events: none;
+        background-color: transparent;
+        display:none;
+        height:0.001px;
+        --scrollbarBG: #cfd8dc00;
+        --thumbBG: #90a4ae00;
+        opacity:0;
+        background-color: #00000000;
+        }
+        body::-webkit-scrollbar-track {
+        width: 0.01px;
+        pointer-events: none;
+        background-color: transparent;
+        display:none;
+        height:0.001px;
+        --scrollbarBG: #cfd8dc00;
+        --thumbBG: #90a4ae00;
+        opacity:0;
+        background-color: #00000000;
+        }
+        body::-webkit-scrollbar-track-piece {
+        width: 0.01px;
+        pointer-events: none;
+        background-color: transparent;
+        display:none;
+        height:0.001px;
+        --scrollbarBG: #cfd8dc00;
+        --thumbBG: #90a4ae00;
+        opacity:0;
+        background-color: #00000000;
+        }
+            body{
+            height:100vh;
+            width:100vw;
+            padding:0vw;
+            background-color: rgba(255, 244, 208, 0);
+            color:rgb(0, 0, 0);
+           
+            }
+     
+        .header1{
+            width:48%;
+            float:left;
+            text-align: center;
+            padding-right:2px;
+            background-color: rgb(255, 255, 255);
+        
+            
+        }
+        .header2{
+            width:48%;
+            float:right;
+            border:1px solid black;
+            box-shadow: -1px 4px 12px black;
+            background-color: white;
+        }
+        .mask{
+            width:100%;
+            height:300px;
+            overflow: hidden;
+            background-color: white;
+        }
+        
+        
+        .headers{
+            height:320px;
+            width:100%;
+            border-bottom: 2px solid black;
+            position: relative;
+        }
+        .poster3{
+            position:absolute;
+            width:102%;
+            margin-left:-1%;
+            margin-top:-1vh;
+            height:700vh;
+            background: linear-gradient(90deg, rgba(222, 222, 222, 0.32) 0%, rgba(255, 250, 241, 0.53) 11%, rgba(255,250,239,1) 32%, rgba(67, 67, 67, 0.345) 50%, rgba(45, 34, 3, 0.24) 50%, rgba(255,255,255,1) 73%, rgba(254, 254, 253, 0.333) 90%, rgba(245, 238, 225, 0.279) 100%);z-index: -1 !important;opacity:1
+        }
+        .poster4{
+            position:absolute;
+            width:102%;
+            margin-top:-1vh;
+            margin-left:-1%;
+            height:700vh;
+          z-index: -2 !important;
+        }
+        .main_text p{
+            width:80% !important;
+            margin-left: 10%;
+            display:inline-block;
+           
+         
+        }
+        .red{
+            color:red;
+            display:inline;
+        }
+        .p_alt{
+         
+            width:80% !important;
+            margin-left: 10%;
+            display:inline-block;
+           
+         
+        
+        }
+            </style>
+    </head>
+<body style="padding:1vw;width:96vw;background-color: white;margin-top:1vh; top:2vh;padding-top: 50px;">
+    <div class="headers" style="z-index: 99 !important;">
+        <div class="header1">
+         
+           </div>
+            <p class="get_family">sp:022991</p>
+<p class="get_genus">sp:022991</p>
+<p class="get_species">sp:022991</p>
+<p class="get_fam_gen_spec">sp:022991</p>
+<p class="get_gen_spec">sp:022991</p>
+<p class="get_gen_spec">sp:022991</p>
+<p>
+  
+    Carapace light brown with dark lateral margins. Black radial markings on thorax and a dark medial line from AME to thoracic fovea. Chelicerae, maxillae, labium, sternum and legs light brown. Brown bands on tibiae and metatarsi. Abdomen greyish brown with a dorsal median row of five pairs of cream spots, the hind pair being joined together. Sides and ventral surface of abdomen pale brown.
+    <br><br>
+Shape of carapace oval, widest between second coxae, narrowed in front to about half maximum width. Fovea longitudinal. Ocular area longer than wide in ratio 6:5. Eight eyes in two strongly procurved rows, the hind row longer than front row in ratio 25:13. Ratio of eyes AME: ALE: PME: PLE 1:4:6:6. The procurvature of hind row is so great that PLE are almost in front of PME. Pigmentation of rims surrounding eyes is so extensive that the ocular area is mainly black (fig.23)</p></div>
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+</p>
+
+
+<script>
+  async function fetchTaxonomyData() {
+    const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5ZziHAsffXxHzlL5hDNG6O5pBf3NXItfj7RKM06-LT8XCLB7wjOSpv3YhvSB-Qrtcb_YEDhvjclaE/pub?gid=1793549244&single=true&output=csv";
+    const response = await fetch(csvUrl);
+    const data = await response.text();
+    return parseCSV(data);
+  }
+
+  function parseCSV(data) {
+    const rows = data.split("\n").map(row => row.split(","));
+
+    // Skip the first row (headers) and extract relevant columns
+    const entries = rows.slice(1).map(row => ({
+  family: row[0]?.trim(),
+  genus: row[1]?.trim(),
+  species: row[2]?.trim(),
+  speciesNumber: row[12]?.replace(/sp:/, '').trim().padStart(6, '0'), 
+}));
+    console.log("Extracted Species Numbers:", entries.map(e => `"${e.speciesNumber}"`));
+    console.log("Parsed CSV Entries:", entries); // Debugging log
+    return entries;
+  }
+
+  function updateTaxonomyFields(entries) {
+    document.querySelectorAll("p").forEach(p => {
+      let text = p.innerText.trim();
+      console.log("Processing:", text);
+
+      const match = text.match(/sp:(\d+)/);
+      if (match) {
+        const speciesNum = match[1];
+        const entry = entries.find(e => e.speciesNumber === speciesNum);
+
+        if (entry) {
+          if (p.classList.contains("get_family")) p.innerText = entry.family;
+          if (p.classList.contains("get_genus")) p.innerText = entry.genus;
+          if (p.classList.contains("get_species")) p.innerText = entry.species;
+          if (p.classList.contains("get_fam_gen_spec")) p.innerText = `${entry.family} ${entry.genus} ${entry.species}`;
+          if (p.classList.contains("get_gen_spec")) p.innerText = `${entry.genus} ${entry.species}`;
+        } else {
+          p.innerText = `Unknown Species (${speciesNum})`;
+        }
+        console.log("Checking for species:", speciesNum, "Found:", entry);
+
+      }
+    });
+    
+  }
+
+  async function init() {
+    const entries = await fetchTaxonomyData();
+    updateTaxonomyFields(entries);
+  }
+
+  init();
+</script>
+
+</body>
+
+
+
+<!--
+<script>
+   async function fetchTaxonomyData() {
+            const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vRBKkro9xxjosoUYxLzRgwEo4DXhrvOHsQisMMe2mEZtxLkUWQh3akxALQXreK0LH82BOx8-7JQ2_WA/pub?gid=1026241079&single=true&output=csv";
+            const response = await fetch(csvUrl);
+            const data = await response.text();
+            return parseCSV(data);
+        }
+
+        function parseCSV(data) {
+            const rows = data.split("\n").map(row => row.split(","));
+            const entries = rows.slice(1).map(row => ({
+                family: row[0]?.trim(),
+                genus: row[1]?.trim(),
+                species: row[2]?.trim(),
+                speciesNumber: row[12]?.trim().padStart(6, '0'), // Ensure leading zeros
+                genusNumber: row[13]?.trim().padStart(5, '0'),
+                familyNumber: row[14]?.trim().padStart(4, '0')
+            }));
+
+            console.log("Parsed CSV Entries:", entries); // Debugging log
+            return entries;
+        }
+
+        function updateTaxonomyFields(entries) {
+            document.querySelectorAll("p").forEach(p => {
+                let text = p.innerText;
+
+                console.log("Processing:", text); // Debugging log
+
+                // Replace family numbers
+                text = text.replace(/fam:(\d+)/g, (_, num) => {
+                    num = num.padStart(4, '0'); // Ensure matching format
+                    const match = entries.find(entry => entry.familyNumber === num);
+                    return match ? match.family : `Unknown Family (${num})`;
+                });
+
+                // Replace genus numbers
+                text = text.replace(/gen:(\d+)/g, (_, num) => {
+                    num = num.padStart(5, '0');
+                    const match = entries.find(entry => entry.genusNumber === num);
+                    return match ? match.genus : `Unknown Genus (${num})`;
+                });
+
+                // Replace species numbers
+                text = text.replace(/sp:(\d+)/g, (_, num) => {
+                    num = num.padStart(6, '0');
+                    const match = entries.find(entry => entry.speciesNumber === num);
+                    return match ? match.species : `Unknown Species (${num})`;
+                });
+
+                console.log("Updated:", text); // Debugging log
+                p.innerText = text;
+            });
+        }
+
+        async function init() {
+            const entries = await fetchTaxonomyData();
+            updateTaxonomyFields(entries);
+        }
+
+        init();
+</script>-->
+
+
+</html>

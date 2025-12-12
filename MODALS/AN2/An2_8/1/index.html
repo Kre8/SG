@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<meta charset="UTF-8">
+<title>sp:009118</title>
+<!--Hickmanapis_minuta-->
+<link href="https://kre8.github.io/SpidGuid/MODALS/modal_slider_zoom_pan.css" rel="stylesheet">
+<link href="/CSS/tooltip_modals.css" rel="stylesheet">
+
+<!--
+<link href="/MODALS/modal_slider_zoom_pan.css" rel="stylesheet">-->
+<!--2025 Chenistonia trevallynia-->
+<!--
+<link href="/CSS/rex.css" rel="stylesheet">-->
+<style>
+    .six{
+        font-size: 12px;
+        color:black;
+        text-align: center; 
+        background-color: white;
+    }
+
+    .font-sizer {
+        background-color: white;text-align: left;color:black !important;padding:4vw
+    }
+    @media screen and (min-width: 320px) {
+.font-sizer {
+font-size: calc(14px + 6 * ((100vw - 320px) / 680));
+} 
+
+}
+@media screen and (min-width: 900px) {
+.font-sizer {
+font-size: 16px;
+}
+
+}
+    .zoomtext{
+        margin-top:30px;margin-left:10px; mix-blend-mode:difference;
+    }
+        @media (min-width: 700px) {
+.top-bar{
+    margin-left:1vw
+}
+.slider__slide{
+
+justify-content: left;
+
+
+}
+}
+    @media (min-width: 800px) {
+.top-bar{
+    margin-left:5vw
+}
+}
+@media (min-width: 900px) {
+.top-bar{
+    margin-left:7vw
+}
+}
+@media (min-width: 1000px) {
+.slider__slide{
+margin-left:0vw;
+justify-content: left;
+
+
+}
+.top-bar{
+    margin-left:12vw
+}
+}
+@media (min-width: 1100px) {
+.slider__slide{
+margin-left:1vw
+
+
+}
+.top-bar{
+    margin-left:13vw
+}
+}
+@media (min-width: 1200px) {
+.slider__slide{
+margin-left:0vw
+
+
+}
+
+}
+@media (min-width: 1300px) {
+.slider__slide{
+margin-left:0vw
+
+
+}
+}
+@media (min-width: 1400px) {
+.slider__slide{
+margin-left:0vw
+
+
+}
+}
+@media (min-width: 1500px) {
+.slider__slide{
+margin-left:0vw
+
+
+}
+}
+</style>
+</head>
+<body allow="accelerometer">
+<!--
+<div class="rex"></div>-->
+<div class="container items__inner" id="js-scene">
+<div class="tilt-element">
+<div class="heading" style="margin-top:-0vh;height:fit-content;">
+<p class="get_family" style="display:inline; font-weight: 600;font-style: italic;">sp:009118</p> >
+<p class="get_genus" style="display:inline; font-weight: 600;font-style: italic;">sp:009118</p> >
+<p class="get_species" style="display:inline; font-weight: 600;font-style: italic;">sp:009118</p>
+</div>
+<div class="items">
+
+<!--TOPBAR-->
+
+<div class="top-bar parallax-container" data-depth="-0.17">
+<div class="shiner">
+<div class="wrapwrap">
+<div class="top-bar-shine-wrap" style="z-index: 9999999 !important;width:120vw;height:30vh" >
+<div class="blob blobwhite" ><img src="https://kre8.github.io/SpidGuid//MODALS/images-shared/colours.svg" style="z-index: 9999999 !important"></div>
+</div>
+</div>
+
+
+<!--THUMBWRAP-->
+<div class="Thumbwrap ">
+
+<!--THUMBNAILS-->
+<div class="slider slideshow1-thumbnails">
+<div class="arrow-grid">
+<div class="right-arrow" >
+<img class="right-arrow-image" src="https://kre8.github.io/SpidGuid//MODALS/images-shared/right.svg"></div>
+
+<div class="middle_column"></div>
+
+<div class="left-arrow" style=" width:8vw;position: relative;left:-4.5vw;"> 
+<img class="left-arrow-image" src="https://kre8.github.io/SpidGuid//MODALS/images-shared/left.svg">
+</div>
+</div>
+<div class="slider__slide slider__slide_yellow" > 
+
+<!--1-->
+<div class="thumbnail">
+<img src="1.webp"  onclick="currentSlide(1, 1)" >
+<a class="thumbnumber" onclick="currentSlide(1, 1)" >1</a>
+</div>
+
+<!--2-->
+<div class="thumbnail">
+<img src="2.webp" onclick="currentSlide(2, 1)">
+<a class="thumbnumber" onclick="currentSlide(2, 1)" >2</a>
+</div>
+
+<!--3-->
+<div class="thumbnail">
+<img src="3.webp" onclick="currentSlide(3, 1)" title="Epigyne">
+<a class="thumbnumber" onclick="currentSlide(3, 1)" >3</a>
+</div>
+
+<!--4-->
+<div class="thumbnail">
+<img src="4.webp"  onclick="currentSlide(4, 1)" title="Respiratory system">
+<a class="thumbnumber" onclick="currentSlide(4, 1)" >4</a>
+</div>
+
+<!--5-->
+<div class="thumbnail" title="Palps">
+    <img src="5.webp"  onclick="currentSlide(5, 1)" title="">
+    <a class="thumbnumber" onclick="currentSlide(5, 1)" >5</a>
+    </div>
+    
+<!--6-->
+<div class="thumbnail" title="" style="background-color: white;padding:10px">
+    <div class="six" onclick="currentSlide(6, 1)" title="">Forster & Platnick 1989</div>
+    <a class="thumbnumber" onclick="currentSlide(6, 1)" >6</a>
+    </div>
+    
+<!--7-->
+<div class="thumbnail" title="" style="background-color: white;padding:10px">
+    <div class="six"  onclick="currentSlide(7, 1)" title="">Hickman 1943-44</div>
+    <a class="thumbnumber" onclick="currentSlide(7, 1)" >7</a>
+    </div>
+
+<!--8-->
+<div class="thumbnail">
+    <img src="8.webp"  onclick="currentSlide(8, 1)" title="">
+    <a class="thumbnumber" onclick="currentSlide(8, 1)" >8</a>
+    </div>
+
+</div>
+<div class="slider__slide slider__slide_red">
+</div>
+
+
+
+</div>
+</div>
+
+</div><!--end-topbar--></div>
+
+
+<!--  MAINWINDOW -->
+<div class="mainwindow">
+
+<!-- SLIDESHOW -->
+<div class="slideshow-container2_3 slideshow1" style="margin-top:-1.5vh;margin-left:-10.5vw">
+
+<!--ONE-->
+<div class="splider2_3 fade slideshow1">
+<div class="ad"> 
+<div class="subad2 ">    
+<!--LINKS-->
+<div  class="roundlink parallax-container">
+<div class="flexor">
+<div class="links"></div>
+<div class="links_inner" >
+<ul>
+<li>
+    <a target="_blank" class="whitelink" href="https://archive.org/details/bulletin-american-museum-natural-history-190-001-139/page/88/mode/2up?q=minuta" title="A revision of the temperate South American
+     and Australasian spiders of the family 
+     Anapidae (Araneae, Araneoidea)">Platnick & Forster 1989</a>
+
+
+</li></ul>
+</div>
+</div>
+</div> 
+<!--SLIDE 1-->
+<div class="subad2_child">
+<p title="" class="blacktext">Platnick & Forster<br>1989</p>
+<p class="bottomright">1</p>
+<div class="toggle2">
+<input type='checkbox' value='' id="switch" class="toggle2"><label for="switch" class="zoomlabel"></label>
+</div>
+<div class="zoom_on_off visible" style="display:block;top:0px;opacity: 0.1;filter:blur(52px)">
+
+
+</div>
+<!--IMAGE 1-->
+
+<div class="tile">
+<div class="tilefiles" >
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1202iaB7rglwbHxZVduoq3WnJYcUAnSR_0pryri7j4pU71-xFbZvOTXy5nRPFtWcv_-T6scoOJjiCz5JW4N7FxmA5CceUwvV7fFP_sx8MdzM_RUYVDs9c1vOxNVJkp4Qiv85j0Qw7YV32S6zG7P6ItbgjBQVO8rCW-otVdxms1v390yiKxEyrwv71Mmg/w558-h485/Hickmanapis_minuta_Harvey&Rix_was%20actually%20PlatnickandForster1989.JPG);background-color: #000000;border:none">
+</div>
+</div>
+</div>  
+
+
+</div>
+
+</div>
+</div>
+</div>
+
+<!--TWO-->
+<div class="splider2_3 fade">
+<div class="ad">
+<div class="subad2">
+<!--LINKS-->
+<div  class="roundlink items__layer layer" style="pointer-events: none;overflow: visible;">
+<div class="flexor">
+<div class="links">
+<div class="links_inner" >
+<ul>
+<li title="" >
+    <a target="_blank" class="whitelink" href="https://www.biodiversitylibrary.org/page/64232557#page/207/mode/1up">Hickman 1944 image plate</p></a>
+    <a class="whitelink" href="https://www.biodiversitylibrary.org/page/64232557#page/189/mode/1up" target="_blank" title="On some new Australian Apneumonomorphae 
+    with Notes on their Respiratory System">Hickman 1944 description</a>
+</li></ul>
+</div>
+</div></div>
+</div> 
+<!--SLIDE 2-->
+<div class="subad2_child" style="background-color: black;">
+    <p title="" class="blacktext">Hickman 1944</p><p class="bottomright">2</p>
+<!--ZOOM FEATURE 2-->     
+<div class="toggle2">
+<input type='checkbox' value='' id="switch2" class="toggle2"><label for="switch2" class="zoomlabel">Toggle</label>
+</div>
+<div class="zoom_on_off visible" style="display:block;background-color: aqua;opacity: 0;"></div>
+<!--IMAGE 2-->
+<div class="tile" style="background-color: black;">
+<div class="tilefiles" style="background-color: black;">
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVv_4z39vSMp0UFhOreB8vatW8-CDGuA31tQTrpAw6FWYQxw2wY4tQk4glj8C9T4BbojQWb0qA41Nj6XcqjaNAJifS8W3EkXNKmPpaMYevNvTp6BeFq5lgxnSA_ciFO72xOlMTcsj_whn_QTdDbg65GQpxMeuS8HdoX0mPQt7Sdh8gGzXlL3NpQXaFRFc/s16000/s.JPG
+);border:5vw solid rgb(0, 0, 0);background-color: black;"></div></div>
+</div>
+</div>
+
+</div> </div>
+</div>
+
+<!--THREE-->
+<div class="splider2_3 fade">
+<div class="ad">
+<div class="subad2">
+<!--LINKS 3-->
+<div  class="roundlink items__layer layer" style="pointer-events: none;overflow: visible;">
+<div class="flexor">
+<div class="links">
+<div class="links_inner" >
+<ul style="margin-top:15px">
+<li title="">
+    <a target="_blank" class="whitelink" href="https://archive.org/details/bulletin-american-museum-natural-history-190-001-139/page/88/mode/2up?q=minuta" title="A revision of the temperate South American
+     and Australasian spiders of the family 
+     Anapidae (Araneae, Araneoidea)">Platnick & Forster 1989</a>
+</li></ul></div></div></div></div>     
+<!--SLIDE 3-->
+<div class="subad2_child">
+    <p title="" class="blacktext">Forster & Platnick 1989</p>
+<p class="bottomright">3</p>
+<!--ZOOM FEATURE 3-->        
+<div class="toggle2">
+<input type='checkbox' value='' id="switch3" class="toggle2"><p class="zoomtext">zoom</p><label for="switch3" class="zoomlabel"></label>
+</div>
+<div class="zoom_on_off visible" style="display:block;background-color: aqua;opacity: 0;"></div> 
+<!--IMAGE 3-->
+<div class="tile">
+<div class="tilefiles">
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLV9noEf6oisF6wgS-Px7Sx4eNLPISUgQDML-AYNq_41Bhja9ah2qMFw9t5FyyIpjZvSurcLN3MMKVQELtsw_5KuC_QJ1E_zD9Yt_k2I1HJtWz119hPuDZJU-4Ddb443nQzZRMspno-64tConmN_bGsDbD2tTM8FeDly6VH7QxaUDKXosSaCsgC3VhT3Q/w478-h845/Hickmanapis_minuta_Forster_1989.JPG);background-color:black;"></div></div>
+</div>
+</div>
+
+</div></div>
+</div>
+
+<!--FOUR-->
+<div class="splider2_3 fade">
+<div class="ad">
+<div class="subad2">
+<!--LINKS-->
+<div  class="roundlink items__layer layer" style="pointer-events: none;overflow: visible;">
+<div class="flexor">
+<div class="links">
+<div class="links_inner" >
+<ul style="margin-top:15px">
+<li title=" 
+">
+<a class="whitelink" href="https://archive.org/details/forster-1959/page/324/mode/2up"  target="_blank" title="The Spiders of the Family Symphytognathidae">Forster 1959</a>
+</li></ul></div></div></div></div>   
+<!--SLIDE 4-->    
+<div class="subad2_child">  
+<p title="" class="blacktext">Forster 1959 </p>
+<p class="bottomright">4</p>    
+<!--ZOOM FEATURE 4--> 
+<div class="toggle2">
+<input type='checkbox' value='' id="switch4" class="toggle2"><label for="switch4" class="zoomlabel">Toggle</label>
+</div>
+<div class="zoom_on_off visible" style="display:block;background-color: aqua;opacity: 0;"></div>
+<!--IMAGE 4-->   
+<div class="tile"><p style="color:black;position: absolute;z-index: 99;margin-bottom: 20px !important;margin-top: 63vh;font-size: 12px;background-color: white;padding:3px">In 1959 this species was in the genus Chasmocephalon</p>
+<div class="tilefiles">
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5UCbWBr3ecw0ZjAoVBXcoQuvz9orhg0FlkwDlfhX7O5Qs299kanxpN37fhAOW41vm4Aiw-9qkqK8Zj8b2_n_2C7GBb8dC8ufPWp74NRnzrFBtqPzF3cJMFRFCf9oHxcShBhmNochCP6fHIk93l2D0j3bIVGjqE_xtFHUbmucAx8V6doS5dyhIm58ixhQ/w533-h498/Hickmanapis_minuta_Forster_1959.JPG);"></div></div>
+<p class="bottomblack"></p>
+</div>
+</div>
+
+</div></div>
+</div>
+
+<!--FIVE-->
+<div class="splider2_3 fade">
+<div class="ad"><div class="subad2">
+<!--LINKS 5-->
+<div  class="roundlink" style="pointer-events: none;overflow: visible;">
+<div class="flexor">
+<div class="links"></div>
+<div class="links_inner" >
+<ul style="margin-top:15px">
+<li >
+<a target="_blank" class="whitelink" href="https://archive.org/details/bulletin-american-museum-natural-history-190-001-139/page/88/mode/2up?" title="A revision of the temperate South American
+and Australasian spiders of the family 
+Anapidae (Araneae, Araneoidea)">Platnick & Forster 1989</a>
+</li></ul></div></div></div> 
+<!--SLIDE 5-->        
+<div class="subad2_child"> 
+<p title="" class="blacktext">Platnick & Forster 1989</p>
+<p class="bottomright">5</p>
+<!--ZOOM FEATURE 5-->     
+<div class="toggle2">
+<input type='checkbox' value='' id="switch5" class="toggle2"><label for="switch5" class="zoomlabel">Toggle</label>
+</div>
+<div class="zoom_on_off visible" style="display:block;background-color: aqua;opacity: 0;"></div>  
+<!--IMAGE 5-->   
+<div class="tile">
+<div class="tilefiles">
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjv-MNaH9Cl8_biJkg1vF9CQ7jxooD7uCu9vnyh9vJOVpD5OUPpjedWO-IdBUGc5wInLRM-4mIMrHqNnv88de9gk0q7ABjeNb3ciU-uxBpKAmURyGBTFVO-8cvWh17xBvrEopSts8fVGXpf1poyU7__ajEX8vj9cu4MjsvEALIM2Ek12bXclFBVyoqOabg/w754-h545/Hickamapis_minuta_and_renison_Forster_1989.JPG);"></div></div>
+</div>
+</div></div></div>
+</div>
+        
+<!--SIX-->
+<div class="splider2_3 fade">
+<div class="ad"><div class="subad2"> 
+<!--LINKS 6-->
+<div  class="roundlink" style="pointer-events: none;overflow: visible;">
+<div class="flexor">
+<div class="links"></div>
+<div class="links_inner" >
+<ul style="margin-top:15px">
+<li title="On some new Australian Apneumonomorphae
+with Notes on their Respiratory System 
+">
+<a target="_blank" class="whitelink" href="https://archive.org/details/bulletin-american-museum-natural-history-190-001-139/page/88/mode/2up?q=minuta" title="A revision of the temperate South American
+and Australasian spiders of the family 
+Anapidae (Araneae, Araneoidea)">Platnick & Forster 1989</a>
+</li></ul></div></div></div>   
+<!--SLIDE 6-->       
+<div class="subad2_child" style="overflow-y: scroll;">
+<p title="" class="blacktext">Forster & Platnick 1989</p>
+<p class="bottomright">6</p>  
+<!--ZOOM FEATURE 6-->
+
+<!--IMAGE 6-->   
+<p class="font-sizer" style="color:black; padding:4vw; padding-top: 30px;">
+Exerpt from 'A revision of the temperate South American
+and Australasian spiders of the family 
+Anapidae (Araneae, Araneoidea)' by Forster and Platnick 1989 <a href="https://archive.org/details/bulletin-american-museum-natural-history-190-001-139/page/92/mode/2up?q=minuta">Link here</a><br><br> 
+
+Chasmocephalon minutum Hickman, 1943: 180, figs. 1-7(image 2), 32, 33 (male and female syntypes from Cascades and Mount Wellington, may be in AMS, not examined).<br><br>
+<img onclick="currentSlide(2, 1)" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVv_4z39vSMp0UFhOreB8vatW8-CDGuA31tQTrpAw6FWYQxw2wY4tQk4glj8C9T4BbojQWb0qA41Nj6XcqjaNAJifS8W3EkXNKmPpaMYevNvTp6BeFq5lgxnSA_ciFO72xOlMTcsj_whn_QTdDbg65GQpxMeuS8HdoX0mPQt7Sdh8gGzXlL3NpQXaFRFc/s16000/s.JPG" style="width:90%;cursor: pointer;margin:2vw">
+
+Diagnosis: Males can be distinguished from those of H. renison by the absence of a distinct retrolateral patellar apophysis (fig. 263 - image 5), females by the much wider postgenital sclerite (fig. 266 - image 3).
+<br><br><img onclick="currentSlide(5, 1)" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjv-MNaH9Cl8_biJkg1vF9CQ7jxooD7uCu9vnyh9vJOVpD5OUPpjedWO-IdBUGc5wInLRM-4mIMrHqNnv88de9gk0q7ABjeNb3ciU-uxBpKAmURyGBTFVO-8cvWh17xBvrEopSts8fVGXpf1poyU7__ajEX8vj9cu4MjsvEALIM2Ek12bXclFBVyoqOabg/w754-h545/Hickamapis_minuta_and_renison_Forster_1989.JPG" style="width:90%; cursor: pointer;margin:2vw">
+<img onclick="currentSlide(5, 1)" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhLV9noEf6oisF6wgS-Px7Sx4eNLPISUgQDML-AYNq_41Bhja9ah2qMFw9t5FyyIpjZvSurcLN3MMKVQELtsw_5KuC_QJ1E_zD9Yt_k2I1HJtWz119hPuDZJU-4Ddb443nQzZRMspno-64tConmN_bGsDbD2tTM8FeDly6VH7QxaUDKXosSaCsgC3VhT3Q/w478-h845/Hickmanapis_minuta_Forster_1989.JPG" style="width:90%; cursor: pointer;margin:4vw">
+Male: As in H. renison , except as follows. Total length 0.67. Carapace 0.38 long, 0.28 wide, 0.22 high. Abdomen 0.33 long, 0.48 wide, 0.52 high. AME subcontiguous (figs. 253, 254). Metatarsus I with single, distal proventral enlarged seta. Palpal patella thickened distally but without distinct apophysis; embolus supported by two more proximal process, one long, pointed, one sheetlike (figs. 255-257, 261-263).
+<img onclick="currentSlide(1, 1)" src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj1202iaB7rglwbHxZVduoq3WnJYcUAnSR_0pryri7j4pU71-xFbZvOTXy5nRPFtWcv_-T6scoOJjiCz5JW4N7FxmA5CceUwvV7fFP_sx8MdzM_RUYVDs9c1vOxNVJkp4Qiv85j0Qw7YV32S6zG7P6ItbgjBQVO8rCW-otVdxms1v390yiKxEyrwv71Mmg/w558-h485/Hickmanapis_minuta_Harvey&Rix_was%20actually%20PlatnickandForster1989.JPG" style="width:90%; cursor: pointer;margin:4vw">
+<br><br>
+Female: As in H. renison , except as noted for male. Total length 0.87. Carapace 0.39 long, 0.31 wide, 0.26 high. Abdomen 0.56 long, 0.31 wide, 0.67 high. Postgenital sclerite wider than in H . renison , with v-shaped elevated ridge; spermathecae more widely separated than in H. renison (figs. 266, 267).
+<br><br>
+Material Examined: Long list of places in Aus - see original <a href="https://archive.org/details/bulletin-american-museum-natural-history-190-001-139/page/92/mode/2up?q=minuta">Link here</a>
+<br><br>
+Distribution: Known only from eastern and south-central Tasmania.
+</p>
+</div></div></div>
+</div>
+
+
+<!--SEVEN-->
+<div class="splider2_3 fade">
+<div class="ad"><div class="subad2">
+<!--LINKS 7-->
+<div  class="roundlink" style="pointer-events: none;overflow: visible;">
+<div class="flexor">
+<div class="links"></div>
+<div class="links_inner" >
+<ul style="margin-top:15px">
+<li title="On some new Australian Apneumonomorphae
+with Notes on their Respiratory System 
+">
+<a class="whitelink" href="https://www.biodiversitylibrary.org/page/64232557#page/191/mode/1up" target="_blank">Hickman<br>1944<p style="color:white" title="On some new Australian Apneumonomorphae with Notes on their Respiratory System"></p></a>
+
+</li></ul></div></div></div>   
+<!--SLIDE 7-->      
+<div class="subad2_child" style="background-color: white;overflow-y: scroll;"> 
+<p title="" class="blacktext">Hickman 1943-44</p>
+<p class="bottomright">7</p>  
+<!--ZOOM FEATURE 7--> 
+
+
+<!--IMAGE 7-->    
+<p class="font-sizer">
+<br><br>   
+Colour: Dark brown. Sternum and margin of dorsal scute on abdomen darker
+than other parts. On the clypeus a pair of dark lines from ALE and a median
+line from AME extend downwards and meet at the middle of the margin, thus forming a bisected V.    <img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg6NkBuHJeaY76l8MW4iJiK7T-8OLFN9LKH4SbZLRUHZF7nsJHtLNYBnIf0uUdQwS14CA7fmFOqGnNd7iQwwtT4ajJpjYeo9jznGVPcgJhv4XBT4QBeg-JUMhzpOlXC1z_KcnH0n-wyKe2JJlhrRNgTdp69TS26MppZFsYXgRMWNOSnm83gbjXVUOJRk98/w682-h275/h1.JPG" style="width:98%">
+<br><br>
+Carapace: High and convex. The head region, when viewed from the
+side, appears rounded and projects slightly over the clypeus. The slope from
+the head region to the posterior margin of the carapace is very steep. Cervical-groove forms a deep cleft on each side. The margins of the clefts are furnished
+with small tubercles. The dorsal surface of the head region is smooth, but the
+sides are slightly granulose. Thorax is marked with coarse ridges and tubercles.
+There is a pair of erect hairs behind the cervical-groove and a pair in front.
+There are also two hairs in a median row behind PME,' two on each side between
+PME and PLE, and two between PME and AME. A single hair is situated
+immediately in front of AME, and a few short hairs are on the clypeus and at
+the sides of the head (pI. I, fig. 1).
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgVv_4z39vSMp0UFhOreB8vatW8-CDGuA31tQTrpAw6FWYQxw2wY4tQk4glj8C9T4BbojQWb0qA41Nj6XcqjaNAJifS8W3EkXNKmPpaMYevNvTp6BeFq5lgxnSA_ciFO72xOlMTcsj_whn_QTdDbg65GQpxMeuS8HdoX0mPQt7Sdh8gGzXlL3NpQXaFRFc/s16000/s.JPG" style="width:98%">
+<br><br>
+Eyes. The eight eyes form a group which occupies the full width of the
+head. Viewed from above, both rows of eyes appear recurved. Viewed from in front they appear procurved (pI. I, fig. 2). AME are the smallest of the group and are mounted on a small, black tubercle. Ratio of eyes AME : ALE : PME :
+PLE = 5 : 12 : 10 : 11. The AME are separated from each other by 2/5 and
+from ALE by 9/5 of their diameter. The lateral eyes are contiguous. PME arc
+separated from each other by 4/5 and from PLE by 14/5 of the diameter of
+AME. The median ocular quadrangle is twice as wide behind as in front. Its
+length is greater than its posterior width in ratio 25 : 22. The height of
+the clypeus in front of AME is about nine times the diameter of AME. 
+<br><br>
+Chelicerae: Condyles and stridulating ridges absent. The basal segment
+is 0·126 mm. long. Fang well curved. Three moderately large teeth are present
+on the promargin. Of these the tooth farthest from the base of the fang is the
+largest. Near the base of the fang is a group of four minute teeth. A retrolateral scopula of five barbed hairs is present (pI. I, fig. 3).</p>
+<p class="font-sizer">
+Maxillae. Triangular, converging in front of labium, clothed with about
+seven long hairs. Outer margin rounded. A small apical scopula and a
+well-developed serrula composed of about twenty teeth are present. 
+</p> 
+<p class="font-sizer">
+Labium. Immobile. Wider than long in ratio 18 : 7. Apex wide and emarginate. Provided with two hairs, one on each side.   </p>
+<p class="font-sizer">
+Sternum. Strongly convex, cordiform, longer than wide in ratio 65 : 58.
+Produced anteriorly between the bases of the maxillae. Widest between the
+second coxae. Rounded posteriorly between the fourth coxae, which are widely
+separated. The surface is coarsely pitted and clothed with a few hairs.    </p>
+<p class="font-sizer">
+Legs. 1.4.2.3. Lightly clothed with simple hairs. The tarsi are twice as
+long as the metatarsi. Spines are absent, but there is a large, erect bristle at
+the apex of each patella and 1 - 1 bristles on each tibia. Three trichobothria are
+situated on the basal half of the first three pairs of tibiae and four on the
+fourth pair. A single trichobothrium is present near the middle of the first
+and second metatarsi, but none on the third and fourth metatarsi. Each tarsus has a 'drum' on the dorsal side near the base. Three tarsal claws are present and all are devoid of teeth. </p>  
+<p class="font-sizer">
+Palpi. The genital bulb is large and has the form shown in pI. I, figs 4 and 5. One of its most conspicuous features is a dark, three-pointed apophysis, between two of the prongs of which the embolus passes. The cymbium is spoon-shaped and clothed with a few long hairs. Two or three setae at the apex are sigmoid in shape. On the prolateral side the tibia is produced into a short, blunt apophysis and the patella has a small projection near the apex. Trichobothria and tarsal 'drum' are not present on the palpi.    </p>
+<p class="font-sizer">
+Abdomen. Partly overhangs the carapace. The dorsal surface is coverered by a hard chitinous scute clothed with minute hairs. A large epigastric scute covers most of the ventral surface (pI. I, fig. 1). It has a foramen for the petiolus, and on each side of the foramen a round sclerite is incorporated in the scute. About half way between these sclerites and the posterior margin of the scute are the two tracheal-spiracles, one on each side (pI. I, fig. 6). 
+Booklungs and posterior tracheal spiracles are absent. In a median position behind the epigastric scute is a small rectangular sclerite. Six spinnerets and a small colulus are present. They are protected by a partial ring of chitin, which extends round them dorsally and laterally, but is incomplete ventrally. The anterior spinnerets are the largest of the group. 
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiDORTbC6sdlRG98r-1xHftJ1L2BimzbrODZjGUpCUDrP-lSqAr1BX0Pc8KPu8ZP6xrxo5IGCMS3nkwRkBvGxaZMgs0-9dcO40DIEBGYsOvNnTcj9yKp-aYaSEj83LV8F8EoZlV5SQrY91KxdczJYM-MLjVTnUBhz5_4n0FIkc4FtTtdPYTdYYpa8JQ8nw/w778-h209/h2.JPG" style="width:98%">
+<img src="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEheSHltfN_PRVuFIWvaCayy6XHtMoxY56_Ib8WD9C0V_RXNItRd3EMbUKc5mANGftHzOHru6neqSRzzl6sH9nZgJa8HuOVAx_XDsNVpULjAEkdeXsULA5NsHK9LMBERV2eNBr9qPbCTQ3dWGsR-NxPhtrjD4zN1_RzfwMVB-UXJ1FL0oRvph5Zq3LC_JwQ/w1175-h235/h3.JPG" style="width:98%">
+The female is slightly larger than the male and very dark brown, almost
+black in colour. It also differs from the male in lacking a dorsal scute on the
+abdomen. In other respects there is a close resemblance between the two sexes, and
+therefore only the following characters need be described.<br><br>Palpi. As in other members of the genus the palpi are vestigial, being reduced to the coxa and maxillary lobe.<br><br>
+Abdomen. Broadly ovate. Dorsal surface tough and leathery, but without
+a rigid chitinous scute. A number of small, rounded sclerites are arranged in
+rows at the sides. On the ventral surface there is a large epigastric scute resembling that of the male. In a median position and immediately behind the epigastric scute is a small sclerite having a transverse procurved ridge. In surface view the epigynum consists of a slight median emargination of the posterior edge of the epigastric scute. On each side of the emargination the chitin is thickened.
+In transparent preparations the epigynum has the form 'shown in pl. I, fig. 7.
+The six spinnerets and colulus are protected by a partial ring of chitin, as in
+the male.
+<br><br>Locality. Tasmania: Cascades, 26th June, 1943, two males and two females.
+Mount Wellington (3000 ft.), 23rd July, 1943, seven males and four females.
+All the specimens were found amongst moss and fallen leaves.
+Habits, Web, and Egg-sac. As previously mentioned, Chasmocephalon minutum
+lives amongst moss and fallen leaves on the ground, usually in moist situations.
+As the spider is little more than half a millimetre in length, its habits had to
+be studied under laboratory conditions. Specimens were kept in glass tubes and
+also in small cells made of plaster of Paris. The spiders thrived best in an
+atmosphere saturated with moisture and soon died under dry conditions. A glass
+tube only 10 mm. in diameter was wide enough for a complete orbicular web
+to be constructed within it. A web made among moss in a plaster cell, where its
+size was not in any way restricted, measured only 10 mm. in diameter. It
+had ten rays. The meshed hub was 0·6 mm. across and the free space 0'9 mm.
+The viscid spiral consisted of about 30 turns, adjacent turns being separated by
+0·15 mm. In a length of one millimetre there were 430 viscid droplets arranged
+close together on the spiral. The web was suspended horizontally, with its
+centre drawn up slightly by means of a vertical thread. The spider rested at
+the hub on the underside and dropped immediately if disturbed.
+Very small Collembola were found to be a suitable food, but were only
+accepted if caught in the web. On 8th August, 1943, one of the spiders made a
+white egg-sac, which resembled a small bowl covered with a lid, and was
+attached to a piece of moss. It measured 1·16 mm. in diameter and 0·87 mm.
+high, and contained two eggs. An egg-sac made by another specimen on 25th
+August, 1943, contained four eggs. From this latter sac the young ones
+emerged on 24th October, 1943. There were two males and two females. Even
+at this early stage the palpi of the females consisted of nothing more than the
+coxal segment with its maxillary lobe. 
+<br><br><br><br><br><br></p>
+
+</div></div></div>
+</div>
+
+    
+<!--EIGHT-->
+<div class="splider2_3 fade">
+<div class="ad"><div class="subad2">
+
+<!--SLIDE 8-->       
+<div class="subad2_child">
+<p title="" class="blacktext">sπder</p>
+<p class="bottomright">8</p>    
+<!--ZOOM FEATURE 8--> 
+<div class="toggle2">
+<input type='checkbox' value='' id="switch8" class="toggle2"><label for="switch8" class="zoomlabel">Toggle</label>
+</div>
+<div class="zoom_on_off visible" style="display:block;background-color: aqua;opacity: 0;"></div>
+<!--IMAGE 8-->    
+<div class="tile">
+<div class="tilefiles">
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjHHNm2hf7FGyC-ShHuUUTdZo-4MRfMPBUDpYSLgyTN84X32l80fh56AY0TGFEGs1JWp3LcEsVuQHLHoYBY1CQbPuKWA0ILPZVaRdhJsSemFMUHAMTG_xfKXxkCCMiaVGSLkgPCsGm-LvMECRGSFNDws7-B1JqfA9vNC6lQO5oLpWQKbIKM1gKyRkm2jXc/s16000/palps.jpg);"></div></div>
+</div>
+</div></div></div>
+</div>
+
+
+
+        
+
+
+</div>
+</div>
+
+
+
+
+
+
+<!--BIG SLIDER ARROWS-->
+<div class="arrow-l" data-depth="-0.33" style="z-index: 12;">
+<div class="prev-arrow threeprev pctwo" onclick="plusSlides(-1, 1)" ></div></div>
+
+<div class="arrow-r" data-depth="-0.33">
+<div class="threenext pctwo" onclick="plusSlides(1, 1)" ></div>
+</div>
+
+</div><!--end----ITEMS-->
+
+<div class="bigwrap" style="background-image: url(https://kre8.github.io/SpidGuid/MODALS/images-shared/gggrain.svg);">
+
+<div class="bigptn1" >
+<div class="blob" ></div>
+</div>
+<div class="bigptn2"></div>
+<div class="bigptn3"></div>
+
+</div>
+<!-- closers -->  
+</div>
+</div>
+
+<script src="https://kre8.github.io/SpidGuid//MODALS/SIMPLE.js"></script>
+
+<script src="/js/tooltip_dictionary.js"></script>
+<!--
+<script src="/js/fetchfam-gen-spec.js"></script>-->
+<!---->
+<script src="https://kre8.github.io/SpidGuid/js/fetchfam-gen-spec.js"></script>
+
+
+
+</body>
+</html>

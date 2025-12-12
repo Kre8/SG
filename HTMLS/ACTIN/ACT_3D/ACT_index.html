@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en" >
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <link type="text/css" href="/CSS/3D_MODELS.css" rel="stylesheet"/>
+
+    <link type="text/css" href="/CSS/3d_style.css" rel="stylesheet"/>
+    <script defer src="/js/jquery.min.js"></script>    
+    <script type="module" src="/js/model-viewer.min.js"></script>
+    <style>
+
+      model-viewer{
+      width:92.5vw;
+      height:100vh;
+      margin-top:0vh;
+      background-color: white;
+      }		
+      .pausediv{position:absolute;margin-top:-60vh;background-color: rgba(240, 248, 255, 0); cursor:pointer}
+      .pausebtn{
+      position: absolute;
+      border:2px solid red;
+      
+      }
+      .playdiv{}
+      .playbtn{
+      
+      }
+      
+      </style>
+      <style>
+      
+      .modaltext{
+      font-size: 1vw;text-align:center;color:white;
+      }
+      
+      .tooltip-word{
+      color:rgb(95, 85, 85)
+      }
+      .tooltip-word span{
+      position:absolute;
+      padding:10px;
+      margin-left:-7vw;
+      background-color: white;
+      transform: translateX(-10vw) translateY(2vh);
+      color:rgb(40, 40, 139);
+      margin-right:4vw;
+      width:25vw;
+      text-align: left;
+      border:2px solid black;
+      box-shadow: -2px 2px 2px rgba(0, 0, 0, 0.329);
+      }
+      html::-webkit-scrollbar {
+      width: 0.1px;
+      }
+      body::-webkit-scrollbar {
+      width: 0.1px;
+      display: none;
+      }
+      body {
+      background-color: rgba(0, 0, 0, 0);
+      color: white;
+      padding: 2vw;
+      width: 90vw;
+      }
+      .modal-container {
+      display: none;
+      width: 100%;
+      height: 100vh;
+      z-index: 1000;
+      margin-left:0vw;
+      overflow: hidden;
+      position: absolute;
+      z-index: 99999;
+      opacity: 0;
+      transition: opacity 0.3s ease-in-out; /* Added transition */
+      }
+      .modal-content {
+      width: 100%;
+      height: 100vh;
+      padding:2vw;
+      margin-top: 3vh;
+      position: absolute;
+      z-index: 99999;
+      }
+      iframe {
+      width: 93vw;
+      height: 90vh;
+      border: none;
+      position: absolute;
+      z-index: 99999999999999999999999999 !important;
+      }
+      .closer {
+      width:90vw;
+      height:90vh;
+      transform: translateY(-5vh) translateX(2vw)!important;
+      z-index: 1;
+      border:none;
+      border-radius: 30px;
+      background-color: transparent;
+      padding: 10px;
+      
+      transition: 0.3s ease-in-out; /* Added transition */
+      }
+      .modal-button {
+      cursor: pointer;
+      display: inline;
+      color:black;
+      }
+      .btn {
+      margin-top: 10vh !important;
+      }
+      .modal-content .center {
+      position: absolute;
+      top: 30%;
+      left:50%;
+      transform: translate(-53%, -70%);
+      border-radius: 20px;
+      box-shadow: -2px 2px 12px black;
+      vertical-align: middle;
+      width:70vw; height:50vh;border:2px solid black; margin-top: 5vh;color:black;background-color: rgba(255, 255, 255, 0);padding:1vw;
+      z-index: 1;
+      }
+      .center-text{
+      position: absolute;
+      top: 30%;
+      left:49vw;
+      transform: translate(-60vw, -50%);
+      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(10px);
+      }
+      .modal_image{
+      float: left;
+      margin-left: -5vw;
+      border-radius: 10px;
+      box-shadow: -2px 2px 12px black;
+      position:absolute;
+      z-index: 999999;
+      float: left;
+      }
+      .penumbra{
+      border-top:2px solid white;
+      border-right: 2px solid white;
+      border-left: 2px solid grey;
+      border-bottom: 2px solid grey;
+      border-radius: 20px;
+      }
+      .cast{
+      box-shadow: -2px 2px 12px rgba(0, 0, 0, 0.605);
+      }
+      /* epigyne*/
+      .epiwords{
+      width:85vw;
+      height:fit-content;
+      margin-top:-75vh;
+      background-color: rgb(46, 46, 46);
+      padding:1vw;
+      }
+      .epiimage{
+      height:30vh; width:auto;border-radius: 20px; float:left; margin-right: 10px;
+      }
+      /* eye*/
+      .eyewords{
+      width:83vw; height:30vh; margin-top:-30vh;color:rgb(239, 239, 239);background-color: rgba(45, 45, 45, 0.975);padding:20px; margin-left:0vw; margin-right: 2vw;text-align: justify; font-size: 100%;
+      }
+      .eyeimage{
+      height:inherit; width:auto;border-radius: 20px; float:left;
+      }
+      .eyeimage2{
+      height:auto; width:32vw;border-radius: 20px;position:absolute; margin-top: 5vh; margin-left: 15vw;float: right
+      }
+      
+      .spinimage{
+      display: inline-block;
+      position: relative;
+      margin-top:-4vh;
+      float:left;
+      margin-right:10px;
+      border-radius: 20px;
+      box-sizing: content-box;
+      height:50%;
+      
+      }
+      
+      .spinwords{
+      width:85vw;
+      height:fit-content;
+      margin-top:-46vh;
+      background-color: rgb(46, 46, 46);
+      padding:1vw;
+      }
+      .spinwords .spinimage{
+      height:20vw;
+      }
+      .palpimage{
+      height:20vh; width:auto;border-radius: 20px;position:absolute; margin-top: 5vh; margin-left: 2vw;
+      }
+      .palpwords{
+      width:83vw; height:fit-content; margin-top: -40vh;color:rgb(239, 239, 239);background-color: rgba(45, 45, 45, 0.975);padding:20px; margin-left:0vw; margin-right: 2vw;text-align: justify; font-size: 100%;
+      }
+      .tribute{
+      position:absolute;margin-top:-2vh;margin-left:-24vw;font-size: 90%; z-index: 999999999;height:fit-content; padding-top:10px;display: inline;background-color: rgba(104, 104, 104, 0.447);float:left; border-radius: 10px;padding:10px
+      }
+      .tribute2{
+      position:absolute;margin-top:26vh;margin-left:10px;font-size: 100%; z-index: 999999999;height:fit-content; padding-top:10px;display: inline;background-color: rgba(104, 104, 104, 0.447);float:left; border-radius: 10px;padding:10px
+      }
+      .words{
+      text-align: left;
+      padding:10px;
+      margin-top:-1vh;
+      height:100%
+      }
+      </style>
+</head>
+
+
+<body>
+
+
+<model-viewer id="animate_pan" class="model-viewer" ar="" ar-modes="webxr scene-viewer quick-look" quick-look-browsers="safari chrome" id="configurator" camera-orbit="-40.03deg 22.5deg 46.61m" field-of-view="30deg" shadow-intensity="1.82" animation-name="playme"   orientation="0deg 0deg 0deg" bounds="tight"shadow-softness="0.49" data-js-focus-visible=""  camera-controls="" src="ACTIN5.glb" interaction-prompt="none" style="overflow: visible;">
+
+<!--&    ==============  MODALS ================    -->
+<a class="modal-button">Anamidae</a>
+<!--&    OPENING LINE   -->
+<div class="modal-container gridbox " id="Anamidae">
+<div class="modal-content">
+<div>
+<button class="closer"></button>
+</div>
+<div class="" style="padding:10px;width:90vw">
+
+<P style="color:black">
+In developement.  This is only the frame-work. The coding and research for these models is time intensive and is last in the dev. queue. Feel free to play with it though. As always  the model is (CCO). Democratize knowlege ✌
+</P>
+
+
+</diV></div></div>
+</div>
+
+
+<!--&    EPIGYNE MODAL    -->
+<div class="modal-container" id="Epigyne">
+  <div class="modal-content"><p class="tribute2">Image:<br>Mattblisset iNat</p>
+  <!--close--> 
+  <div>
+  <button class="closer"></button>
+  </div>
+  <div class="epiwords penumbra cast">
+  <p class="modaltext">
+  <image  class="epiimage cast" src="images/Miss_ellurasanctuary_iNat.webp">
+  
+  <p class="words">
+  Epigyne<br><br>
+  Four spinnerets with the top two being very long.  The middle segment of the top two spinnerets is shorter than the other segments.
+  
+  </p>
+  </p>
+  
+  </diV></div></div>
+  </div>
+  
+<!--&    EYES MODAL    -->
+<div class="modal-container" id="Eyes">
+  <div class="modal-content">
+
+  <span style="background-image:url(/images/act/mis_occ_ellurasanctuary_3_iNat_result.webp); width:55vw; position:absolute;z-index: 999999999;height:55vw;background-size: 150% 110%;border-radius: 20px; background-repeat: no-repeat;background-position: 35% 0%;margin-left:10vw;filter:drop-shadow(0px 5px 5px black)"></span>
+  <!--close--> 
+  <div >
+  <button class="closer"></button>
+  </div>
+  <div class="eyewords penumbra cast" style="height:fit-content">
+  
+  <h2 style="line-height:1%;width:fit-content">Eyes</h2>Left is Chenistonia trevallynia (Bruno Bell ALA) and right is Hogg's drawing of Aname tasmanica.  He describes A tasmanica's primary lateral eyes as orange with black centres and the others yellow.<br><br>
+  
+  
+  
+  
+  
+  
+  </diV></div></div>
+  </div>
+  
+  
+  <!--&    FOVEA MODAL    -->
+  <div class="modal-container" id="Fovea">
+  <div class="modal-content">
+  <!--close--> 
+  <div >
+  <button class="closer"></button>
+  </div>
+  <div class="palpwords penumbra cast " >
+  <p class="modaltext">
+  <h2>Fovea</h2>
+  <p class="words">
+  A horse-shoe shaped depression with its arc towards the rear.
+  </p><br><br>
+  </p>
+  <image  class="palpimage cast" src="images/mis_brad_tjwinter_iNat.webp"></image>
+  </diV></div></div>
+  </div>
+  
+  <!--&  =====  PALPS MODAL  ====  -->
+  <div class="modal-container" id="Palps">
+  <image  class="palpimage cast" src="/images/act/mis_occ_ellurasanctuary_2_iNat_result.webp">
+  <div class="modal-content" style="padding:2vw;">
+  <!--palp_close--> 
+  <div >
+  <button class="closer" onclick="playAnimation('pdown' , 'reverse' )"></button>
+  </div>
+ </div></div>
+  </div>
+  
+  <!--&    SPINNERETS MODAL    -->
+  <div class="modal-container" id="Spinnerets">
+  <div class="modal-content">
+  <!--palp_close--> 
+  <button class="closer"></button>
+  </div>
+  <div class="spinwords penumbra cast">
+  
+  <p class="tribute">Mattblisset <br>iNat</p>
+  
+  <p class="words">
+  <image  class="spinimage cast" src="images/anam_spinneret__chen_trev_mattblisset_inat.webp">
+  
+  Spinnerets<br><br>
+  Four spinnerets with the top two being very long.  The middle segment of the top two spinnerets is shorter than the other segments.
+  Hickman describes them as 'yellow.'
+  
+  </p>
+  
+  </diV></div></div>
+  </div>
+  
+  
+
+  
+<!--^    ==============  BUTTONS  ================    -->
+
+
+<!--^EPIGYBE BUTTON-->
+<button class="Hotspot" slot="hotspot-7" data-position="-0.32553376637116016m 2.1728059819555683m -6.038880464438727m" data-normal="-0.1921411734333624m 0.8583531944309266m -0.4757221490343651m" data-visibility-attribute="visible" data-orbit="0.3deg 199.98deg 4.3m" field-of-view="26.26deg">
+  <a class="modal-button" style="color:black" >Epigyne</a>
+  
+  </button>
+  
+  <!--^EYES BUTTON-->
+  <button class="Hotspot" slot="hotspot-6" data-position="-1.1658350276486222m 2m 1.869725029303362m" data-normal="-0.5237701749047008m 0.35639550103230866m 0.7737228513648986m" data-visibility-attribute="visible"  data-orbit="0deg 0deg 16.61m" field-of-view="-340deg" >
+  <a class="modal-button">Eyes</a>
+  </button>
+  
+  
+  <!--^PALPS BUTTON-->
+  <button class="modal-button Hotspot playbtn"  onclick="playAnimation('Cylinder.001Action','once')" slot="hotspot-4" data-position="-2.2469634202144304m 0.21096652151313922m 6.938863128171679m" data-normal="0.8355839167526372m 0.41961081237570486m 0.35457902391670454m" data-visibility-attribute="visible" data-orbit="-22.85deg 82.12deg 16.3m" field-of-view="-26.26deg"><div class="playdiv" onclick="playAnimation('Cylinder.001Action','once')" >
+  <a class="modal-button">Palps</a></div>
+  </button>
+  
+  
+  
+  
+  <!--^SPINNERETS BUTTON-->
+  <button class="Hotspot modal-button" slot="hotspot-11" data-position="0.4692031782248467m 1.8737665068360851m -8.09750016383282m" data-normal="0.17263272655163533m 0.644977079354186m 0.7444477878475377m" data-visibility-attribute="visible" data-orbit="180.3deg 99.98deg 24.3m" field-of-view="26.26deg">
+  <a class="modal-button">Spinnerets</a>
+  </button>
+  
+  
+
+  
+
+</model-viewer>
+
+
+
+
+
+
+<!--ANIMATION-SCRIPT -->
+<script defer type="text/javascript">
+function playAnimation(animation_name,animation_type) {
+const modelViewer = document.querySelector("model-viewer");   
+modelViewer.animationName = animation_name;
+if (animation_type == 'once') {
+console.log('once');
+modelViewer.play({repetitions: 1});
+console.log(modelViewer);
+modelViewer.addEventListener('finished', pause);
+}else if(animation_type == 'once'){
+console.log('once');
+modelViewer.play();
+}
+} 
+const pause = () => {
+const modelViewer = document.querySelector("model-viewer");
+modelViewer.pause();
+} 
+const finished = () => {
+const modelViewer = document.querySelector("model-viewer");
+modelViewer.finished();
+} 
+(() => {
+const modelViewer = document.querySelector('.Hotspot');
+
+self.setInterval(() => {
+modelViewer.animationName = modelViewer.animationName === 'play' ?
+'pause' : 'play';
+}, 0);
+})();
+
+
+
+
+</script>
+
+
+<!--CONFIG_HOTSPOT_ORBIT_MOD VIEWER-->
+
+<script type="module">
+const modelViewer = document.querySelector("#animate_pan");
+const annotationClicked = (annotation) => {
+let dataset = annotation.dataset;
+modelViewer.cameraTarget = dataset.target;
+modelViewer.cameraOrbit = dataset.orbit;
+modelViewer.fieldOfView = '45deg';
+}
+
+modelViewer.querySelectorAll('button').forEach((hotspot) => {
+hotspot.addEventListener('click', () => annotationClicked(hotspot));
+});
+</script>
+
+<!--modal script-->
+<script>
+  function openModal(button) {
+  const buttonText = button.textContent;
+  const modalId = buttonText;
+  
+  const modal = document.getElementById(modalId);
+  if (modal) {
+  modal.style.display = 'block';
+  setTimeout(() => {
+  modal.style.opacity = '1';
+  }, 50); // Delaying to ensure transition starts properly
+  
+  modal.querySelector('.closer').addEventListener('click', () => {
+  modal.style.opacity = '0';
+  setTimeout(() => {
+  modal.style.display = 'none';
+  }, 300); // After transition, hide modal
+  });
+  
+  window.addEventListener('click', (e) => {
+  if (e.target === modal) {
+  modal.style.opacity = '0';
+  setTimeout(() => {
+  modal.style.display = 'none';
+  }, 300); // After transition, hide modal
+  }
+  });
+  }
+  }
+  
+  const modalButtons = document.querySelectorAll('.modal-button');
+  modalButtons.forEach((button) => {
+  button.addEventListener('click', () => {
+  openModal(button);
+  });
+  });
+  function openModalOnLoad() {
+    // Replace 'Epigyne' with the actual text content of the button you want to open on page load
+    const buttonTextToOpen = 'Anamidae';
+  
+    const buttonToOpen = Array.from(document.querySelectorAll('.modal-button')).find(button => button.textContent === buttonTextToOpen);
+  
+    if (buttonToOpen) {
+      openModal(buttonToOpen);
+    }
+  }
+  
+  // Call the openModalOnLoad function after the script
+  document.addEventListener('DOMContentLoaded', openModalOnLoad);
+  </script>
+  
+
+<script defer  src="/js/tooltip_dictionary.js"></script>
+</body>
+</html>

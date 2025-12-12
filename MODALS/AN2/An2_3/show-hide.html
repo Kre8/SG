@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<meta charset="UTF-8">
+<title>Species modal</title>
+<link href="" rel="stylesheet">
+
+
+</head>  
+<style>
+  .zoom_on_off{
+    width:30vw;
+    height:30vh;
+    background-color: blue;
+  }
+  .toggle2 {
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+  position: relative;
+  border-radius: 34px;
+  background-color: #ccc; /* Off state background */
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.toggle2::before {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #fff;
+  top: 4px;
+  left: 4px;
+  transition: transform 0.3s;
+}
+
+.toggle2.on {
+  background-color: #66bb6a; /* On state background */
+}
+
+.toggle2.on::before {
+  transform: translateX(26px); /* Move handle for on state */
+}
+</style>
+<body >
+
+  <input type='button' value='Click to hide' onclick='toggle()'>
+<div class="zoom_on_off"></div>
+  <div class="toggle2"></div>
+  <script>
+    let toggle = () => {
+        const ele = document.getElementsByClassName('zoom_on_off');  // get the class name.
+        // toggle or show/hide element.
+        ele[0].style.display = ele[0].style.display == 'none' ? 'block' : 'none';
+        
+    }
+</script>
+<script>
+  const toggle2 = document.querySelector('.toggle2');
+
+toggle2.addEventListener('click', () => {
+  toggle2.classList.toggle('on'); // Toggles the 'on' class
+});
+</script>
+</body>
+</html>

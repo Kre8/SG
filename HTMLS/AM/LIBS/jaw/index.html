@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <title>&lt;model-viewer&gt; template</title>
+    <meta charset="utf-8">
+    <meta name="description" content="&lt;model-viewer&gt; template">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link type="text/css" href="./styles.css" rel="stylesheet"/>
+    <!-- OPTIONAL: The :focus-visible polyfill removes the focus ring for some input types -->
+    <script src="https://unpkg.com/focus-visible@5.0.2/dist/focus-visible.js" defer></script>
+  </head>
+  <body>
+    <!-- <model-viewer> HTML element -->
+
+    <model-viewer src="chel4.glb" ar ar-modes="webxr scene-viewer quick-look" camera-controls poster="poster.webp" camera-orbit="45deg 60deg 1m" min-field-of-view="70deg" max-field-of-view="70deg"shadow-intensity="1.41" exposure="0.86">    
+      
+      <button class="Hotspot" slot="hotspot-7" data-position="-0.08208705630910446m 0.21585386628339337m -0.2020960933828303m" data-normal="-0.8139666937648311m -0.12735873538420367m -0.566778593423293m" data-visibility-attribute="visible">
+        <div class="HotspotAnnotation" style="margin-left:-40px; margin-top:-30px">Promargin</div>
+    </button>
+  
+    <button class="Hotspot" slot="hotspot-6" data-position="0.13409592784053537m 0.26029143230944113m -0.15663061438052645m" data-normal="0.9594518738672527m -0.0740492411278311m -0.2719720787525992m" data-visibility-attribute="visible">
+      <div class="HotspotAnnotation" style="margin-left:-80px; margin-top:-20px">Retromargin</div>
+  </button>
+
+</model-viewer>
+
+    <!-- Loads <model-viewer> for browsers: -->
+    <script type="module" src="https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js"></script>
+  </body>
+</html>

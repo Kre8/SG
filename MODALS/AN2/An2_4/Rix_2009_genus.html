@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="en" >
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<head>
+<meta charset="UTF-8">
+<title>gen:03946</title>
+<link href="" rel="stylesheet">
+<link href="https://kre8.github.io/SpidGuid/CSS/tooltop_accordion_zoom.css" rel="stylesheet">
+<script src="/js/tooltip_dictionary.js"></script>
+<script src="https://kre8.github.io/SpidGuid/js/tooltip_dictionary.js"></script>
+
+
+<style>
+    .tile {
+width: 100%;
+height: 100%;
+margin: auto;
+transition: all 500ms ease-in-out;
+pointer-events: all;
+background-color: white;
+}
+.tiles {
+
+
+cursor: crosshair;
+transition: all 500ms ease-in-out;
+transform: scale(1);
+transform-origin: 0% 0%;
+transform-style: preserve-3d;
+
+pointer-events: all;
+margin: auto;
+margin-left:0vw;
+background-color: white;
+background-size: contain;
+background-repeat: no-repeat;
+background-position: center center;
+animation:fade 3s ease-in-out;
+border:2vw solid white;
+}
+.tiles:hover {
+transform: scale(2);
+transition: unset;
+
+
+}
+.tilefiles {
+
+
+cursor: crosshair;
+transition: all 500ms ease-in-out;
+transform: scale(1);
+transform-origin: 0% 0%;
+transform-style: preserve-3d;
+
+pointer-events: all;
+margin: auto;
+background-size: contain;
+background-repeat: no-repeat;
+background-position: center center;
+animation:fade 3s ease-in-out;
+
+justify-content: center;
+justify-items: center;
+}
+.tilefiles:hover{
+
+transition: 500ms ease;  
+}
+body{
+padding-right:4vw;
+
+}
+
+.H_image{
+content:'Hickman';
+color:black;
+font-size: 12px;
+float:right !important; 
+width:45vw; height: 60vw;padding-right: 1vw;
+background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnK9ndzsrJjmBbkIsdD6QfxAQaatpC2stXBk5m-qOTEXuO5Wm02ypJ3ND0wc4ME7b3sgX5nLfDfKh35GlqMwOzXdzUaYmVaWsucnicsr7ytaElwLC0FwN5IH-lr2lHxmRj_XP8ZSX-kDK9U1f0IeL_YRVi2hT8ZBR_eSe-l8ZhrTezjeUH2d-auV2XDlk/s2480/Teg_dom_commonspidersoftasmania_v_hickman.webp);
+background-size: contain;
+background-repeat: no-repeat;
+margin-left: 50vw;
+background-color: white;
+padding:1vw;
+background-position: 0% 40%;
+}
+.H_image::after{
+content:'Hickman';
+color:black;
+font-size: 12px;
+text-align: center;
+clear: both;
+}
+
+.main_text{
+padding-right:6vw;
+padding-left: 2vw;   
+width:85vw;z-index: 1 !important;
+margin-left:5vw
+}
+
+.tooltip-word{
+color:rgb(95, 85, 85);
+transition: all 450ms ease-in-out;
+z-index: 1 !important;
+}
+
+.tooltip-word span{
+position:absolute;
+color:rgb(40, 40, 139);
+transition: all 350ms ease-in-out;
+padding:5px;
+font-style: italic;
+width:fit-content;
+background: #f3f3f3;
+background: linear-gradient(1deg,rgb(181, 181, 181) 0%, rgb(234, 234, 234) 26%, rgba(255, 247, 247, 1) 67%, rgb(254, 253, 243) 100%);
+max-width: 30vw;
+min-width: 20vw;
+z-index: 999999999999999 !important;
+box-shadow: 1px 5px 8px black;
+text-align: center;
+animation:glow 1s ease-in-out ;
+pointer-events: none;
+animation-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
+border-radius: 10px; transform: translateX(-40px);
+border:none
+}
+
+@keyframes glow{
+0%{background: #827914;
+background: linear-gradient(0deg,rgb(107, 107, 107) 79%, rgb(207, 207, 207) 100%, rgba(255, 247, 247, 1) 100%, rgb(195, 195, 195) 90%);
+transform: scale(0.5);}
+100%{background: #f3f3f3;
+    background: linear-gradient(1deg,rgb(181, 181, 181) 0%, rgb(234, 234, 234) 26%, rgba(255, 247, 247, 1) 67%, rgb(254, 253, 243) 100%);}
+}
+
+@media screen and (min-width: 220px) {
+p {
+font-size: calc(18px + 6 * ((100vw - 320px) / 680));
+line-height: 25px;
+} 
+.main_text{
+font-size: calc(18px + 6 * ((100vw - 320px) / 680));
+line-height: 25px;
+}
+}
+
+@media screen and (min-width: 1000px) {
+p {
+font-size: calc(16px + 6 * ((100vw - 320px) / 680));
+line-height: 25px;
+} 
+.main_text{
+font-size: calc(16px + 6 * ((100vw - 320px) / 680));
+line-height: 25px;
+
+}
+}
+
+</style>
+<!--miniACCORDION-->
+<style>
+.miniaccordion_item::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.miniaccordion_title::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.miniaccordion__item {
+margin: 5px auto;
+background-color: rgba(255, 192, 203, 0);
+}
+.miniaccordion__item .miniaccordion__title {
+position: relative;
+display: block;
+padding: 13px 60px 15px 13px;
+margin-bottom: 2px;
+color: #202020;
+font-size: 28px;
+text-decoration: none;
+background-color: #eaeaea;
+border-radius: 3px;
+-webkit-transition: background-color 0.2s;
+transition: background-color 0.2s;
+cursor: pointer;
+}
+.miniaccordion__item .miniaccordion__title:hover {
+
+transition: all 0.5s ease-out;
+}
+.miniaccordion__item .miniaccordion-active {
+background-color: #3d538379;
+}
+
+.miniaccordion__title .miniaccordion-active {
+color:white
+}
+.miniaccordion__item .miniaccordion__title .miniaccordion__arrow {
+position: absolute;
+top: 13px; right: 10px;
+display: inline-block;
+vertical-align: middle;
+width: 30px;
+height: 30px;
+text-align: center;
+color: #ffeaea;
+line-height: 30px;
+font-size: 20px;
+font-weight: 700;
+margin-right: 5px;
+background-color: #eafdaa00;
+border-radius: 50%;
+-webkit-transition: all 0.2s ease-out;
+transition: all 0.2s ease-out;
+}
+
+
+.miniaccordion__item .miniaccordion__title{
+text-shadow: -1px 2px 2px rgba(0, 0, 0, 0.648);
+color: #5b5b5b;
+font-weight: 900;
+
+}
+.miniaccordion__item .miniaccordion__rotate {
+transform: rotate(225deg);
+}
+.miniaccordion__item .miniaccordion__content {
+padding: 30px;
+margin-bottom: 2px;
+font-size: 14px;
+display: none;
+background-color: #f3f3f3;
+
+}
+.miniaccordion__item .miniaccordion__arrow-item {
+font-weight: 700;
+}
+.modal-container::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.modal-content::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+/*SUB SUB miniACCORDION*/
+.subacc_btn {
+cursor: pointer;
+-moz-user-select: none;
+-webkit-user-select: none;
+-ms-user-select: none;
+user-select: none;
+}
+
+.subacc_btn + .subacc_content {
+display: none;
+}
+
+.subacc_btn.is-open + .subacc_content {
+display: block;
+width:30vw;
+margin-left:-10vw;
+margin-top:50px;
+
+}
+.btnclose{
+    color:white;margin-top:-60px;position: absolute;margin-left: 100px;pointer-events: none;
+}
+.gridder{
+    display:grid; width:100%; border:2px solid black; height:40vh;grid-template-columns: repeat(4, 20vw);
+}
+.gridder .miniaccordion__item{
+    width:100%; position:relative;
+    display: inline-flex;font-size: 12px;
+    
+}
+.gridder .miniaccordion__item .miniaccordion__title{
+background-color: white;height:inherit;
+    font-size: 12px;
+    width:15vw;
+}
+
+
+.gridder .miniaccordion__item .miniaccordion-active {
+background-color: pink;display: inline;width:0px
+}
+.gridder .miniaccordion__content {
+width:70vw; background-color: rgb(238, 255, 192);left:5vw
+}
+.gridder  .miniaccordion__item .miniaccordion__content .miniaccordion-active {
+display:inline-table;
+border:2px solid red
+}
+.gridder .panel {
+width:60vw; background-color: pink !important;display: inline-flex;overflow: visible;left:20vw
+}
+p{
+    padding-left:6vw;
+    padding-right: 3vw;
+}
+/*-------------------------------------*/
+</style>
+<style>
+    .hidden {
+      display: none;
+    }
+    .toggle-btn {
+      cursor: pointer;
+      padding: 6px 12px;
+      margin: 6px;
+      background: #0077cc;
+      color: white;
+      border: none;
+      border-radius: 5px;
+    }
+
+    /* Default visible state */
+    .toggle-box {
+      max-height: 500px;         /* large enough for content */
+      opacity: 1;
+      overflow: hidden;
+      transition: max-height 0.5s ease, opacity 0.5s ease;
+      margin: 6px 0;
+    }
+
+    /* Hidden state */
+    .toggle-box.hidden {
+      max-height: 0;
+      opacity: 0;
+    }
+  </style>
+</head>
+
+<body style="padding-left: 1vw;">
+    <div class="heading" style="margin-top:1vh;height:fit-content;width:45vw; float:right;padding:2vw;background-color: rgb(237, 237, 237);box-shadow: -2px 5px 5px rgba(0, 0, 0, 0.603);text-align: center;">In 2010 <br>
+
+      <p class="get_gen_spec" style="display:inline; font-weight: 600;font-style: italic;">sp:043001</p> and       <p class="get_gen_spec" style="display:inline; font-weight: 600;font-style: italic;">sp:043000</p> were placed into the genus 'Eperiella'
+
+        </div>
+<!---->
+        <div class="miniaccordion__item" style="margin-left:4vw;position:fixed;z-index: 99;width:fit-content; background-color: #5b5b5b;border-radius: 10px;margin-top: 12vh;box-shadow: -2px 6px 6px rgba(0, 0, 0, 0.627);pointer-events: all;">
+            <div class="miniaccordion__title" style="color:rgb(255, 255, 255); -webkit-text-stroke: 0.05px rgb(255, 255, 255);font-size: 1.2em;background-color: #5b5b5b;border-radius: 10px;line-height: 0.4em;text-align: center;text-shadow: none;;">Figs. 5.103C-D, <br><br><br>5.104-5.105, 5.204
+            </div>
+            <div class="miniaccordion__content " style="width:75vw;overflow: hidden; pointer-events: all;"><div class="btnclose" ></div>
+            <div class="scroller" style="height:70vh; width:100%;overflow-x: hidden;overflow-y: scroll;pointer-events: all;">
+              <button class="toggle-btn" data-target="box1">Zoom off</button>
+        <div class="tile" style="width:75vw;height:40vh;overflow: hidden;">Fig 5-103
+          <div id="box1" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1sBW_-eIViLgiL2s4X2ri-usc_pibVH0sHfXirkqqkV77HStVUSH2qSPiptR_ejvBqcBp42sZ2uZUgnjZTwJVZEMLKWGW_UM7yQ2hPB9QT_okp1GGc2AcEVFWtjKdsAWT62NXKITdLbjGkFCBc-V0ic3CZhGKYBmoZiQLXvOnWwM_9Fq3UqCjqwZlmas/w613-h508/eper.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;"></div>
+        <div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg1sBW_-eIViLgiL2s4X2ri-usc_pibVH0sHfXirkqqkV77HStVUSH2qSPiptR_ejvBqcBp42sZ2uZUgnjZTwJVZEMLKWGW_UM7yQ2hPB9QT_okp1GGc2AcEVFWtjKdsAWT62NXKITdLbjGkFCBc-V0ic3CZhGKYBmoZiQLXvOnWwM_9Fq3UqCjqwZlmas/w613-h508/eper.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;position: relative;"></div>
+      </div>
+      
+       <button class="toggle-btn" data-target="box2">Zoom off</button>
+      <div class="tile" style="width:75vw;height:40vh;overflow: hidden !important;">Fig 5-104
+      <div id="box2" class="toggle-box" style="width:75vw;height:50vh; background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-aoHcMxw1fWzq8z-maYdoluufqWX8Y0wtSCHgvb5FivchUsA_eFYKM4q3uU7mlPkS-hHTCI-TwOQaGhIVcvvVFZcOv3OLJvn_tiIBvP8js4w6OZNH-3BUccD9jxXQmnb9POpByHMzoVmiRKG8mvridouKWH7MF8PlEvDGO2ay1nrkwR0zRy2zDEdqMPs/w625-h471/rix2009.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat; opacity:1;left:3vw;pointer-events: all;"></div>
+      
+      <div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-aoHcMxw1fWzq8z-maYdoluufqWX8Y0wtSCHgvb5FivchUsA_eFYKM4q3uU7mlPkS-hHTCI-TwOQaGhIVcvvVFZcOv3OLJvn_tiIBvP8js4w6OZNH-3BUccD9jxXQmnb9POpByHMzoVmiRKG8mvridouKWH7MF8PlEvDGO2ay1nrkwR0zRy2zDEdqMPs/w625-h471/rix2009.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;position: relative;"></div>
+      </div><!--tile-->
+      
+      
+      
+      <button class="toggle-btn" data-target="box3">Zoom off</button>
+      <div class="tile" style="width:75vw;height:40vh;overflow: hidden !important;">
+          Fig 5-105
+      <div id="box3" class="toggle-box" style="width:75vw;height:50vh; background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAvktnVnx1eHLvzWq_rnIOY_eVW67nwafwEqICGwEJkOovdLepcoEJ79-o2GmsdPMoTiOF_KgLiyOg1583MRViABVbGh5_RX_pm2fu4oJnBAYnCc8Lb0Wwj33aIy22AwECZ0MQ6MBypKA8KLJtbMPfH_1JlRMOjwU8RL-mND7mI031G3CvnN8rdSlxubw/w527-h401/105.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat; opacity:1;left:3vw;pointer-events: all;"></div>
+      
+      <div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhAvktnVnx1eHLvzWq_rnIOY_eVW67nwafwEqICGwEJkOovdLepcoEJ79-o2GmsdPMoTiOF_KgLiyOg1583MRViABVbGh5_RX_pm2fu4oJnBAYnCc8Lb0Wwj33aIy22AwECZ0MQ6MBypKA8KLJtbMPfH_1JlRMOjwU8RL-mND7mI031G3CvnN8rdSlxubw/w527-h401/105.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;position: relative;"></div>
+      </div><!--tile-->
+      
+      
+      
+      
+      <button class="toggle-btn" data-target="box4">Zoom off</button>
+      <div class="tile" style="width:75vw;height:40vh;overflow: hidden !important;">
+          Fig 5-204
+      <div id="box4" class="toggle-box" style="width:75vw;height:50vh; background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWTCwolkSw6rt8hUlHjJNtZIqDjU8LoST4OuXQFA-LvKHWY7x1AWj9jLt29m5qWGMYQNg1xbnP9VqH3EK7QWXrJqRgE_dexIXHP2AkioAb3kGkwwzvV-dNIeyyHrqInUYasmMcT2Sddpkcj6alDpUvumo6nxcEBTNQla7Z8a9OrlZ1WSfqYIKKvH6EGhU/w583-h443/204.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat; opacity:1;left:3vw;pointer-events: all;"></div>
+      
+      <div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjWTCwolkSw6rt8hUlHjJNtZIqDjU8LoST4OuXQFA-LvKHWY7x1AWj9jLt29m5qWGMYQNg1xbnP9VqH3EK7QWXrJqRgE_dexIXHP2AkioAb3kGkwwzvV-dNIeyyHrqInUYasmMcT2Sddpkcj6alDpUvumo6nxcEBTNQla7Z8a9OrlZ1WSfqYIKKvH6EGhU/w583-h443/204.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;position: relative;"></div>
+      </div><!--tile-->
+      
+      
+      
+      
+      </div><!--scroller-->
+
+            </div>
+            </div>
+    <div class="miniaccordion__item" style="margin-left:4vw;position:fixed;z-index: 99;width:fit-content; background-color: #5b5b5b;border-radius: 10px;margin-top: 1vh; box-shadow: -2px 6px 6px rgba(0, 0, 0, 0.627);pointer-events: all;">
+        <div class="miniaccordion__title" style="color:rgb(255, 255, 255); -webkit-text-stroke: 0.05px rgb(255, 255, 255);font-size: 1.2em;width:fit-content; background-color: #5b5b5b;border-radius: 10px;line-height: 0.4em;text-align: center;text-shadow: none;">Figs. 5.4, 5.100, <br><br><br>5.102-3, 5.106-10
+
+        </div>      
+        <div class="miniaccordion__content " style="width:75vw;overflow:hidden;pointer-events: all;">
+          <div class="scroller" style="height:70vh; width:100%;overflow-x: hidden;overflow-y: scroll;pointer-events: all;">
+<!--5-->
+            <button class="toggle-btn" data-target="box5">Zoom off</button>
+            <div class="tile" style="width:75vw;height:40vh;overflow: hidden !important;">
+                Fig 5.4
+            <div id="box5" class="toggle-box" style="width:75vw;height:50vh; background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjkQGJ-qs7bQF_n8IGkKUP6Ss7D_lG9QgscrVt8o9YYOphAYqzNUcn3-64PATVObXzHiDnEDBkW7vhFCKOZSfc8bN_ApUMi6nGwIW37wLKnRYO8VQJdeTeFWuJz5alAWEtQCxkYVn4y70_EEgTe3pme_ZGVuE7BTdELlf0Jcye9QwqyGsmpWlvRgrBMWnQ/w167-h200/5.4.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat; opacity:1;left:3vw;pointer-events: all;"></div>
+            
+            <div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjkQGJ-qs7bQF_n8IGkKUP6Ss7D_lG9QgscrVt8o9YYOphAYqzNUcn3-64PATVObXzHiDnEDBkW7vhFCKOZSfc8bN_ApUMi6nGwIW37wLKnRYO8VQJdeTeFWuJz5alAWEtQCxkYVn4y70_EEgTe3pme_ZGVuE7BTdELlf0Jcye9QwqyGsmpWlvRgrBMWnQ/w601-h718/5.4.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;position: relative;"></div>
+            </div><!--tile-->
+            
+<!--6-->
+<button class="toggle-btn" data-target="box6">Zoom off</button>
+<div class="tile" style="width:75vw;height:40vh;overflow: hidden !important;">
+    Fig 5.100
+<div id="box6" class="toggle-box" style="width:75vw;height:50vh; background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSC9AFnD6aHATnGz5ESfNELjLPYzFzFGxpEpC_83Etjqx15vpxZ-mGIrGE85fE9G338gqf1dUbH87wxhsvbXi_MPfqcwQZoB3wB_-dWgbJoqC3RHAuDwZpEUHR_IWn77wQiu_dKGDvaxBto0ueRvk_2lrJyDt9VH3ngFhDwpobXdGs6j0ZKVqZsX_GkZg/w167-h200/5.100.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat; opacity:1;left:3vw;pointer-events: all;"></div>
+
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhSC9AFnD6aHATnGz5ESfNELjLPYzFzFGxpEpC_83Etjqx15vpxZ-mGIrGE85fE9G338gqf1dUbH87wxhsvbXi_MPfqcwQZoB3wB_-dWgbJoqC3RHAuDwZpEUHR_IWn77wQiu_dKGDvaxBto0ueRvk_2lrJyDt9VH3ngFhDwpobXdGs6j0ZKVqZsX_GkZg/w651-h757/5.100.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;position: relative;"></div>
+</div><!--tile-->
+
+<!--7-->
+<button class="toggle-btn" data-target="box7">Zoom off</button>
+<div class="tile" style="width:75vw;height:40vh;overflow: hidden !important;">
+    Fig 5.102-3
+<div id="box7" class="toggle-box" style="width:75vw;height:50vh; background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzSH1lUhIcD2mbsQfIGVcCGhQnTAwzh0DfeSpZUp4sWpXbskhh1hLglI1QUPQ9mfItquUp_OX3jH5rPn7HlBjnv56ORRy2ILp9xFgattqK5X7XnWV2rPefDqBm0TvwxBKP01-zm04Kf8KGw9gjlHVqdN1JTKhL8n1go3TYXmTbo4aJS8TeWH8dTTNOGLM/w167-h200/5.102-103.JPG?imgmax=250);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat; opacity:1;left:3vw;pointer-events: all;"></div>
+
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjzSH1lUhIcD2mbsQfIGVcCGhQnTAwzh0DfeSpZUp4sWpXbskhh1hLglI1QUPQ9mfItquUp_OX3jH5rPn7HlBjnv56ORRy2ILp9xFgattqK5X7XnWV2rPefDqBm0TvwxBKP01-zm04Kf8KGw9gjlHVqdN1JTKhL8n1go3TYXmTbo4aJS8TeWH8dTTNOGLM/w567-h699/5.102-103.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;position: relative;"></div>
+</div><!--tile-->
+
+
+<!--8-->
+<button class="toggle-btn" data-target="box8">Zoom off</button>
+<div class="tile" style="width:75vw;height:40vh;overflow: hidden !important;">
+    Fig 5.106-7
+<div id="box8" class="toggle-box" style="width:75vw;height:50vh; background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5rWAvZ38uXs5Zp45jttG623tbrwM1rCzfUcURDYDK1NwpKlBERFLnJ97qnQW6qSphC17K7ExCrPcZdaDXTee1PrS8K5Xddtac6cY0WOQuKDvwr3859cDZYEZxKB1s80HKeQHKk6-O2V4iGOa3oJc4Q4dF_emPSYXu5hKq310E45YX6iHLx-Qvj0feJCQ/w167-h200/e.107-107.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat; opacity:1;left:3vw;pointer-events: all;"></div>
+
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh5rWAvZ38uXs5Zp45jttG623tbrwM1rCzfUcURDYDK1NwpKlBERFLnJ97qnQW6qSphC17K7ExCrPcZdaDXTee1PrS8K5Xddtac6cY0WOQuKDvwr3859cDZYEZxKB1s80HKeQHKk6-O2V4iGOa3oJc4Q4dF_emPSYXu5hKq310E45YX6iHLx-Qvj0feJCQ/w623-h936/e.107-107.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;position: relative;"></div>
+</div><!--tile-->
+
+
+
+<!--9-->
+<button class="toggle-btn" data-target="box9">Zoom off</button>
+<div class="tile" style="width:75vw;height:40vh;overflow: hidden !important;">
+    Fig 5.108
+<div id="box9" class="toggle-box" style="width:75vw;height:50vh; background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh983VwjcLUc2PZL7dWPyFdNUQIGE-FZhXAuDi53rm_Vpjce2P_iOlQev01eo9ASx3qiCAr78umn63Iuvw-o7Gr85_y0GxF4cCm1_cqI-_2UtNyn562DQqEb9jAjL7O3pvnCNndcPB5DfhrpsPm3zG7yvyCddHRaTzV8wBsN5zCyMM4RCnpcAnRK9Zhqyg/w167-h200/e.108.JPG?imgmax=250);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat; opacity:1;left:3vw;pointer-events: all;"></div>
+
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEh983VwjcLUc2PZL7dWPyFdNUQIGE-FZhXAuDi53rm_Vpjce2P_iOlQev01eo9ASx3qiCAr78umn63Iuvw-o7Gr85_y0GxF4cCm1_cqI-_2UtNyn562DQqEb9jAjL7O3pvnCNndcPB5DfhrpsPm3zG7yvyCddHRaTzV8wBsN5zCyMM4RCnpcAnRK9Zhqyg/w486-h527/e.108.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;position: relative;"></div>
+</div><!--tile-->
+
+
+<!--10-->
+<button class="toggle-btn" data-target="box10">Zoom off</button>
+<div class="tile" style="width:75vw;height:40vh;overflow: hidden !important;">
+    Fig 5.109
+<div id="box10" class="toggle-box" style="width:75vw;height:50vh; background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinzI07uuyqtRpTYGoA-2O4PaTeVzT9YkCnHQnuVdf8Ipd-GmlV1uvBHO4yq4pvWehnoQJIF9ALXIKeIIzVVRdX3fPa8Y5DZFleMGtPeJFxZN-GmygBEF_Q4w0sDfmRS21kmfcE5YXV04zilBD9d0CKBegiDYidIKVPicOb2qvGfhZgSEhhZGx9tdnWeLo/w167-h200/e.109.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat; opacity:1;left:3vw;pointer-events: all;"></div>
+
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEinzI07uuyqtRpTYGoA-2O4PaTeVzT9YkCnHQnuVdf8Ipd-GmlV1uvBHO4yq4pvWehnoQJIF9ALXIKeIIzVVRdX3fPa8Y5DZFleMGtPeJFxZN-GmygBEF_Q4w0sDfmRS21kmfcE5YXV04zilBD9d0CKBegiDYidIKVPicOb2qvGfhZgSEhhZGx9tdnWeLo/w610-h595/e.109.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;position: relative;"></div>
+</div><!--tile-->
+
+<!--11-->
+<button class="toggle-btn" data-target="box10">Zoom off</button>
+<div class="tile" style="width:75vw;height:40vh;overflow: hidden !important;">
+    Fig 5.110
+<div id="box10" class="toggle-box" style="width:75vw;height:50vh; background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgoAnwVQHhCejJY-dn1G-X2fgf-VvWMIi7rUUlOJKV65Cwmb8nEZ6WiPnQVR2_DLat0iEBKKCVIkV83rqCo2CY2nNjAJeW4QoBaOYff7rodgoXyICRBoztA_Vtm7A5xvNhmK2pxr8XChiCK2L1ibd8-pqlYGwuKD9yoCZy5WXqPRh8fZBsdGI1bjVtQLpk/w610-h595/eper-also_rixharvey2009_3.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat; opacity:1;left:3vw;pointer-events: all;"></div>
+
+<div class="tiles" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgoAnwVQHhCejJY-dn1G-X2fgf-VvWMIi7rUUlOJKV65Cwmb8nEZ6WiPnQVR2_DLat0iEBKKCVIkV83rqCo2CY2nNjAJeW4QoBaOYff7rodgoXyICRBoztA_Vtm7A5xvNhmK2pxr8XChiCK2L1ibd8-pqlYGwuKD9yoCZy5WXqPRh8fZBsdGI1bjVtQLpk/s1600/eper-also_rixharvey2009_3.JPG);width:70vw;height:50vh;background-size: contain;background-repeat: no-repeat;position: relative;"></div>
+</div><!--tile-->
+
+
+
+          </div>
+        </div>
+        </div><!--acc-content-->
+        </div><!--acc-->
+
+
+
+
+
+
+<br><br><br>
+
+<div style="text-align: center;margin-top:17vh;width:90vw;border:2px solid black;margin-left: 2.5vw;text-decoration: none;">This is a digitization of fragmented portions of research appearing in 6 PDFs:
+ <a href="https://research-repository.uwa.edu.au/en/publications/taxonomy-and-systematics-of-the-australian-micropholcommatidae-ar" target="new" style="text-decoration: none;"><i><h2>"Taxonomy and systematics of the Australian Micropholcommatidae (Arachnida:Araneae)" </i><br>   <h5> by M.Rix<br>2009<br>The University of Western Australia</h5>  </h2></a></div>
+
+ <p>
+  EPERIELLA, NEW GENUS</p>
+  <p>
+  TYPE SPECIES: Eperiella alsophila, new species.
+  <p>
+  ETYMOLOGY: The generic name is derived from an arbitrary combination of letters. The gender is feminine.
+
+  </p>
+  <p>
+  AFFINITIES: The genus Eperiella appears to be the sister-lineage to a diverse clade of species in the genera Rayforstia, Normplatnicka, Raveniella, Guiniella, Eterosonycha and Epigastrina (Fig. 5.4).</p>
+  <p>
+  DIAGNOSIS: Species of Eperiella can be distinguished from all other Textricellini by the presence of a very long (length >> 5x width) embolus which coils around the margin of the tegulum (Figs 5.102, 5.106), and the presence of ‘drumstick-shaped’ receptacula with coiled insemination-ducts and posterior spermathecae (Fig.
+  5.103). Other diagnostic characters include the presence of only two peg teeth on the male cheliceral promargin (Fig. 5.108F).
+</p>
+<p>
+  DESCRIPTION: Very small, entelegyne Araneoidea: total length 0.70 to 1.00. Cephalothorax: Carapace without glandular depressions above maxillae; cuticle
+  without glandular pits (Fig. 5.106D). Eight (Figs 5.100C, 5.106A) or fewer eyes present
+  on anterior margin of pars-cephalica; AME, if present, smallest. Chelicerae with or
+  without bulging anterior projections in males; promargin with true teeth, a pair of fused
+  setal sockets adjacent to base of fang and two peg teeth in males (Fig. 5.108F); ectal
+  stridulatory ridges present in males.
+  Legs and female pedipalp: Legs three-clawed, covered with smooth or serrate
+  hair-like setae. Trichobothria present on legs; tibiae each with three (legs I-III) or four
+  (leg IV) trichobothria (Fig. 5.107D); metatarsi (legs I-III) each with single
+  trichobothrium (Fig. 5.107C). Female pedipalp entire, five-segmented; claw absent (Fig.
+  5.108D).
+  Abdomen: Abdomen oval; anterior sclerite present around epigastric region and
+  petiole; dorsal scute absent on males and females (Figs 5.100A-B); posterior sclerotic
+  ring surrounding spinnerets weakly sclerotised. Six spinnerets situated posterior to
+  fleshy colulus (Fig. 5.110); PMS of E. alsophila without AC gland spigots and with
+  posterior mAP gland spigot reduced to nubbin; PLS of E. alsophila with complete triad,
+  including enlarged, sinuous FL gland spigot. Anterior tracheal system with multiple
+  anteriorly - directed tracheae; posterior tracheal spiracle absent.
+  Genitalia: Male pedipalp (Fig. 5.109) relatively simple; trochanter with
+  modified prolateral seta forming stridulatory ‘tooth’; patella with retrolaterally - directed,
+  hooked ligulate retrolateral apophysis and ornate, ridged cuticular microstructure;
+  188
+  tegulum smooth, with curved, marginal evaginated tegular ridge; embolus exposed, very
+  long (length >> 5x width), coiling around margin of tegulum. Female genitalia (Fig.
+  5.103) with pair of separate, ‘drumstick-shaped’ receptacula with posterior
+  spermathecae; insemination-ducts coiled around receptacula; fertilisation-ducts
+  ventrally -looped.</p>
+
+
+
+    <div class="heading" style="margin-top:1vh;height:fit-content;width:45vw; float:right;padding:2vw;background-color: rgb(237, 237, 237);box-shadow: -2px 5px 5px rgba(0, 0, 0, 0.603);text-align: center;">Live taxonomy fetch:<br>
+      Family<p class="get_family" style="display:inline; font-weight: 600;font-style: italic;">sp:043001</p><br>
+      Genus<p class="get_genus" style="display:inline; font-weight: 600;font-style: italic;">sp:043001</p> <br>
+      Species<p class="get_species" style="display:inline; font-weight: 600;font-style: italic;">sp:043001</p>
+      </div>
+
+<br><br><br><br><br><br><br><br>
+<p>
+  DISTRIBUTION: Southern Chile, in Región Ibáñez del Campo (Aisén
+  province), Región de los Lagos (Chiloé, Llanquihue and Palena provinces) and in
+  southern Tasmania (Figs 5.203-5.204, 5.208).</p>
+  <p>
+  COMPOSITION: The two new species Eperiella alsophila and E. hastings.
+</p>
+<p>
+ETYMOLOGY: The specific epithet is a noun in apposition, taken from the type locality.
+</p>
+<p>
+DIAGNOSIS: Males and females of Eperiella hastings can be distinguished from E. alsophila by the presence of only six vestigial eye spots (Fig. 5.104C). Both sexes can also be recognised by the Tasmanian cave distribution (Fig. 5.204).
+MALE (holotype): Total length 0.77. Carapace 0.41 long, 0.34 wide. 
+</p>
+<p>Abdomen 0.44 long, 0.28 wide. Leg I femur 0.29. Body colour pale cream. Carapace raised anteriorly, not fused to sternum except around petiole; dorsal surface of pars-cephalica slightly convex in lateral view. Eyes reduced to six vestigial eye spots on anterior margin of pars-cephalica. Chelicerae each with bulging anterior projection; promargin with two peg teeth. Legs relatively short (leg I femur - carapace ratio 0.71); macrosetae absent. Abdomen oval, covered with hair-like setae; dorsal scute and lateral sclerotic strips absent. Pedipalpal patella with retrolaterally - directed, hooked lRPA and ornate, ridged cuticular microstructure; tegulum smooth, with curved, marginal ETR; embolus very long (length >> 5x width), coiling 3x around margin of tegulum (Fig. 5.105).
+
+</p>
+
+<p>
+FEMALE (allotype): Total length 0.94. Carapace 0.45 long, 0.32 wide.</p>
+
+<p>
+Abdomen 0.57 long, 0.36 wide. Leg I femur 0.27. Cephalothorax, legs pale tan-yellow;
+abdomen pale cream. Carapace raised anteriorly, not fused to sternum except around petiole; dorsal surface of pars-cephalica slightly convex in lateral view. Eyes reduced to six vestigial eye spots on anterior margin of carapace. Chelicerae without bulging anterior projections; promargin without peg teeth. Legs relatively short (leg I femur - carapace ratio 0.60); macrosetae absent. Abdomen oval, covered with hair-like setae; dorsal scute and lateral sclerotic strips absent. Pedipalp entire, five-segmented. Epigyne with distinctive, ‘drumstick-shaped’ external morphology (Fig. 5.104D); receptacula with globular posterior spermathecae; insemination-ducts coiled around receptacula; fertilisation-ducts ventrally - looped (Figs 5.103C-D).
+</p>
+<p>
+DISTRIBUTION: Known only from the cave Bug Hole in the Hastings karst of southern Tasmania (Fig. 5.204).
+OTHER MATERIAL EXAMINED: None.
+191
+REMARKS: Eperiella hastings is an extremely rare and enigmatic spider from
+the Hastings karst of southern Tasmania (Fig. 5.204). The species has no known close
+relatives in Australasia, and seems congeneric only with E. alsophila from southern
+Chile. The Hastings Caves are home to a significant diversity of troglobitic arthropods
+(Eberhard et al., 1991), and the presence here of this extraordinary species is of the
+greatest biogeographic interest and conservation concern.
+</p>
+
+<br><br><br><br><br><br>
+
+<!--SUB SUB miniACCORDION-->
+<script>
+const subacc_btns = document.querySelectorAll(".subacc_btn");
+
+subacc_btns.forEach((subacc_btn) => {
+subacc_btn.addEventListener("click", () => {
+if (subacc_btn.classList.contains("is-open")) {
+subacc_btn.classList.remove("is-open");
+} else {
+const subacc_btnsWithIsOpen = document.querySelectorAll(".is-open");
+subacc_btnsWithIsOpen.forEach((subacc_btnWithIsOpen) => {
+subacc_btnWithIsOpen.classList.remove("is-open");
+});
+subacc_btn.classList.add("is-open");
+}
+});
+});
+
+</script>
+
+<script>
+    document.querySelectorAll('.toggle-btn').forEach(button => {
+      button.addEventListener('click', () => {
+        const targetId = button.getAttribute('data-target');
+        const targetDiv = document.getElementById(targetId);
+
+        // Toggle hidden class
+        targetDiv.classList.toggle('hidden');
+
+        // Update button text
+        if (targetDiv.classList.contains('hidden')) {
+          button.textContent = `Zoom on`;
+        } else {
+          button.textContent = `Zoom off`;
+        }
+      });
+    });
+  </script>
+
+<script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js'></script>
+
+<!--MAIN miniACCORDION-->
+<script>
+$(function() {
+
+//BEGIN
+$(".miniaccordion__title").on("click", function(e) {
+
+e.preventDefault();
+var $this = $(this);
+
+if (!$this.hasClass("miniaccordion-active")) {
+$(".miniaccordion__content").slideUp(400);
+$(".miniaccordion__title").removeClass("miniaccordion-active");
+$('.miniaccordion__arrow').removeClass('miniaccordion__rotate');
+}
+
+$this.toggleClass("miniaccordion-active");
+$this.next().slideToggle();
+$('.miniaccordion__arrow',this).toggleClass('miniaccordion__rotate');
+});
+//END
+
+});
+</script>
+<script src="https://kre8.github.io/SpidGuid/js/fetchfam-gen-spec.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+const toggleButtons = document.querySelectorAll('input.toggle2');
+toggleButtons.forEach(button => {
+button.addEventListener('click', function() {
+const container = button.closest('.zoome');
+if (!container) return;
+const overlay = container.querySelector('.zoom_on_off');
+if (!overlay) return;
+const currentDisplay = window.getComputedStyle(overlay).display;
+overlay.style.display = (currentDisplay === 'none') ? 'block' : 'none';
+});});});
+function ZoomPan(e) {
+const container = this.getBoundingClientRect();
+const mouseX = e.clientX - container.left;
+const mouseY = e.clientY - container.top;
+const originX = (mouseX / this.offsetWidth) * 100;
+const originY = (mouseY / this.offsetHeight) * 100;
+this.getElementsByClassName("tiles")[0].style.transformOrigin = `${originX}% ${originY}%`;}
+Array.from(document.getElementsByClassName("tile")).forEach(c => {
+c.addEventListener("mousemove", ZoomPan);});
+var scale = 1,
+panning = false,
+pointX = 0,
+pointY = 0,
+start = { x: 0, y: 0 },
+zoom = document.getElementById("tile");
+</script>
+
+</body>
+</html>

@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en" >
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<title>T.domestica Hickman</title><link href="/CSS/tip_info_sz.css" rel="stylesheet">
+<script src="/js/tooltip_dictionary.js"></script>
+<link href="/css/jquery.magnify.css" rel="stylesheet">
+<link href="/css/PLAIN_BOOK_1.css" rel="stylesheet">
+
+<head>
+
+<!--Keep this bit as it differs from linked CSS-->
+<style>
+/*Side buttons*/
+.gallery{
+font-size: 15px;
+text-align: center; 
+background-color: rgb(112, 112, 112);
+padding-top: 5px;
+padding-left:2px; padding-right:2px;
+filter:drop-shadow(0px 8px 8px rgba(0, 0, 0, 0.482));
+color:white;
+padding-bottom: 5px;
+border-radius: 20px;
+border-top:2px solid white;
+border-right:1px solid white;
+border-left:1px solid rgb(50, 68, 69);
+border-bottom: 2px solid rgb(29, 39, 29);
+text-shadow: 1px -1px 1px black;  transform: scale(1);
+transition: all 250ms ease-in-out;
+word-wrap: break-word;
+width:40px;
+z-index: 9999999999999999;
+}
+.gallery:hover{
+transform: scale(0.9);
+transition: all 250ms ease-in-out;
+filter:drop-shadow(0px 5px 5px rgba(0, 0, 0, 0.79));
+}
+
+
+
+.image-set img {
+display: block;
+}
+
+.image-set a {
+display: inline-block;
+cursor: pointer;
+}
+
+
+.container {
+grid-template-columns: repeat(1, 100%);margin: auto;width:10vw; align-items: center;justify-content: center;justify-items: center;align-content: center;position: relative;background-color: white;
+}
+.box .container{
+position:fixed;
+z-index: 99999 !important;
+
+
+}
+.magnify-modal {
+position: absolute;
+z-index: 999999999999999999999999999999999999999999999 !important;
+width: 90vw;
+box-shadow: 0px 18px 18px rgba(0, 0, 0, 0.452);
+filter: drop-shadow(0px 18px 18px rgba(0, 0, 0, 0.452));
+height: 90vh;
+background-color: #ffffff;
+background-color: rgb(255, 255, 255);
+-webkit-box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.3);
+box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.3);
+cursor: default;
+}
+
+</style>
+<style>
+    .top_2col_grid{
+        display:grid; grid-template-columns: repeat(2,30% 70%);padding:10px;column-gap: 1vw;
+    }
+    .btn_popup{
+        position:relative;width:20vw;align-items: center;align-content:flex-start;vertical-align: middle;height:inherit
+    }
+    .image-set{
+        position:relative;width:20vw;margin: auto;height: 100%;align-items: center;align-content:flex-start;vertical-align: middle;
+    }
+    .gallery{
+        width:25vw;align-items: center;align-content:flex-start;vertical-align: middle;height:inherit;font-size: 22px;padding:5px;
+    }
+    .pru_mask::-webkit-scrollbar{
+    background-color: transparent;
+    display:none;
+    --scrollbarBG: rgba(16, 18, 19, 0.472);
+    --thumbBG: #90a4ae00;
+    height:0.001px;
+    pointer-events: none !important;
+    opacity:0;
+    background-color: #00000000;
+    }
+    .pru_mask::-webkit-scrollbar-track-piece{
+    width: 0.01px;
+    pointer-events: none !important;
+    background-color: transparent;
+    display:none;
+    height:0.001px;
+    --scrollbarBG: #cfd8dc00;
+    --thumbBG: #90a4ae00;opacity:0;
+    background-color: #00000000
+    }
+    .pru_mask::-webkit-scrollbar-track{
+    width: 0.01px;
+    pointer-events: none !important;
+    background-color: transparent;
+    display:none;
+    height:0.001px;
+    --scrollbarBG: #cfd8dc00;
+    --thumbBG: #90a4ae00;
+    opacity:0;
+    background-color:#00000000;
+    }
+    .pru_mask{
+        position:relative;float:right;
+        width:35vw; height:30vh;
+        overflow-x: hidden;padding:10px; overflow-y: visible;   filter:drop-shadow(1px 5px 5px black); margin:10px
+    }
+    .pru{
+        background-image:url(/images/act/m.prui_kingbrown87_ALA.webp); background-size:contain;background-repeat: no-repeat;background-position: 50% 25%;margin-top:10px;position:relative;float:right;font-size: 10px;text-align: center;width:35vw; height:44vh;
+    background-color: transparent;
+    }
+    .pru_text{
+        background-color: white;padding:5px; border-radius:20px; font-size: 14px; box-shadow: 1px 2px 2px black;
+    }
+    .H_image{
+    content:'Hickman';
+    color:black;
+    font-size: 12px;
+    float:right !important; 
+    
+    width:45vw; height: 60vw;padding-right: 1vw;
+    
+    background-image: url(/HTMLS/AG/ag_images/Teg_dom_commonspidersoftasmania_v_hickman.webp);
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-left: 50vw;
+    background-color: white;
+    padding:1vw;
+    background-position: 0% 40%;
+    }
+    .H_image::after{
+    content:'Hickman';
+    color:black;
+    font-size: 12px;
+    text-align: center;
+    clear: both;
+    
+    
+    }
+    </style>
+
+</head>
+
+
+<body style="padding:1vw;width:96vw" >
+    <!--<rex> 
+<div class="rex_box" style="position: absolute;display: inline;box-sizing: border-box;">
+
+<div class="rex" style=" margin-left:10vw !important;color:white; width:20vw;position:absolute;z-index: 99999999;"></div>
+
+<div class="rex4" style="position:absolute;z-index: 99999999; margin-left:10vw !important;color:aqua"></div>
+
+</div> 
+--> 
+
+<div class="poster3" style="z-index: -1 !important;"></div>
+<div class="poster4" style="z-index: -2 !important;"></div>
+
+<div class="top_2col_grid" >
+<div class="btn_popup">
+<div  class="image-set">
+<a class="gallery anim3" data-magnify="gallery" data-src="" data-caption="pg_71" data-group="a" href="/HTMLS/AG/ag_images/pg71_Commonspidersoftasmania_v_hickman.webp">View Original pages                </a>
+<a class="gallery anim4" data-magnify="gallery" data-src="" data-caption="pg_72" data-group="a" href="/HTMLS/AG/ag_images/pg72_Commonspidersoftasmania_v_hickman.webp" style="display:none">
+</a>
+<a class="gallery anim4" data-magnify="gallery" data-src="" data-caption="images" data-group="a" href="/HTMLS/AG/ag_images/Teg_dom_commonspidersoftasmania_v_hickman.webp" style="display:none"></a>
+</a>
+</div>
+</div>
+<p class="intro" style="position:relative; text-align: justify">
+This is a digitization of pg 71/72 of V. Hickman's booklet "Some common spiders of Tasmania" </p><br></div>
+</div>
+
+
+
+
+
+<div class="main_text"style="z-index: 99 !important;padding-right:2vw; padding-left:2vw;width:92vw;margin:auto; font-size:1.5em">
+<br>
+
+
+
+
+<h3 style="width:100%; text-align: center;">
+    <p style="text-align: center; width:100%;">Tegenaria domestica</p></h3>
+
+<p  style="font-size: 12px !important; line-height: 12px !important;">All measurements are in millimeters<br>
+⌀ = diameter
+ </p>
+
+<br>
+
+
+
+<p>
+    <span class="H_image" style="width:45vw;height:60vw;margin-left:2vw;pointer-events: none;box-shadow: -2px 5px 5px rgba(0, 0, 0, 0.607);padding:1vw"></span>
+    
+    In the 'key to families' provided in the outset Hickman states that Agelenidae have: "Tarsal trichobothria in a single row." as their definitive diagnostic in comparison to other spider families.
+  
+  
+  Following are the paragraphs penned by Hickman for Tegenaria domestica in Tasmania:
+  <br><br>
+  
+  "
+  This common house spider has a world-wide distribution and has probably been introduced into Tasmania by shipping.  It occurs mainly in buildings and is not found in the bush.
+  
+  The adult female is about 10 in body-length.  The carapace is usually light brown with a longitudinal dark brown band on each side.  
+  <br><br>
+  The sternum is pale brown in the middle, dark on each side with three pairs of lateral spots.  
+  <br><br>
+  The abdomen is light brown above, somewhat darker anteriorly.  The posterior half of the dorsal surface has about 5 dark chevrons, which in some specimens are broken on each side giving rise to the longitudinal rows of irregular dark patches, one row median and a row on each side.  The whole abdomen is clothed with long hairs. 
+  <br><br>
+  When viewed from above the front row of eyes appears recurved and the hind row procurved.  The AME are the smallest of the group.  The median ocular quadrangle is wider behind than in front.  All the eyes are mounted on black rings.  The AME are separated by less than 0.5⌀ and the ALE are almost contiguous. 
+  <br><br>
+  The thoracic furrow is longitudinal.  
+  <br><br>
+  The chelicerae are geniculate and furnished with well developed bosses.  There are three teeth on the promargin of the furrow and four on the retromargin.  The maxillae are parallel.  The labium is slightly longer than broad and is excavated on each side at the base.  
+  
+  The legs are long and slender, clothed with long hairs and armed with sharp spines.  Trichobothria are in two rows on the tibiae and in a single row on the metatarsi and tarsi. 
+  <br><br>
+  The epigynum has the form shown in text-fig 127.
+  <br><br>
+  The adult male has a body length of about 9  and resembles the female in general appearance but has longer legs.  The palp (TEXT-FIG. 128) has a dorsal and a retro-lateral-apophysis on the tibia in the distal third.
+  <br><br>
+  As mentioned previously this spider lives almost exclusively in buildings, especially in the cellars of houses.  
+  
+  <br><br>The web is generally in the form of a horizontal sheet leading into a corner or crevice, where the spider rests.  The egg sacs are white, lenticular and attached either to the web or to the adjacent wall."
+  
+  <br><br>
+  It is not stated by Hickman whether these specimens demonstrated leg bands or dark cardiac marks.  He does not specify a RTA with two branches, as described by some other authors (<a href="https://treatment.plazi.org/GgServer/html/BD701413E275B6085764FC63C0A414C1 " target="_new">plazi</a>) but may just be a matter of perspective/ dimorphism/ vicariance/ maturity. His drawing of the epigyne does not appear to match the illustrations for T.domestica found from other major descriptors of the species (<a href="https://araneae.nmbe.ch/data/246/Tegenaria_domestica" target="_new"> Compiled line drawings - Araneae.nmbe.com </a>).  It is perplexing that this species be included in "Common spiders of Tasmania" as only a handful of complete records, spanning two centuries, exist.  Atlas of Living Australia shows 13 mostly incomplete records (eg. no identifier listed, missing proof/data, no specimen found) for Tasmania over 150 years (<a href="https://biocache.ala.org.au/occurrences/search?q=lsid%3Ahttps%3A%2F%2Fbiodiversity.org.au%2Fafd%2Ftaxa%2Ff4a96c9e-21f7-4ede-96a4-a0e5d43cecf7&qualityProfile=ALA&fq=collectionUid%3A%22co198%22&qc=-_nest_parent_%3A*&fq=state%3A%22Tasmania%22" target="_new">See records ALA</a>).  Of these records 9 were well after the publication was printed.
+  </p>
+
+
+  <br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<br>
+
+
+
+</div>  
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+<!--FOR zoomable side popups-->
+<script src="/js/jquery.min.js"></script>
+<script>
+window.jQuery || document.write('<script src="js/vendor/jquery-1.12.4.min.js"><\/script>')
+</script>
+<script src="/js/vue.min.js"></script>
+<script src="/js/jquery.magnify.js"></script>
+</body>
+
+</html>

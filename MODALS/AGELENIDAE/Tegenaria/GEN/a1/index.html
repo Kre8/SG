@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en" >
+  <head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <link type="text/css" href="/CSS/3D_MODELS.css" rel="stylesheet"/>
+    <!--
+    <link type="text/css" href="/CSS/tooltop_accordion_zoom.css" rel="stylesheet"/>-->
+    <link type="text/css" href="/CSS/3d_style.css" rel="stylesheet"/>
+    <script defer src="/js/jquery.min.js"></script>    
+    <script type="module" src="/js/model-viewer.min.js"></script>
+
+</head>
+
+
+<body>
+<!--
+<div class="rex2" style="position:absolute; z-index:99999;width:10vw; height:3vh; background-color: aqua;color:black; margin-left:30vw;margin-top:5vh"></div>
+<div class="rex" style="position:absolute; z-index:99999; width:10vw; height:fit-content;background-color: rgb(255, 0, 166);color:black; margin-left:12vw;margin-top:5vh"></div>-->
+
+<model-viewer id="animate_pan" class="model-viewer" ar="" ar-modes="webxr scene-viewer quick-look" quick-look-browsers="safari chrome" id="configurator" camera-orbit="-40.03deg 22.5deg 46.61m" field-of-view="30deg" shadow-intensity="1.82" animation-name="playme"   orientation="0deg 0deg 0deg" bounds="tight"shadow-softness="0.49" data-js-focus-visible=""  camera-controls="" src="ag5.glb" interaction-prompt="none" style="overflow: visible;">
+
+<!--&    ==============  MODALS ================    -->
+<a class="modal-button">Tegenaria</a>
+<!--&    OPENING LINE   -->
+<div class="modal-container gridbox " id="Tegenaria">
+<div class="modal-content">
+<div>
+<button class="closer"></button>
+</div>
+<div class="" style="padding:10px;">
+
+<P style="color:black">
+  This page is still in developement- feel free to play<br>
+Tegenaria domestica<br>
+There is very little actual support for Agelenidae in Tasmania and a few rare cases within all of Australia.
+<br>The individual, incomplete, records can be read <a href="https://biocache.ala.org.au/occurrences/5990fb2e-ee56-4dfa-900b-027757e2133e"  target="_new">here.</a>  To see Hickman's description head over to the 'Tegenaria domestica Library' button and click it.
+
+</P>
+
+
+</diV></div></div>
+</div>
+
+<!--&    EPIGYNE MODAL    -->
+<div class="modal-container" id="Epigyne">
+<div class="modal-content">
+<div>
+
+</div>
+<nav class="accordion arrows" style="position:absolute">
+
+
+<input type="radio" name="accordion" id="epigyne_drop_2" />
+</nav>
+
+<p class="greybox" >Epigyne/vulva<br>
+</p>
+<button class="closer"></button>
+<figure class="spinnerimage" style="background-image: url(images/ag_epigyne_Angelo.webp);height:30vh"> <figcaption style="margin-left:5vw;">Angelo Bolzer and co. Plazi.com</figcaption>
+</figure>
+
+</diV></div></div>
+</div>
+
+<!--&    EYES MODAL    -->
+<div class="modal-container" id="Eyes"><figure class="jumbo" style="background-image: url(images/ag_Pierre_Anquet_Flickr.webp);"> <figcaption style="z-index:999;position:absolute;margin-top:1vh;color: rgb(0, 0, 0);background-color: white;">Pierre Anquet Flickr</figcaption>
+</figure>
+<div class="modal-content" style="">
+
+
+
+<!--anim_OUT and closer-->
+<div onclick="playAnimation('Key2','once')">
+
+<button class="closer" onclick="playAnimation('Key2','once')"></button>
+<!--MAIN TEXT-->
+
+<p class="greybox" >
+Eyes / ocelli<br>
+Two rows of eyes, each being approx. same diameter"
+</p>
+<!--IMAGE-->
+
+</div>
+</div></div>
+</div>
+
+
+<!--&  =====  PALPS MODAL  ====  -->
+<div class="modal-container" id="Palps">
+<figure class="jumbo" style="background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEiAjhGgiLnnf_rtT0_IykOv6DrQPPSikII43YGDrNkp5flz59tg9EqgS7BkFPlEn0dWn08Nwj43zEEPUp3Qv9apQcGGbgpDjGQpgDZSNEwt2YGdqqUVcbdxI8j5hF3eQhPgSntwrLER4NbhNSSW_AA7D9JLdU50_eLIvUBl6PQJHlnuhAxg4lI-o-AS6Q4/s600/Teg_dom_palp_Ponomarev%20et%20al.%202024a_araneae.nmbe.gif);"> <figcaption style="z-index:999;position:absolute;color: rgb(0, 0, 0);margin-left:2.5vw;background-color: white;">Ponomarev et al 2024
+  <br>Spiders of Europe</figcaption>
+</figure>
+<div class="modal-content" style="">
+
+
+
+<p class="greybox"  >Palpal/genital bulb<br>
+Notice branching apophysis on right side. The lateral branch is smaller than the dorsal one"</p>
+
+<!--palp_close--> 
+<div onclick="playAnimation('Key2','once')">
+<button class="closer" onclick="playAnimation('Key2','once')"></button>
+</div>
+</div></div>
+</div>
+
+<!--&    SPINNERETS MODAL    -->
+<div class="modal-container" id="Spinnerets">
+<div class="modal-content">
+<div>
+<button class="closer"></button>
+</div>
+<div class="greybox">
+<p>
+<h3 style="margin-top:-2vh">Spinnerets</h3><p>
+ Clerck's original description states:  "two long and curved, and two very small, fluffy spiny tips (spinnerets)." In all Agelenidae spinnerets are longer and clearly visible
+</p>
+<br><br></p>
+</div>  
+<!--IMAGE-->
+<figure class="spinnerimage" style="background-image: url(images/ag_spin_Magne\ Flaten_wiki.webp);"> <figcaption style="z-index:999;position:absolute;margin-top:1vh;color: rgb(0, 0, 0);margin-left:5.5vw;background-color: white;font-size: 12px;">Magne Flaten Wiki</figcaption>
+</figure>
+</diV></div></div>
+</div>
+
+
+<!--&  ====  LEG BAND MODAL  ====  -->
+<div class="modal-container" id="Legs" >
+<figure class="jumbo" style="background-image:url(images/ag_legs.webp)"> <figcaption style="z-index:999;position:absolute;color: rgb(0, 0, 0);margin-left:2.5vw;background-color: white;">Sankax Flickr</figcaption>
+</figure>
+<div class="modal-content">
+<div  onclick="playAnimation('Band2','once')">
+<button class="closer" onclick="playAnimation('Band2','once','loop')"></button>
+
+
+<p class="greybox"  >
+One of the major identifiers for T. domestica is leg bands.  However the recorded description of the specimens found in Tasmania do not include leg bands. </p>
+
+</div>
+</div>
+</div>
+
+
+<!--&  ====  HEAD MARKS MODAL  ====  -->
+<div class="modal-container" id="Head marks" >
+<div class="modal-content">
+<div  onclick="playAnimation('Head2','once')">
+<button class="closer" onclick="playAnimation('Head2','once','loop')"></button>
+
+<div class="write_wrapper penumbra cast" style="margin-left:2%;">
+
+<div class="write_up" style="font-size:100%">
+
+<h3 style="margin-top:-2vh">Head markings</h3><p style="font-size:100%">
+Viewed from above Tegenaria domestica has two parallel head markings.  It is important to check that these markings are not broken or patchy as this would indicate another species or genus </p>
+<br><br>
+</div>
+</div>  
+<div class="pic_move" style="background-image: url(/images/ag/ag_head_raffib128_inat.webp);"></div>
+</div>
+</div>
+</div>
+
+
+
+
+<!--^    ==============  BUTTONS  ================    -->
+
+<!--^HEAD MARK BUTTON-->
+<button class="Hotspot" onclick="playAnimation('Head','once')"  slot="hotspot-18" data-position="0.32553376637116016m 2.1728059819555683m -0.038880464438727m" data-surface="10 0 52 67 50 0.811 0.002 -0.187" data-visibility-attribute="visible" data-normal="-0.1921411734333624m 0.8583531944309266m -0.4757221490343651m" data-visibility-attribute="visible" data-orbit="-0.3deg 1.98deg 4.3m" field-of-view="26.26deg">
+       <div class="playdiv" onclick="playAnimation('Head','once')" > <a class="modal-button">Head marks</a></div>
+    </button>
+
+
+<!--^EPIGYNE BUTTON-->
+<button class="Hotspot" slot="hotspot-7" data-position="-0.32553376637116016m 2.1728059819555683m -4.038880464438727m" data-normal="-0.1921411734333624m 0.8583531944309266m -0.4757221490343651m" data-visibility-attribute="visible" data-orbit="0.3deg 199.98deg 4.3m" field-of-view="26.26deg">
+<a class="modal-button" style="color:black" >Epigyne</a>
+
+</button>
+
+<!--^EYES BUTTON-->
+<button class="Hotspot" slot="hotspot-6" data-position="-1.2m 2m -0.05m" data-normal="-0.5237701749047008m 0.35639550103230866m 2.7737228513648986m" data-visibility-attribute="visible"  data-orbit="0deg 90deg -12.61m" field-of-view="-340deg" >
+<a class="modal-button">Eyes</a>
+</button>
+
+
+<!--^PALPS BUTTON-->
+<button class="modal-button Hotspot playbtn"  onclick="playAnimation('Key1','once')" slot="hotspot-4" data-position="-2.2469634202144304m 0.21096652151313922m 2.938863128171679m" data-normal="0.8355839167526372m 0.41961081237570486m 0.35457902391670454m" data-visibility-attribute="visible" data-orbit="12.85deg 82.12deg -1.3m" field-of-view="-26.26deg"><div class="playdiv" onclick="playAnimation('Key1','once')" >
+<a class="modal-button">Palps</a></div>
+</button>
+
+
+
+
+<!--^SPINNERETS BUTTON-->
+<button class="Hotspot modal-button" slot="hotspot-11" data-position="0.6m 1.001m -5.09750016383282m" data-normal="0.17263272655163533m 0.644977079354186m 0.7444477878475377m" data-visibility-attribute="visible" data-orbit="180.3deg 80.98deg 14.3m" field-of-view="26.26deg">
+<a class="modal-button">Spinnerets</a>
+</button>
+
+
+<!--^LEG BANDS-->
+<button class="modal-button Hotspot playbtn"  onclick="playAnimation('Band2','reverse')" slot="hotspot-12" data-position="-4.241400327538242m 2.7077187602103354m 4.538242005044376m" data-normal="-0.5237701749047008m 10.35639550103230866m 10.7737228513648986m" data-visibility-attribute="visible" data-orbit="-34.73deg 71.05deg 10.13m" field-of-view="52.98deg">
+<div class="playdiv"8onclick="playAnimation('Band2','reverse')">	
+<a class="modal-button" >Legs</a></div></button>
+</div>
+
+
+</model-viewer>
+
+
+
+
+
+
+<!--ANIMATION-SCRIPT -->
+<script defer type="text/javascript">
+function playAnimation(animation_name,animation_type) {
+const modelViewer = document.querySelector("model-viewer");   
+modelViewer.animationName = animation_name;
+if (animation_type == 'once') {
+console.log('once');
+modelViewer.play({repetitions: 1});
+console.log(modelViewer);
+modelViewer.addEventListener('finished', pause);
+}else if(animation_type == 'once'){
+console.log('once');
+modelViewer.play();
+}
+} 
+const pause = () => {
+const modelViewer = document.querySelector("model-viewer");
+modelViewer.pause();
+} 
+const finished = () => {
+const modelViewer = document.querySelector("model-viewer");
+modelViewer.finished();
+} 
+(() => {
+const modelViewer = document.querySelector('.Hotspot');
+
+self.setInterval(() => {
+modelViewer.animationName = modelViewer.animationName === 'play' ?
+'pause' : 'play';
+}, 0);
+})();
+
+
+
+
+</script>
+
+
+<!--CONFIG_HOTSPOT_ORBIT_MOD VIEWER-->
+
+<script type="module">
+const modelViewer = document.querySelector("#animate_pan");
+const annotationClicked = (annotation) => {
+let dataset = annotation.dataset;
+modelViewer.cameraTarget = dataset.target;
+modelViewer.cameraOrbit = dataset.orbit;
+modelViewer.fieldOfView = '45deg';
+}
+
+modelViewer.querySelectorAll('button').forEach((hotspot) => {
+hotspot.addEventListener('click', () => annotationClicked(hotspot));
+});
+</script>
+
+<!--modal script-->
+<script>
+function openModal(button) {
+const buttonText = button.textContent;
+const modalId = buttonText;
+
+const modal = document.getElementById(modalId);
+if (modal) {
+modal.style.display = 'block';
+setTimeout(() => {
+modal.style.opacity = '1';
+}, 50); // Delaying to ensure transition starts properly
+
+modal.querySelector('.closer').addEventListener('click', () => {
+modal.style.opacity = '0';
+setTimeout(() => {
+modal.style.display = 'none';
+}, 300); // After transition, hide modal
+});
+
+window.addEventListener('click', (e) => {
+if (e.target === modal) {
+modal.style.opacity = '0';
+setTimeout(() => {
+modal.style.display = 'none';
+}, 300); // After transition, hide modal
+}
+});
+}
+}
+
+const modalButtons = document.querySelectorAll('.modal-button');
+modalButtons.forEach((button) => {
+button.addEventListener('click', () => {
+openModal(button);
+});
+});
+function openModalOnLoad() {
+  // Replace 'Epigyne' with the actual text content of the button you want to open on page load
+  const buttonTextToOpen = 'Tegenaria';
+
+  const buttonToOpen = Array.from(document.querySelectorAll('.modal-button')).find(button => button.textContent === buttonTextToOpen);
+
+  if (buttonToOpen) {
+    openModal(buttonToOpen);
+  }
+}
+
+// Call the openModalOnLoad function after the script
+document.addEventListener('DOMContentLoaded', openModalOnLoad);
+</script>
+<!--
+<script defer  src="/js/tooltip_dictionary.js"></script>-->
+</body>
+</html>

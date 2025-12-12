@@ -1,0 +1,6348 @@
+<!DOCTYPE html>
+<html lang="en" ><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="UTF-8">
+<title>TAS_SPIDER_GUIDER</title>
+<head>
+
+<script src="/js/tooltip_dictionary.js"></script>
+
+<style>
+.tooltip-word{
+color:rgb(253, 226, 231);
+z-index: 1 !important;
+cursor: pointer;
+pointer-events: all;
+z-index: 999999999999999999999999999!important;
+
+}
+.tooltip-word span{
+color:rgb(40, 40, 139);
+z-index: 999999999999999999999999999999999999999999999999999999999 !important;
+background-color: white;
+cursor: pointer;
+position:absolute !important;
+font-size: 16px;
+border-radius:20px;
+height:fit-content;
+z-index: 999999999999999999999999999!important;
+padding:10px;
+margin-left:-70px;
+box-shadow: 2px 5px 6px rgba(0, 0, 0, 0.505);
+margin-top:-60px;
+
+}
+
+.tooltip-text{
+z-index: 1;
+cursor: pointer;
+pointer-events: none;
+color:rgb(189, 88, 21);
+font-size: 16px;
+text-align: left;
+}
+
+.tooltip-text span{
+z-index: 999999999999999999999999999!important;
+cursor: pointer;
+pointer-events: none;
+
+}
+
+
+
+</style>
+<!--STATIC-->
+<style>
+@keyframes slideout{
+0%{
+transform: translateX(-50vw);
+}
+100%{
+transform: translateX(0vw);
+}
+}
+@keyframes slidein{
+0%{
+right:-30vw
+}
+100%{
+right:0;
+}
+}
+@keyframes btncolour{
+0%{
+background: rgb(105, 105, 105);
+background: radial-gradient(circle, rgb(123, 121, 122) 7%, rgba(255,255,255,1) 18%, rgba(227,227,227,1) 87%, rgba(255,255,255,1) 100%);
+}
+50%{
+background: rgb(174, 174, 174);
+background: radial-gradient(circle, rgb(225, 225, 225) 2%, rgb(179, 179, 179) 36%, rgba(227,227,227,1) 87%, rgba(255,255,255,1) 100%);
+}
+100%{
+background: rgb(136, 136, 136);
+background: radial-gradient(circle, rgb(114, 114, 114) 7%, rgb(156, 156, 156) 100%, rgba(227,227,227,1) 100%, rgba(255,255,255,1) 100%);
+}
+}
+@keyframes introme{
+0%{
+border-radius: 50%;
+filter: blur(50px);
+transform: scale(0);
+}
+100%{
+border-radius: 0%;
+filter: blur(0px);
+transform: scale(1);
+}
+}
+@keyframes mod_in{
+0%{
+margin-left:100%;
+
+height:0%;
+}
+100%{
+margin-left:0%;
+height:100%;
+
+}
+}
+@keyframes img_in{
+0%{
+margin-left:-100%;
+transform: translateX(-100vw);
+height:0%;
+}
+100%{
+margin-left:0%;
+height:100%;
+transform: translateX(0vw);
+}
+}
+@keyframes flip{
+0%{
+transform: rotateY(-180deg) scaleY(0);
+
+}
+100%{
+
+}
+}
+.rex{
+background-color: white !important;position:absolute;margin-left:50px;height:30px;width:70px;z-index: 99;margin-top:2vh
+}
+.rex2{
+background-color: white !important;position:absolute;float:right;height:30px;width:70px;margin-left:150px;z-index: 99;margin-top:2vh
+}
+.modal::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.button_tray::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.buffer::-webkit-scrollbar {
+width: 0.1px;display:none;
+}
+.popupmod::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+#speciesModal::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+#speciesGrid::-webkit-scrollbar {
+width: 0.1px;display:none;
+}
+#selected-filters::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+#speciesGrid .species_list::-webkit-scrollbar {
+width: 0.1px;display:none;
+}
+#filter-buttons::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.accordion__content::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.accordion::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.modal-content::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+html{
+width:102vw;
+height:100vh;
+overflow: visible;
+position: fixed;
+left:-1.5vw;
+padding:0 !important;
+pointer-events: none;
+
+
+}
+body{
+width:102vw;
+height:100vh;
+overflow: visible;
+position: fixed;
+left:-1.5vw;
+padding:0 !important;
+pointer-events: none;
+
+
+}
+
+li, .no-result {float: left;
+height:0;
+list-style: none;
+}
+.canvasframe{
+width:fit-content; height:fit-content; position:absolute;pointer-events: none !important;margin-top:-5vh;z-index: 1 !important;
+}
+.scenelong{
+position: absolute;margin-left:-0.5vw;transform: scale(1.1);margin-top:1vh; width:100%;z-index: 1 !important;pointer-events: none;
+}
+html::-webkit-scrollbar {
+width: 0.1px;
+height:100vh;
+display:none;
+pointer-events: none;
+
+}
+body::-webkit-scrollbar {
+width: 0.1px;
+display:none;
+pointer-events: none;
+
+}
+.buffer::-webkit-scrollbar {
+width: 0.1px;
+display:none;
+
+}
+
+.species:nth-child(1) {animation-delay: 0.0s; }
+.species:nth-child(2) {animation-delay: 0.1s; }
+.species:nth-child(3) {animation-delay: 0.2s; }
+.species:nth-child(4) {animation-delay: 0.3s; }
+.species:nth-child(5) {animation-delay: 0.4s; }
+.species:nth-child(6) {animation-delay: 0.5s; }
+.species:nth-child(7) {animation-delay: 0.6s; }
+.species:nth-child(8) {animation-delay: 0.7s; }
+.species:nth-child(9) {animation-delay: 0.8s; }
+.species:nth-child(10) {animation-delay: 0.9s; }
+
+.genus:nth-child(1) {animation-delay: 0.0s; }
+.genus:nth-child(2) {animation-delay: 0.1s; }
+.genus:nth-child(3) {animation-delay: 0.2s; }
+.genus:nth-child(4) {animation-delay: 0.3s; }
+.genus:nth-child(5) {animation-delay: 0.4s; }
+.genus:nth-child(6) {animation-delay: 0.5s; }
+.genus:nth-child(7) {animation-delay: 0.6s; }
+.genus:nth-child(8) {animation-delay: 0.7s; }
+.genus:nth-child(9) {animation-delay: 0.8s; }
+.genus:nth-child(10) {animation-delay: 0.9s; }
+.flip{
+animation: flip 1s both ease-in-out;
+}
+@keyframes flip{
+0%{
+transform: rotateY(-180deg) scaleY(0);
+
+}
+100%{
+
+}
+}
+.spotlight{
+position:fixed; 
+width:104vw; 
+height:102vh;
+margin-left: -2vw;
+z-index: 9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999!important;
+outline: 50px solid rgb(0, 0, 0); 
+outline-offset: -10px;
+transform-origin: center;
+margin-top:-2vh; 
+filter: blur(5px) drop-shadow(0px 10px 10px black);  
+box-shadow: 10 0 200px rgba(0,0,0,0.9) inset;
+pointer-events: none;
+display: block;
+box-sizing: content-box;
+
+}
+.masked {
+-webkit-mask: radial-gradient(45vw,#0000 98%,#000) 0 0;
+transition:.05s linear;
+cursor:pointer;
+position: fixed;
+z-index: 99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999!important;
+width:107vw;
+height:160vh;
+background-color: rgba(0, 0, 0, 0.445); 
+margin-top:-30vh; 
+transform: scaleY(1.4) scaleX(1.05);
+margin-left:-2vw; 
+transform-origin: center center;   
+box-shadow: 10 0 200px rgba(0,0,0,0.9) inset;
+pointer-events: none;
+display: block;
+box-sizing: content-box;
+}
+
+</style>
+
+<!--POPUP-CARD BUTTONS-->
+<style>
+
+
+.closer_two{
+top:2vh;
+left:0;
+font-size: 20px;
+color:red;
+position: absolute;
+z-index: 99999999999999 !important;
+pointer-events: all;
+cursor: pointer;
+width:70px;
+height:30px;
+}
+/*remember the modal button is called popup - not very bright of me*/
+.popupmod {
+display: none; 
+position: absolute;
+z-index: 9999999999 !important;
+width: 105vw;
+height: 102%;
+-webkit-backdrop-filter: blur(10px);
+filter:drop-shadow(0 5px 15px rgba(0,0,0,0.3));
+top:4vh;
+background-color: #00000080;
+pointer-events: none;
+transform: translateY(3vh);
+}
+.popmodinner {
+position: absolute;
+display:block;
+box-sizing: border-box;
+padding: 20px;
+
+width: 100%;
+height:100%;
+box-shadow: 0 5px 15px rgba(0,0,0,0.3);z-index: 999 !important;
+pointer-events: none;
+
+}
+.modal_iframe {
+width: 100vw;height: 100vh;border: none;pointer-events: all;transform-origin: center;z-index: 9999 !important;justify-content: center; justify-self: center; transform-origin: center; align-self: center; align-items: center;top:3%;
+
+}
+.flip{
+animation: flip 1s both ease-in-out;
+}
+
+</style>
+
+<!--Species_list modal-->
+<!--when clicking genus name - popup-->
+<style>
+#speciesGrid .species_list .species  .myname{
+position:absolute;
+align-items: center;
+align-self: center;
+align-content: center;
+justify-content: center;
+justify-items: center;
+justify-self: center;
+vertical-align: middle;
+z-index: 999;
+
+pointer-events: all;
+
+}
+.modal-content img{
+box-shadow: -2px 5px 5px rgba(0, 0, 0, 0.432);
+animation: img_in 1s ease-in-out;  
+transition: all 1s ease-in-out;
+z-index: 100 !important;z-index: 99;
+pointer-events: none;
+}
+.modal-content {
+padding-bottom: 50px;
+width:90%;
+margin-left:0%;
+border-radius: 30px;
+padding-left:8%;
+margin-top:50px;
+z-index: 1100 !important;
+display:block;
+position: absolute;
+box-sizing: border-box;
+pointer-events: none;
+}
+
+.close {
+font-weight: bold;
+pointer-events: all;
+z-index: 99999999999999 !important; 
+background-color: rgba(255, 255, 255, 0);
+width:50px;
+height:50px;
+position:fixed;
+top:0;
+left:50px;
+color:rgb(255, 255, 255); 
+font-size: 3em;
+background-color: black;
+border-radius:50px;
+text-align: center;
+filter:drop-shadow(-2px 3px 3px rgba(0, 0, 0, 0.642))
+}
+
+.close:hover,
+.close:focus {
+color: rgb(255, 0, 0);
+text-decoration: none;cursor: pointer;pointer-events: all;
+}
+
+#speciesModal{
+width:90vw;
+z-index: 999 !important;
+overflow: scroll;
+position:fixed;
+justify-content: space-around;
+justify-items: center;
+align-items: center;
+align-content: center;
+height:100vh;
+pointer-events: none;
+}
+
+.speciesModal {
+display: none; 
+position: fixed;
+z-index: 100 !important;
+top:0;
+pointer-events: all;
+width: 100vw;
+height: 100%
+;z-index: 99 !important;
+justify-content: space-around;
+justify-items: center;
+align-items: center;
+align-content: center;
+pointer-events: none;
+
+}
+
+#speciesGrid{
+display: flex;
+flex-wrap: wrap; 
+width:90vw;
+border-radius: 20px;
+position:fixed;
+z-index: 99;
+height:fit-content;
+backdrop-filter: blur(2px);
+background-color: #000000f3;
+padding:20px;
+padding-bottom:none;
+margin-top:2vh;
+top:1vh;
+left:1vw;
+overflow: scroll;
+box-shadow: -2px 10px 10px rgba(0, 0, 0, 0.532);
+border-bottom:20px solid #000000f3;
+border-top:20px solid #000000f3;
+border-left:20px;
+border-right:20px;
+outline:2px solid rgb(0, 0, 0);
+outline-offset: -20px ;
+padding-right:30px;
+padding-left:30px;
+pointer-events: none;
+
+}
+#speciesGrid .species_list{
+width:100%;
+display: grid;
+flex-wrap: wrap; 
+grid-template-columns: 1fr 1fr 1fr 1fr;
+column-gap: 10px;
+row-gap: 10px;
+justify-content: space-around;
+justify-items: center;
+align-content: space-around;
+align-items: center;
+padding:20px;
+overflow: visible;
+top:-10px;
+pointer-events: none;
+}
+
+
+#speciesGrid .species_list .species{
+background-color: transparent;
+
+min-height: 25vw;
+overflow: visible;
+box-shadow: -2px 5px 5px rgba(0, 0, 0, 0.532);
+pointer-events: none;
+}
+
+#speciesGrid .species_list .species .cutter{
+overflow: hidden;
+position:relative;
+display: inline-block;
+box-sizing: border-box;
+pointer-events: none;
+}
+
+.speciestext{
+display:block;
+pointer-events: all;
+}
+
+#speciesGrid .species_list .species .cutter img{
+position:absolute;
+margin-left:-50%;
+width:100%;
+height:100%;
+object-fit: cover;
+pointer-events: none;
+}
+
+</style>
+
+<!--MAIN-->
+<style>
+.shine-layer {
+position: absolute;
+top: 0;
+left: 0;
+width: 120%;
+height: 100%;
+background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0.1));
+pointer-events: none;
+transform: translateX(-100%) translateY(-100%);
+z-index:999;
+filter:blur(12px);
+opacity:0.4;
+border-radius: 50%;
+pointer-events: none;
+
+}
+.buffer{
+width:100vw;
+height:100vh;
+pointer-events: all;
+position:fixed;
+top:0;
+z-index: 999 !important;
+overflow: scroll;
+left:0;
+}
+
+.FamilyName{
+pointer-events: none !important;
+position: absolute;
+text-align: center;
+align-self: flex-start;
+height:40px !important;
+width:inherit;
+font-size: 1.5em;
+font-weight: 700;
+font-weight: bold;
+z-index: 999 !important;
+background-image: linear-gradient(
+to right,
+#dcbe51 0,
+#cba651 22%, 
+#f6ea7a 45%,
+#f4f6c0 50%,
+#f6f67a 55%,
+#ebed70 78%,
+#f9f474 100%
+);
+filter: drop-shadow(-1px 2px 2px rgba(0, 0, 0, 0.701));
+color:rgba(138, 99, 32, 0.5);
+-webkit-background-clip:text;
+text-transform: uppercase;
+-webkit-text-stroke: 0.4px  rgba(255, 255, 255, 0.616);
+text-shadow:-2px 3px 3px rgba(62, 40, 10, 0.403);
+-webkit-text-fill-color: linear-gradient(
+to right,
+#46252377 0,
+#160f05 22%,
+#c2822864 45%,
+#524a3875 50%,
+#f67aec 55%,
+#460737 78%,
+#462523 100%
+);
+margin-top:-40px;
+}
+
+.mysearch{
+z-index:999999 !important;position:absolute;pointer-events: all;margin-top:5px;box-shadow: -2px 5px 5px rgba(0, 0, 0, 0.705);padding:10px;background-color: #160f056c;margin-left:67%;font-weight: 700;color:white;text-align: center;font-size: 1em;border-radius: 40px;text-shadow: 1px 0.5px o.5px white;
+}
+.shadowman{
+height:100vh; width:100vw;z-index: 9;position:absolute;pointer-events: none;
+}
+#filtered-results {
+width:100vw;
+display: grid;
+grid-template-columns: repeat(1, 100%);
+gap: 10px;
+z-index: 9 !important;
+position: absolute;
+}
+
+#filtered-results {
+width:100vw;
+display: grid;
+grid-template-columns: repeat(1, 100%);
+padding-top:80px;
+margin-top:-30px !important;
+
+
+}
+
+</style>
+
+<!--FAM_CARDS-->
+<style>
+#filtered-results .fam_cards{
+justify-content: space-around;
+justify-items: center;
+align-content: space-around;
+align-items: center;
+}
+#filtered-results .fam_cards.unfiltered{
+justify-content: space-around;
+justify-items: center;
+align-content: space-around;
+align-items: center;
+}
+.fam_cards.unfiltered{
+justify-content: space-around;
+justify-items: center;
+align-content: space-around;
+align-items: center;
+}
+#filtered-results .fam_cards.filtered{
+justify-content: space-around;
+justify-items: center;
+align-content: space-around;
+align-items: center;
+}
+
+
+#filtered-results .Fam_Cards{
+display: flex; 
+flex-wrap:wrap;
+flex-direction: row;  
+width:95vw;
+justify-content: space-around;
+justify-items: center;
+align-content: space-around;
+align-items: center;
+}
+
+.Fam_Cards {
+display: grid; 
+flex-wrap:wrap;
+flex-direction: row;
+margin-bottom: 40px;
+background-color: rgba(0, 0, 0, 0.594);
+min-width: 80vw;
+width:fit-content;
+justify-items: center;
+vertical-align: middle;
+min-height: 120px;
+border-radius:10px;
+height:100%;
+padding:10px;
+padding-bottom: 20px;
+justify-self: center;
+justify-content: space-around;
+height:fit-content;
+border-top:2px solid rgba(255, 255, 255, 0.822);
+border-right:1px solid rgba(255, 255, 255, 0.58) ;
+border-left:1px solid rgba(114, 112, 112, 0.58) ;
+border-bottom:2px solid rgba(52, 51, 51, 0.58) ;
+box-sizing: border-box;
+z-index: 99 !important;
+max-width: 95vw;
+block-size: max-content;
+align-content: space-around;
+align-items: center;
+}
+
+.filtered .Fam_Cards {
+display: grid; 
+align-content: space-around;
+align-items: center;
+flex-wrap:wrap;
+overflow: hidden;
+max-width: 95vw;
+justify-items: center;
+vertical-align: middle;
+justify-self: center;
+min-width: 70vw;
+justify-content: space-around;
+z-index: 99 !important;
+}
+
+.unfiltered .Fam_Cards {
+display: grid; 
+flex-wrap:wrap;
+flex-wrap:wrap;
+flex-direction: row;
+border-top:2px solid white;
+padding:10px;
+pointer-events: none;
+block-size: max-content;
+box-sizing: border-box;
+z-index: 99 !important;
+max-width: 95vw;
+justify-items: center;
+vertical-align: middle;
+justify-self: center;
+min-width: 70vw;
+align-content: space-around;
+align-items: center;
+justify-content: space-around;
+}
+
+</style>
+
+<!--GENUS-->
+<style>
+.genus.filtered .species_list{
+display:grid;
+width:85vw;
+pointer-events: none;
+row-gap: 2vh; 
+}
+.genus {
+width:120px;
+background-color: #000000a5;
+flex-wrap: wrap;
+margin:5px;
+opacity:1;
+position:relative;
+display: grid;
+margin-bottom:10px;
+border-radius: 20px;
+border-top:1px solid rgba(255, 255, 255, 0.822);
+border-right:1px solid rgba(255, 255, 255, 0.58) ;
+border-left:1px solid rgba(114, 112, 112, 0.58) ;
+border-bottom:2px solid rgba(52, 51, 51, 0.58) ;
+animation: flip 500ms ease-in-out;
+block-size: max-content;
+box-sizing: border-box;
+pointer-events: none;
+z-index: 99 !important;
+align-items: center;
+justify-content: center;
+}
+.source{
+position: absolute;
+z-index: 9999 !important;
+color: rgba(255, 255, 255, 0);
+font-size: large;
+text-align: center;
+width:100%;
+height:20px;
+display: none;
+box-sizing: border-box;
+
+}
+.Fam_Cards.filtered .genus{
+z-index: 99 !important;
+justify-content: space-around;
+justify-items: center;
+align-content: space-around;
+align-items: center;
+}
+
+.genus.filtered {
+background-color: #000000a5;
+flex-wrap: wrap;
+height:fit-content;
+grid-template-columns: unset;
+pointer-events: none;
+border-radius: 20px;
+overflow: visible;
+padding:20px;
+justify-items: center;
+vertical-align: middle;
+justify-self: center;
+justify-content: space-around;
+z-index: 99 !important;
+
+}
+.author{
+position:absolute;
+z-index: 999 !important;
+color:white;
+background-color: rgba(0, 0, 0, 0.479);
+bottom:-5%;
+right:-2%;
+text-align: right;
+width:fit-content;
+box-shadow: -2px 2px 2px rgba(0, 0, 0, 0.852);
+border-right:1px solid white;
+border-top:1px solid white;
+border-bottom:1px solid rgb(35, 32, 32);
+pointer-events: none;
+
+
+}
+.genus.unfiltered  {
+display: flex;
+width: 100%; 
+border-radius: 20px;
+pointer-events: none;
+block-size: max-content;
+box-sizing: border-box;
+pointer-events: none;
+justify-content: space-around;
+justify-items: center;
+align-content: space-around;
+align-items: center;
+}
+.mygenname:hover{
+width:fit-content;
+transition: all 300ms ease-in-out;
+font-size: 14px;
+border-radius: 10px;
+}
+.mygenname{
+position:absolute;
+z-index: 9999!important;
+background-color: #000000;
+color: white;
+width:20px;
+height: fit-content;
+font-size: 8px;
+padding:5px;
+text-align: center;
+align-items: center;
+align-self: center;
+align-content: center;
+justify-content: center;
+justify-items: center;
+justify-self: center;
+vertical-align: middle;
+top:8px;
+left:-5px;
+border:6px solid black;
+border-right: 8px solid black;
+border-radius: 50px;
+padding:5px;
+filter:drop-shadow(-2px 2px 2px black);
+overflow: hidden;
+pointer-events: all;
+transition: all 300ms ease-in-out;
+outline: 1px solid white;
+}
+.myname{
+position:absolute;
+z-index: 999999999999999999999999999999999999999 !important;
+background-color: #00000076;
+color: white;
+width:100%;
+height: fit-content;
+border:none;
+text-align: center;
+align-items: center;
+align-self: center;
+align-content: center;
+justify-content: center;
+justify-items: center;
+justify-self: center;
+vertical-align: middle;
+padding: 5px;
+border-radius: 30px;
+pointer-events: all;
+cursor:pointer;
+transform: translateX(0%) translateY(-13px);
+opacity:0;
+
+
+box-sizing: border-box;
+}
+.genus:nth-child(1) .unfiltered  .species_list .species .myname{
+pointer-events: all !important; 
+opacity:1 !important;
+position: absolute;
+width:100px;
+height:100px;
+background-color: pink;
+display:block;
+z-index: 99999999999999999999999999999999;
+
+}
+/*THIS IS THE MAGNIFY BUTTON*/
+.genustext{
+height:40px;
+width:40px;
+position: absolute;
+z-index: 99999999 !important;
+color:rgba(0, 0, 0, 0);
+cursor: pointer;
+background-image: url(images/0_extra/mag.webp);
+background-repeat: no-repeat;
+
+pointer-events: all;
+background-size: contain;margin-left:75%;
+pointer-events: all;
+transition: all 100ms ease-in-out;
+filter:drop-shadow(-2px 2px 2px black);
+
+}
+/*THIS IS THE MAGNIFY BUTTON*/
+.genustext:hover{
+transition: all 100ms ease-in-out;
+transform: scale(1.2);
+
+
+filter:drop-shadow(-2px 5px 5px black);
+}
+/*THIS IS THE MAGNIFY BUTTON*/
+.filtered .genustext {
+background-image: none;
+height:0px;
+width:0px;
+pointer-events: all;
+}
+.genus .genus_image{
+width: 100%;
+overflow: hidden;
+height:100%;
+pointer-events: none;
+object-fit: cover;
+border-radius: 20px;
+border-top:2px solid rgba(255, 255, 255, 0.822);
+border-right:1px solid rgba(255, 255, 255, 0.58) ;
+border-left:1px solid rgba(114, 112, 112, 0.58) ;
+border-bottom:2px solid rgba(52, 51, 51, 0.58) ;
+}
+.genus_image{
+margin-top:0px;
+position: absolute;
+width:100%;
+z-index: 99 !important;
+pointer-events: all;
+cursor: pointer;
+pointer-events: none;
+
+}
+.filtered .genus_image{
+opacity:0;
+pointer-events: none;
+}
+.genus_image .unfiltered{
+display:block;
+opacity:1;
+}
+/*THIS IS THE DISPLAYED GENUS NAME*/
+.gen_btn{
+position: absolute;
+perspective: 700;
+z-index: 999 !important;
+margin-top: -105%;
+cursor: pointer;
+width:fit-content;
+font-weight: 700;
+pointer-events: all;
+padding:5px;
+font-size: 70%;
+font-family: 'Courier New', Courier, monospace;
+box-shadow: -2px 6px 6px black;
+cursor:pointer;
+border:none;
+transition: all 100ms ease-in-out;
+transition: 200ms ease-in-out;
+border-radius: 10px;
+float:inline-end
+}
+/*THIS THE DISPLAYED GENUS NAME*/
+.gen_btn:hover{
+background-color: white;
+color: black;
+z-index: 99999999999999999 !important;
+box-sizing: border-box;
+border-radius: 7px;
+transition: 200ms ease-in-out;
+box-shadow: -2px 6px 6px black
+}
+.genus .cutter{
+width:100%;
+height:100%; overflow: hidden;
+position:absolute;
+border-radius: 20px;
+pointer-events: none;
+z-index: 99 !important;
+}
+/*THIS IS THE DISPLAYED GENUS NAME OF FIRST CARD*/
+.genus:nth-child(2) .gen_btn{
+font-family: 'Courier New', Courier, monospace;
+color:transparent;
+padding:none;
+padding-left:10px;
+line-height: 10px;
+padding-bottom:0px;
+border:none;
+margin-left:-10px;
+margin-top:-105%;
+background-color: #f5f5b1;
+border-radius: 10px;
+z-index: 999 !important;
+font-weight: 700;
+border-bottom:1px solid rgb(90, 90, 90);
+border-right:1px solid rgb(90, 90, 90);
+border-top: 1px solid white;
+
+}
+.genus:nth-child(2) .mygenname{
+opacity:0
+}
+.genus:nth-child(2) .gen_btn::after{
+content: 'Library, 3D, Data';
+background-position: -50% 0%;
+font-size: 80%;
+color:rgb(0, 0, 0);
+text-align: center;
+font-family: 'Courier New', Courier, monospace;
+text-overflow: ellipsis;
+width:100px;
+margin-left:-25px;
+line-height: -10px;
+font-weight: 900;
+padding:2px;
+}
+
+.filtered  .genus .species_list img{
+height:100%;
+width:auto;
+pointer-events: none;
+}
+
+</style>
+
+<!--SPECIES_LIST-->
+<style>
+
+.species_list {
+display: flex; /* Stack species lists vertically */
+/* Space above species list */
+margin-top: 100px;
+flex-wrap: wrap;
+justify-content: space-between;
+pointer-events: none;
+}
+
+.filtered .species_list {
+position:relative;
+display: flex;
+width:80vw;
+height:fit-content;
+padding-bottom: 0px;
+column-gap: 0px;
+margin-bottom: 20px;
+margin-top: 10px;
+flex-wrap: wrap;
+pointer-events: none;
+
+
+}
+
+.unfiltered .species_list {
+display: none;
+position:absolute;
+height:fit-content;
+pointer-events: none;
+}
+.filtered .species_list .popup{
+position: absolute;
+margin-top:-100%;
+pointer-events: all;
+cursor: pointer;
+}
+.filtered .species_list .myname{
+position: absolute;
+margin-top:-100%;
+width:150px;
+height:50px;
+align-items: center;
+align-self: center;
+align-content: center;
+justify-content: center;
+justify-items: center;
+justify-self: center;
+vertical-align: middle;
+
+}
+.filtered .species_list .mygenname{
+position: absolute;
+margin-top:-100%;
+width:fit-content;
+height:50px;
+align-items: center;
+align-self: center;
+align-content: center;
+justify-content: center;
+justify-items: center;
+justify-self: center;
+vertical-align: middle;
+
+}
+</style>
+
+<!--SPECIES-->
+<style>
+.famtitle{
+width:200px;
+height:60px;
+position:absolute;
+color: rgba(0, 0, 255, 0);
+top:-50px
+}
+.species:nth-child(1) .famtitle{
+color:pink;
+text-transform: uppercase;
+}
+.species:nth-child(1) .popup{
+color:rgb(0, 0, 0);
+text-transform: uppercase;
+}
+
+#speciesGrid .species_list .species  .popup{
+position:absolute;
+margin-left:-101%;
+z-index: 999;
+box-shadow: 2px 4px 4px rgba(0, 0, 0, 0.571);
+pointer-events: none;
+border-radius: 10px;
+
+}
+.species:nth-child(2) .popup{
+color:rgb(0, 0, 0);
+padding:5px;
+}
+.species {
+display: none; /* Ensure each species item takes full width */
+/* Space between species items */
+animation:flip 500ms ease-in-out;
+height:100%;
+width:100%;
+position:relative;
+justify-content: center;
+text-align: center;
+border-radius: 20px;
+pointer-events: none;
+
+}
+.filtered .species {
+display: flex; /* Show species when filtered */
+box-sizing: border-box;
+margin-bottom: 30px;
+overflow: visible;
+border-radius: 20px;
+pointer-events: none;
+}
+.unfiltered .species {
+display: none; /* Ensure species stay hidden in unfiltered state */
+overflow: visible;
+}
+.species_image{
+width: 100%;
+overflow: hidden;
+height:100%;
+object-fit: cover;
+border-radius: 20px;
+pointer-events: none;
+}
+img{
+object-fit: cover; 
+}
+/*
+.popup:hover{
+transition: all 150ms ease-in-out;
+transform: perspective(200px) rotate3D(0, 1, 0, 30deg) scale(1.2);
+background-color: rgb(255, 255, 255);
+filter:drop-shadow(-2px 5px 5px black);
+border: none;
+}
+*/
+.species_list .species{
+position: relative;
+row-gap: 20px !important;
+display: inline-block;
+box-sizing: border-box;
+height:100%;
+width:100%;
+overflow: visible;
+pointer-events: none;
+
+}
+.species img{
+width:100%;
+pointer-events: none;
+}
+.cutter{width:100%;
+height:100%; overflow: hidden;
+position:relative;
+border-radius: 20px;
+pointer-events: none;
+
+}
+.cutter .shine-layer{
+position: absolute;
+pointer-events: none;
+
+}
+.species .cutter{
+position:relative;
+overflow: hidden;
+border-radius: 20px;
+pointer-events: none;
+}
+.speciestext{
+height:60px;
+width:40px;
+position: absolute;
+z-index: 9999 !important;
+color:rgba(0, 0, 0, 0);
+cursor: pointer;
+background-image: url(images/0_extra/mag.webp);
+background-repeat: no-repeat;
+opacity:0.5;
+
+pointer-events: all;
+background-size: contain;margin-left:75%;
+transition: all 150ms ease-in-out;
+}
+.speciestext:hover{
+transition: all 150ms ease-in-out;
+transform: scale(1.2);
+
+}
+.filtered .speciestext {
+display: block; /* Show species when filtered */
+pointer-events: all;
+height:60px;
+}
+.filtered .species .popup{
+pointer-events: all;
+position:relative;
+perspective: 700;
+z-index: 9999;
+margin-left: -60%;
+height:30px;
+margin-top:-20px;
+width:100px;
+background-color:white
+;
+}
+.filtered .species .myname{
+pointer-events: all;
+position:relative;
+perspective: 700;
+z-index: 9999;
+margin-left: -0%;
+height:60px;
+margin-top:-20px;
+width:100px;
+background-color:white
+;
+}
+
+.unfiltered .species .mygenname{
+pointer-events: all;
+position:relative;
+perspective: 700;
+z-index: 9999;
+margin-left: -0%;
+height:60px;
+margin-top:-20px;
+width:100px;
+background-color:white
+;
+}
+.unfiltered .species .popup{
+pointer-events: all;
+position:relative;
+perspective: 700;
+z-index: 9999;
+margin-left: -0%;
+height:60px;
+margin-top:-20px;
+width:100px;
+background-color:white
+;
+}
+
+.WSClink::before{
+content:'WSC ';
+color:white;
+text-shadow: -0.2px 2px 5px black;
+filter:drop-shadow(2px 2px 2px black);
+width:55px;
+background-color: black;
+border:4px solid black;
+border-radius: 10px;
+}
+.WSClink{
+position:absolute;
+z-index: 999999999999999999999999999999999999999 !important;
+color: rgba(255, 255, 255, 0);
+top:18px;
+width:20px;
+pointer-events: all;
+}
+
+.filtered .species{
+border-radius: 20px;
+pointer-events: none;
+}
+</style>
+
+<!--MAG_POPUP-->
+<style>
+
+.close_btn {
+top: 0;
+display: none;
+left: 12vw;
+color: red;
+position: fixed;
+cursor: pointer;
+font-size: 3em;
+background-color: white;
+border-radius: 40px; 
+z-index: 99999999 !important;
+pointer-events: all;
+}
+
+#mag_modal {
+display: none; /* Initially hidden */
+height: 100vh;
+width: 100vw;
+position: fixed;
+z-index: 9999999 !important;
+color:white;
+justify-content: space-around;
+justify-items: center;
+pointer-events: none;
+animation-fill-mode: forwards;
+animation-direction: normal;
+animation-play-state: running;
+
+}
+
+.mag_modal_inner{
+width:100%;
+height:100%;
+align-items: center;
+align-content: center;
+justify-content: space-around;
+justify-items: center;
+animation-fill-mode: forwards;animation-direction: normal;animation-play-state: running;
+background-repeat: no-repeat;
+background-color: rgba(0, 0, 0, 0.491);
+padding:20px;
+position: fixed;
+z-index: 99999 !important;
+box-sizing: border-box;
+pointer-events: none;
+overflow: visible;
+
+
+}
+
+
+.mag_modal_inner img {
+width:  70% !important; /* To ensure the image fits within the modal */
+height: auto; /* Prevents the image from overflowing the modal */
+display: block;
+justify-self: center;
+margin: auto; /* Centers the image within the modal */
+z-index: 9999999999 !important;
+pointer-events: none;
+border-radius: 10px;
+box-sizing: border-box;
+position: fixed;
+box-shadow: -2px 8px 8px rgba(0, 0, 0, 0.785);
+border-top:2px solid white;
+border-right:2px solid rgb(145, 145, 145);
+border-left:2px solid rgb(60, 60, 60);
+border-bottom:2px solid rgb(60, 60, 60);
+align-items: center;
+align-content: center;
+justify-content: space-around;
+justify-items: center;
+top:10%;
+left:15%;
+
+
+}
+
+.mag_modal_inner a{
+position:fixed;
+z-index: 99999999999 !important;
+height:50px;
+width:100%;
+color:white;
+margin-bottom: 500px;
+display:block;
+font-size: large;
+pointer-events: all;
+
+}
+#mag_modal.active .close_btn {
+display: block; /* Only show the close button when the modal is active */
+font-size: 3em;
+color: red;
+position: fixed;
+cursor: pointer;
+background-color: white;
+border-radius: 40px; 
+z-index:99999999 !important;
+cursor: pointer;
+pointer-events: all;
+}
+#mag_modal p{
+
+font-size: large;
+background-color: #000000c7;
+width:95%;
+height:50px;
+position:absolute; z-index: 99999999999999999;
+top:80vh;
+text-align: center;
+}
+
+#mag_modal.active a{
+position:fixed;
+z-index: 99999999999 !important;
+height:50px;
+width:95%;
+text-align: center;
+color:white;
+top:0;
+display:block;
+pointer-events: all;
+cursor:pointer;
+margin:auto;
+background-color: #000000b1;
+}
+
+#mag_modal.active a::after{
+content: 'source link';
+color:white;
+font-size: large;
+text-align: center;
+}
+
+
+</style>
+
+<!--SPEC_MAG_POPUP-->
+<style>
+.spec_close_btn {
+top: 0px;
+display: none;
+left: 12vw;
+font-size: 3em;
+color: rgb(255, 0, 0);
+position: fixed;
+cursor: pointer;
+background-color: white;
+border-radius: 40px; 
+z-index: 9999999999999999999999999999999999 !important;
+pointer-events: all;
+}
+
+#spec_mag_modal {
+display: none; /* Initially hidden */
+height: 100vh;
+width: 100vw;
+position: fixed;
+z-index: 9999999 !important;
+color:white;
+justify-content: space-around;
+justify-items: center;
+vertical-align: middle;
+align-items: center;
+align-content: center;
+pointer-events: none;
+background-color: rgba(0, 0, 0, 0.491);
+backdrop-filter: blur(4px);
+
+}
+
+#spec_mag_modal p{
+
+font-size: large;
+background-color: #1b1b1b;
+width:95%;
+height:50px;
+position:absolute; z-index: 99999999999999999;
+top:60px;
+box-shadow: -2px 5px 5px black;
+text-align: center;
+margin:auto;
+
+}
+#spec_mag_modal.active .active iframe{
+z-index: 1 !important;
+position:absolute;
+}
+#spec_mag_modal.active .active a{
+position:fixed;
+z-index: 99999999999 !important;
+height:50px;
+width:95%;
+text-align: center;
+color:white;
+top:40px;
+padding-top:15px;
+box-shadow: -2px 5px 5px black;
+display:block;
+pointer-events: all;
+cursor:pointer;
+background-color:  #1b1b1b;
+margin:auto;
+}
+
+.spec_mag_modal_inner{
+width:100%;
+height:100%;
+align-items: center;
+align-content: center;
+justify-content: space-around;
+justify-items: center;
+box-sizing: border-box;
+position:fixed;
+padding:20px;
+z-index: 99999999999 !important;
+pointer-events: none;
+
+
+}
+#spec_mag_modal.active a{
+position:fixed;
+z-index: 99999999 !important;
+height:50px;
+padding-top:5px;
+width:95%;
+text-align: center;
+color:white;
+top:30px;
+display:block;
+pointer-events: all;
+cursor:pointer;
+box-shadow: -2px 5px 5px black;
+background-color:  #1b1b1b;
+
+}
+
+#spec_mag_modal.active a::after{
+content: 'source link';
+color:white;
+font-size: large;
+text-align: center;
+}
+
+.spec_mag_modal_inner img {
+width:  70% !important; /* To ensure the image fits within the modal */
+height: auto; /* Prevents the image from overflowing the modal */
+position:fixed;
+display: block;
+left:15%;
+top:10%;
+object-fit: fill;
+justify-self: center;
+margin: auto; /* Centers the image within the modal */
+z-index: 999999999999999 !important;
+pointer-events: none;
+transform: translateY(5%);
+border-radius: 10px;
+box-shadow: -2px 8px 8px rgba(0, 0, 0, 0.785);
+border-top:2px solid white;
+border-right:2px solid rgb(145, 145, 145);
+border-left:2px solid rgb(60, 60, 60);
+border-bottom:2px solid rgb(60, 60, 60);
+box-sizing: border-box;
+
+
+}
+#spec_mag_modal.active .spec_close_btn {
+display: block; /* Only show the close button when the modal is active */
+font-size: 30px;
+color: red;
+
+cursor: pointer;
+background-color: white;
+border-radius: 40px; 
+z-index:999999999999999999999999999999 !important;
+cursor: pointer;
+pointer-events: all;
+
+}
+#spec_mag_modal.active .author{
+color: white;
+font-size: large;
+background-color: #000;
+width:100%;
+height:50px;
+position:absolute; z-index: 99999999999999999;
+margin-bottom:40px;
+text-align: center;
+
+}
+
+</style>
+
+<!--Microcordion-->
+<style>
+.microcordion-hide{
+display:none!important
+}
+.microcordion-show-block,.microcordion-show{
+display:block!important
+}
+.microcordion-show-inline-block{
+display:inline-block!important
+}
+.microcordion-container:after,.microcordion-container:before,.microcordion-panel:after,
+.microcordion-panel:before,.microcordion-row:after,.microcordion-row:before,
+.microcordion-row-padding:after,.microcordion-row-padding:before,
+.microcordion-container,.microcordion-panel{
+padding:0.01em 16px
+}
+
+.microcordion-panel{
+margin-top:16px;margin-bottom:16px
+}
+.microcordion-hide{
+display:none!important
+}
+
+.microcordion-show-block,.microcordion-show{
+display:block!important
+}
+
+.microcordion-show-inline-block{
+display:inline-block!important
+}
+
+
+</style>
+
+<style>
+
+.microcordion-container {
+display: none; /* Hide the div by default */
+}
+.microcordion-show {
+display: block; /* Show the div when class is added */
+}
+</style>
+
+
+<!--MQ WIDTH-->
+<style>
+
+@media (min-width: 200px) {
+
+.genus{
+flex: 0 0 calc(100% - 20px); 
+min-height: 150px;
+
+}
+.genus .unfiltered{
+min-height: 150px;
+}
+.genus .filtered{
+min-height: unset;
+}
+
+.subpop{
+grid-template-columns: repeat(2,48%);
+}
+.accordion__content{
+font-size: 3vw;
+}
+.microcordion-container p{
+width:90%; color:pink; font-size: 3vw;
+}
+
+.panel p{
+font-size: 2.5vw;
+margin-left:0vw;
+padding:10px;
+}
+.popupmod {
+top:0px;
+}
+.popmodinner {
+
+margin: 5% auto;
+
+
+}
+.modal_iframe {
+width: 100vw;height: 100vh;
+
+}
+.popmodinner {
+top:-40px;
+margin: 5% auto;
+transform: rotate(0.4deg);
+
+
+}
+.genus:nth-child(2) .gen_btn{
+transform: translateX(-10px) !important;
+font-size:12px;
+width:120% !important;
+
+}
+.genus:nth-child(2) .genus_image:nth-child(2){
+transform: scale(1.35) translateY(30px);
+border:none;
+pointer-events: none;
+}
+}
+
+@media (min-width: 300px) {
+.genus.filtered .species_list{
+display:grid;
+grid-template-columns: repeat(4,20%);
+width:85vw;
+
+pointer-events: none;
+row-gap: 2vh;
+
+}
+
+.genus.filtered .species_list .species{
+position:relative;
+width:15vw !important;
+height: 15vh!important;
+
+pointer-events: none;
+}
+
+.genus .unfiltered{
+min-height: 150px;
+}
+
+
+.subpop{
+grid-template-columns: repeat(2,48%);
+}
+.filter-button{
+font-size: 3vw !important;
+}
+.headshape{
+transform: translateX(-6vw) scaleY(0.8);
+
+width:130%;
+margin-left:-5vw;
+
+}
+.headshape .filter-button{
+width:107%;
+margin-right:60px;
+
+}
+.Mygalomorphae{
+font-size: 1.5vw !important;
+}
+.Araneomorphae{
+font-size: 1.5vw !important;
+}
+}
+@media (min-width: 360px) {
+
+.genus{
+flex: 0 0 calc(80% - 20px); 
+min-height: 200px;
+}
+.speciesGrid{
+width:80vw !important;
+margin-left:2vw
+}
+.genus:nth-child(2) .gen_btn{
+transform: translateX(-10px) !important;
+font-size:16px;
+font-weight: 900;
+
+
+}
+}
+@media (min-width: 400px) {
+
+.genus{
+flex: 0 0 calc(50% - 20px); 
+min-height: 150px;
+}
+.genus .unfiltered{
+min-height: 150px;
+}
+.genus .filtered{
+min-height: unset;
+}
+
+.subpop{
+grid-template-columns: repeat(2,48%);
+}
+.headshape{
+transform: translateX(-4vw) scaleY(1);
+column-gap: 2vw !important;
+width:100%;
+margin-left:0vw;
+}
+#selected-filters .twin-button{
+font-size: 3vw;
+}
+.genus:nth-child(2) .gen_btn{
+transform: translateX(5px) !important;
+font-size:13px;
+font-weight: 900;
+width:110% !important;
+
+}
+.genusstext{
+transform: translateY(-50px) !important;
+}
+}
+@media (min-width: 450px) {
+
+.headshape{
+transform: translateX(-4vw) scaleY(1);
+column-gap: 2vw !important;
+width:100%;
+margin-left:0vw;
+}
+.popmodinner {
+margin-top:50px !important;
+margin-left: -4vw !important;
+}
+.genus{
+flex: 0 0 calc(18vw - 20px); 
+}
+
+.genus .unfiltered{
+flex: 0 0 calc(18vw - 20px); 
+
+
+}
+
+.genus .filtered{
+flex: 0 0 calc(18vw - 20px); 
+
+}
+.genus.filtered .species{
+    margin:2vw;
+}
+/*ON LOAD STATE*/
+.Fam_Cards{
+grid-template-columns: repeat(4, 15%);
+column-gap: 40px;
+}
+.species_list .species .popup {
+font-size: 12px !important;
+margin-top:-15px;   
+}
+
+#speciesGrid .species{
+background-color: transparent;
+flex: 0 0 calc(18vw - 20px); 
+min-height: 25vw;
+overflow: visible;
+box-shadow: -2px 5px 5px rgba(0, 0, 0, 0.532);
+pointer-events: none;
+}
+.genus:nth-child(2) .genus_image:nth-child(2){
+transform: scale(1.35) translateY(20px);
+border:none;
+pointer-events: none;
+}
+.genus.filtered .species_list{
+display:grid;
+grid-template-columns: repeat(5,20%);
+width:85vw;
+
+pointer-events: none;
+row-gap: 2vh;
+
+}
+}
+@media (min-width: 500px) {
+
+.Fam_Cards {
+grid-template-columns: repeat(4,20%);
+column-gap: 1vw;
+row-gap: 1vw;
+}
+.genus{
+flex: 0 0 calc(18vw - 20px); 
+}
+
+.genus .unfiltered{
+flex: 0 0 calc(18vw - 20px); 
+
+
+}
+
+.genus .filtered{
+flex: 0 0 calc(18vw - 20px); 
+}
+.filter-button{
+font-size: 3vw !important;
+}
+.subpop{
+grid-template-columns: repeat(2,44%);
+}
+
+.subpop .ntsm{
+margin-left:-12vw;
+}
+.popupmod {
+top:-20px;
+}
+.popmodinner {
+margin-top:30px !important;
+margin-left: -2.5vw !important;
+}
+.modal_iframe {
+width: 100vw;height: 100vh;
+margin-left:-10px !important;
+margin-top:-10px !important;
+}
+.speciesGrid{
+width:85vw !important;
+margin-left:1vw
+}
+.genus:nth-child(2) .gen_btn{
+transform: translateX(0px) !important;
+font-size:13px;
+font-weight: 900;
+width:110% !important;
+
+}
+/*THIS IS THE MAGNIFY BUTTON*/
+.genustext{
+margin-top:10%
+}
+
+}
+@media (min-width: 550px) {
+
+    .Fam_Cards {
+grid-template-columns: repeat(4,20%);
+column-gap: 1vw;
+row-gap: 1vw;
+}
+.Fam_Cards .genus{
+flex: 0 0 calc(46% - 20px); 
+min-height: 190px;
+}
+.genus{
+flex: 0 0 calc(18vw - 20px); 
+}
+
+.genus .unfiltered{
+flex: 0 0 calc(18vw - 20px); 
+
+
+}
+
+.genus .filtered{
+flex: 0 0 calc(18vw - 20px); 
+}
+.subacc_btn.is-open + .subacc_content {
+transform: translateX(-35vw) !important;
+}
+.speciesGrid{
+width:85vw !important;
+margin-left:2vw
+}
+.genus:nth-child(2) .genus_image:nth-child(2){
+transform: scale(1.3) translateY(28px);
+border:none;
+pointer-events: none;
+}
+}
+@media (min-width: 600px) {
+    .Fam_Cards {
+grid-template-columns: repeat(4,20%);
+column-gap: 1vw;
+row-gap: 1vw;
+}
+.Fam_Cards.unfiltered {
+grid-template-columns: repeat(4,20%);
+column-gap: 1vw;
+row-gap: 1vw;
+}
+#filtered-results .Fam_Cards{
+grid-template-columns: repeat(4,20%);
+column-gap: 1vw;
+row-gap: 1vw;
+}
+#filtered-results .Fam_Cards .genus{
+grid-template-columns: repeat(4,20%);
+column-gap: 1vw;
+row-gap: 1vw;
+}
+#filtered-results .Fam_Cards .genus.unfiltered{
+grid-template-columns: repeat(4,20%);
+column-gap: 1vw;
+row-gap: 1vw;
+}
+#filtered-results .Fam_Cards.unfiltered{
+grid-template-columns: repeat(4,20%);
+column-gap: 1vw;
+row-gap: 1vw;
+}
+.genus.filtered .species_list{
+display:grid;
+grid-template-columns: repeat(4,20%);
+width:85vw;
+
+pointer-events: none;
+row-gap: 2vh;
+
+}
+/*THIS IS THE MAGNIFY BUTTON*/
+.genustext{
+margin-top:99%
+}
+.genus.filtered .species_list .species{
+position:relative;
+width:15vw !important;
+height: 15vh!important;
+
+pointer-events: none;
+}
+.genus{
+flex: 0 0 calc(18vw - 20px); 
+}
+.genus.unfiltered{
+flex: 0 0 calc(18vw - 20px); 
+width:100%
+
+
+}
+.genus .filtered{
+flex: 0 0 calc(18vw - 20px); 
+}
+.filter-button{
+font-size: 2vw !important;
+}
+.headshape{
+transform: translateX(-3vw);
+}
+.panel{
+margin-left:1vw;
+}
+.panel p{
+font-size: 2.5vw;
+}
+.popmodinner {
+top:-20px;
+margin: 5% auto;
+}
+.modal_iframe {
+width: 100vw;height: 100vh;
+margin-left:0px !important;
+margin-top:-30px !important;
+}
+.genus:nth-child(2) .gen_btn{
+transform: translateX(0px) !important;
+font-size:13px;
+font-weight: 900;
+width:110% !important;
+}
+.genus:nth-child(2) .genus_image:nth-child(2){
+transform: scale(1.5) translateY(19px);
+border:none;
+pointer-events: none;
+}
+.author{
+transform: scaleY(0.7) translateY(-10px) translateX(3px) scaleX(0.9);
+width:103%;
+font-size: 15px;
+text-align: center;
+padding-left:2px;
+padding-right:4px !important;
+}
+}
+@media (min-width: 750px) {
+
+    .Fam_Cards {
+grid-template-columns: repeat(4,20%);
+column-gap: 1vw;
+row-gap: 1vw;
+}
+.Fam_Cards.unfiltered {
+grid-template-columns: repeat(4,20%);
+column-gap: 1vw;
+row-gap: 1vw;
+}
+.popmodinner {
+top:-25px;
+margin: 5% auto;
+
+
+}
+.genus{
+flex: 0 0 calc(20vw - 20px); 
+min-height: 20vw;
+}
+}
+@media (min-width: 800px) {
+.genus.filtered .species_list{
+display:grid;
+grid-template-columns: repeat(5,20%);
+width:85vw;
+
+pointer-events: none;
+row-gap: 2vh;
+
+}
+
+.genus.filtered .species_list .species{
+position:relative;
+width:15vw !important;
+height: 15vh!important;
+
+pointer-events: none;
+}
+.subpop{
+grid-template-columns: repeat(3,30%);
+}
+
+.subacc_content  {
+margin-left:-300px !important;
+transform: translateX(-20vw);
+}
+.filter-button{
+font-size: 1.5vw !important;
+}
+#selected-filters .twin-button{
+font-size: 2vw;
+}
+.popmodinner {
+top:-20px;
+margin: 5% auto;
+
+
+}
+.genus:nth-child(2) .gen_btn{
+transform: translateX(5px) !important;
+font-size:14px;
+font-weight: 900;
+width:105% !important;
+
+}
+.genus:nth-child(2) .genus_image:nth-child(2){
+transform: scale(1.5) translateY(22px);
+border:none;
+pointer-events: none;
+}
+.genus{
+flex: 0 0 calc(15vw - 20px); 
+min-height: 15vw;
+}
+.author{
+transform: translateY(5px) scale(0.8) translateX(5px);
+}
+}
+@media (min-width: 850px) {
+
+.genus.filtered .species_list{
+display:grid;
+grid-template-columns: repeat(5,20%);
+width:85vw;
+
+pointer-events: none;
+row-gap: 2vh;
+
+}
+
+.genus.filtered .species_list .species{
+position:relative;
+width:15vw !important;
+height: 15vh!important;
+
+pointer-events: none;
+}
+.genus:nth-child(2) .gen_btn{
+transform: translateX(5px) !important;
+font-size:14px;
+font-weight: 900;
+width:110% !important;
+
+}
+.popmodinner {
+top:-20px;
+margin: 5% auto;
+
+
+}
+
+}
+@media (min-width: 900px) {
+.genus.filtered .species_list{
+display:grid;
+grid-template-columns: repeat(5,25%);
+width:85vw;
+
+pointer-events: none;
+row-gap: 2vh;
+
+}
+
+.genus.filtered .species_list .species{
+position:relative;
+width:15vw !important;
+height: 15vh!important;
+
+pointer-events: none;
+}
+.genus{
+flex: 0 0 calc(15vw - 20px); 
+min-height: 15vw;
+}
+.genus .unfiltered{
+min-height: 15vw;
+}
+.genus .filtered{
+min-height: unset;
+row-gap: 200px !important;
+
+}
+
+.Fam_Cards .filtered{
+column-gap: 0px;
+row-gap: 200px !important;
+
+
+
+}
+.filtered .species {
+
+flex: 0 0 calc(15vw - 20px); 
+min-height: 15vw;
+
+
+}
+.subacc_btn.is-open + .subacc_content {
+transform: translateX(0vw) !important;
+
+}
+
+.headshape{
+transform: translateX(-1.5vw);
+}
+.microcordion-container{
+margin-left:1vw !important;
+}
+.microcordion-container p{
+width:90%; color:pink; font-size: 2vw;
+}
+.popmodinner {
+top:-26px;
+margin: 5% auto;
+
+
+}
+.modal_iframe {
+width: 100vw;height: 100vh;
+margin-left:-10px !important;
+margin-top:-10px !important;
+}
+.genus:nth-child(2) .gen_btn{
+transform: translateX(10px) !important;
+font-size:14px;
+font-weight: 900;
+width:100% !important;
+
+}
+.genus:nth-child(2) .genus_image:nth-child(2){
+transform: scale(1.35) translateY(29px);
+
+}
+}
+@media (min-width: 1000px) {
+
+.subpop{
+grid-template-columns: repeat(4,23%);
+margin-left:-1vw
+}
+.filter-button{
+font-size: 1.2vw !important;
+}
+
+.headshape{
+transform: translateX(-1vw);
+}
+.popmodinner {
+top:-15px;
+margin: 5% auto;
+
+
+}
+.modal_iframe {
+width: 100vw;height: 100vh;
+margin-left:-10px !important;
+margin-top:-10px !important;
+}
+.genus:nth-child(2) .genus_image:nth-child(2){
+transform: scale(1.5) translateY(9px);
+border:none;
+pointer-events: none;
+}
+}
+@media (min-width: 1100px) {
+
+.subpop{
+grid-template-columns: repeat(4,23%);
+margin-left:1vw;
+transform: translateX(1vw);width:90%;
+}
+.filter-button{
+height:70px !important
+}
+.accordion__content{
+font-size: 1.5vw !important;
+}
+.Mygalomorphae{
+font-size: 1.5vw !important;
+}
+.Araneomorphae{
+font-size: 1.5vw !important;
+}
+.microcordion-container p{
+width:90%; color:pink; font-size: 2vw;
+}
+.panel{
+margin-left:1vw !important;
+}
+.microcordion-container{
+margin-left:1vw !important;
+}
+.popmodinner {
+top:-10px;
+margin: 5% auto;
+
+
+}
+.modal_iframe {
+width: 100vw;height: 100vh;
+margin-left:-10px !important;
+margin-top:-10px !important;
+}
+.genus:nth-child(2) .genus_image:nth-child(2){
+transform: scale(1.5) translateY(27px);
+border:none;
+pointer-events: none;
+}
+}
+
+@media (min-width: 1200px) {
+
+.genus{
+flex: 0 0 calc(15vw - 20px); 
+min-height: 15vw;
+
+}
+.genus .unfiltered{
+min-height: 15vw;
+}
+.genus .filtered{
+min-height: unset;
+}
+.subpop{
+grid-template-columns: repeat(4,23%);
+margin-left:0vw
+}
+}
+@media (min-width: 1500px) {
+
+.genus{
+flex: 0 0 calc(15vw - 20px); 
+min-height: 15vw;
+
+}
+.genus .unfiltered{
+min-height: 15vw;
+}
+.genus .filtered{
+min-height: unset;
+}
+.subpop{
+grid-template-columns: repeat(4,23%);
+margin-left:0vw
+}
+.microcordion-container{
+margin-left:20px !important;
+}
+.panel{
+margin-left:40px !important;
+}
+.panel p{
+font-size: 2vw;
+margin-left:-1vw;
+padding:10px;
+}
+.popmodinner {
+top:-40px;
+margin: 5% auto;
+transform: rotate(0.4deg);
+
+
+}
+.genus:nth-child(2) .genus_image:nth-child(2){
+transform: scale(1.35) translateY(40px);
+
+}
+}
+
+</style>
+
+<!--KEY-->
+<style>
+
+.modal-button p{
+pointer-events: all;
+cursor: pointer;
+
+}
+.modal-button {
+pointer-events: all;
+cursor: pointer;
+z-index: 99999999999999999999999;
+position: fixed;
+
+}
+/* Initial modal styles */
+.modal-container {
+display: none;
+position: fixed;
+top: -2%;
+left: -2.5%;
+width: 105%;
+height: 100vh;
+background-color: rgba(0, 0, 0, 0);
+justify-content: center;
+align-items: center;
+z-index: 99999999999999999 !important;
+opacity: 0;
+transform: scale(0.9); /* Start small */
+transition: opacity 0.3s ease, transform 0.3s ease; /* Smooth transitions */
+}
+
+/* When modal is visible */
+.modal-container.show {
+display: flex;
+opacity: 1;
+height:100vh;
+transform: scale(1); /* Scale up */
+}
+
+/* Modal content */
+.modal-content {
+background-color: rgba(255, 255, 255, 0);
+border-radius: 5px;
+position: relative;
+width: 100vw;
+height: 100vh;
+margin-left: 0vw;
+margin-top:14vh;
+z-index: 99999 !important;
+}
+
+/* Close button */
+.closer {
+position: fixed;
+top: 60px;
+left: 20px;
+background: rgb(91, 91, 91);
+color: white;
+border: none;
+width:40px;
+height:40px;
+border-radius: 5px;
+cursor: pointer;
+border-radius: 40px;
+pointer-events: all;
+font-size: larger;
+z-index: 99999999999999 !important;
+filter:drop-shadow(0px 5px 5px black);
+margin-top:-35px;
+}
+.closer:hover{
+transform: scale(0.9);
+transition: all 300ms ease-in-out;
+}
+#filter-buttons{
+position:fixed;  
+background-color: rgba(0, 0, 0, 0.813);
+pointer-events: all;
+cursor: pointer !important; 
+z-index:99999999 !important;
+margin-top: -40px;
+transition: all 500ms ease-in-out;
+width:52vw;
+
+min-height: 90vh;
+border-right: 2px solid rgb(86, 86, 86);
+border-top: 2px solid white;
+border-bottom: 2px solid rgb(76, 76, 76);
+border-left: 2px solid rgb(98, 98, 98);
+box-shadow: -2px 5px 5px black;
+outline: 2px solid rgba(0, 0, 0, 0.701);
+outline-offset: -3px;
+-webkit-backdrop-filter: blur(20px);
+border-radius:20px;
+margin-left: -11vw;
+animation:slideout 1s ease-in-out;
+backdrop-filter: blur(3px);
+max-height:95vh; /* Set a max height to create a scrolling area */
+overflow-y: auto; /* Enable vertical scrolling */
+
+}
+
+.button_tray{
+height:fit-content;
+width:95%;
+position: absolute;
+margin-top:48px;
+
+color:white;
+overflow: hidden;
+padding-right:1vw;
+
+
+}
+.filter-button{
+height:50px;
+background-image: url(images/0_extra/gold2.webp);
+background-repeat: no-repeat;
+border-radius: 15px;
+padding: 10px;
+background-size: 100% 100%;
+box-shadow: -2px 4px 4px rgba(0, 0, 0, 0.6);
+width:100%;
+transition: all 300ms ease-in-out;
+font-weight: 900;
+border-top:2px solid rgb(242, 236, 205);
+border-right:2px solid rgb(194, 193, 171);
+border-left:2px solid rgb(104, 95, 54);
+border-bottom:2px solid rgb(116, 101, 53);
+justify-content: space-around;
+justify-items: center;
+
+}
+.nonfilter-button{
+height:50px;
+background-image: url(images/0_extra/gold2.webp);
+background-repeat: no-repeat;
+border-radius: 15px;
+padding: 10px;
+background-size: 100% 100%;
+box-shadow: -2px 4px 4px rgba(0, 0, 0, 0.6);
+width:100%;
+transition: all 300ms ease-in-out;
+font-weight: 900;
+border-top:2px solid rgb(242, 236, 205);
+border-right:2px solid rgb(194, 193, 171);
+border-left:2px solid rgb(104, 95, 54);
+border-bottom:2px solid rgb(116, 101, 53);
+justify-content: space-around;
+justify-items: center;
+
+}
+.filter-button:hover{
+transform: scale(0.95);
+transition: all 300ms ease-in-out;
+}
+.nonfilter-button:hover{
+transform: scale(0.95);
+transition: all 300ms ease-in-out;
+}
+
+.keyQ{
+background: rgb(46, 42, 14);
+background: linear-gradient(0deg, rgb(39, 35, 12) 0%, rgb(31, 25, 12) 39%, rgb(70, 70, 55) 79%, rgb(46, 43, 34) 100%);
+border-radius: 15px;
+padding: 10px;
+box-shadow: -2px 4px 4px rgba(0, 0, 0, 0.6);
+font-size: 80%;
+color:white !important;
+font-weight: 700;
+border-top:2px solid rgb(254, 253, 178);
+border-right:2px solid rgb(254, 253, 178);
+border-left:2px solid rgb(163, 141, 34);
+border-bottom:2px solid rgb(116, 101, 53);
+
+
+}
+.filter-button.active{
+background-color: rgb(169, 142, 194);
+}
+
+#Not_same{
+height:50px;
+background: rgb(249,228,80);
+background: linear-gradient(0deg, rgba(249,228,80,1) 0%, rgba(210,173,82,1) 39%, rgba(247,247,201,1) 79%, rgba(255,242,194,1) 100%);
+border-radius: 15px;
+padding: 10px;
+box-shadow: -2px 4px 4px rgba(0, 0, 0, 0.6);
+font-size: 80%;
+width:100%;
+text-align: left;
+border-top:2px solid rgb(254, 253, 178);
+border-right:2px solid rgb(254, 253, 178);
+border-left:2px solid rgb(163, 141, 34);
+border-bottom:2px solid rgb(116, 101, 53);
+
+}
+
+.blank_btn{
+height:50px;
+background-color: transparent;
+color:rgb(0, 0, 0);
+border:none;
+text-align: center;
+padding:2px;
+width:40vw;
+
+}
+.subpop{
+display:grid;
+box-sizing: border-box;
+row-gap: 10px;
+height:fit-content;
+padding-top:10px;
+left:-100px;
+font-weight: 700;
+font-size: 80%;
+padding-bottom:30px; 
+
+justify-content: space-around;
+}
+.diam_Q{
+transform-origin: center;
+transition: all 300ms ease-in-out;
+transform: scale(1);
+padding:30px;
+}
+.diam_Q:hover{
+background-image: url(/images/0_extra/eyediam.webp);
+transition: all 300ms ease-in-out;
+width:100%;
+position:absolute;
+background-repeat: no-repeat;
+background-size: contain;
+background-position: 40%;
+height: 100px;
+float:right;
+padding:0px;
+filter:drop-shadow(-2px 2px 2px rgba(0, 0, 0, 0.664));
+transform: scale(1.4);
+}
+button.active {
+background-color: #4a310e;
+color: white;
+}
+.filter{
+pointer-events: all;
+cursor: pointer;
+color:white;
+}
+.key{
+display:none;
+}
+/* Modal iframe */
+.modal_iframe {
+width: 100vw;
+height: 100vh;
+border: none;
+pointer-events: all;
+z-index: 9999 !important;
+}
+
+/* Fade out and scale down animation */
+.modal-container.hide {
+opacity: 0;
+transform: scale(0);
+transition: opacity 1500ms ease, transform 1500ms ease;
+}
+.modal-container.hide .gallery{
+transform: scale(0);
+transition: transform 100ms ease;
+}
+#selected-filters{
+animation: slidein 1s ease-in-out;
+border-radius: 20px;
+background-color: rgba(0, 0, 0, 0.541);
+backdrop-filter: blur(3px);
+width:30vw;
+margin-left:60vw;
+height:70vh;position: fixed;
+z-index: 9999999999;
+pointer-events: all;
+border-right: 2px solid rgb(86, 86, 86);
+border-top: 2px solid white;
+border-bottom: 2px solid rgb(76, 76, 76);
+border-left: 2px solid rgb(98, 98, 98);
+box-shadow: -2px 5px 5px black;
+outline: 2px solid rgba(0, 0, 0, 0.701);
+outline-offset: -3px;
+padding:10px;
+color:white;
+overflow: scroll;
+
+}
+#selected-filters .twin-button{
+border-top:2px solid rgb(223, 223, 223);
+border-right:2px solid rgb(223, 223, 223);
+border-bottom:2px solid rgb(71, 71, 71);
+border-left:2px solid rgb(134, 134, 134);
+background-color: rgba(0, 0, 0, 0.228);
+font-family: 'Courier New', Courier, monospace;
+
+border-radius: 10px;
+box-shadow: -1px 2px 2px rgba(0, 0, 0, 0.658);
+color:rgb(188, 196, 201); margin:5px;
+}
+</style>
+
+
+<!--miniACCORDION-->
+<style>
+.miniaccordion_item::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.miniaccordion_title::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.miniaccordion__item {
+width:100%;
+background-color: rgba(255, 192, 203, 0);
+}
+.miniaccordion__item .miniaccordion__title {
+position: relative;
+display: block;
+padding: 13px 60px 15px 13px;
+width:100%;
+margin-bottom: 2px;
+color: #202020;
+font-size: 28px;
+text-decoration: none;
+background-color: #eaeaea;
+border-radius: 3px;
+-webkit-transition: background-color 0.2s;
+transition: background-color 0.2s;
+margin-left:-40px;
+cursor: pointer;
+}
+.miniaccordion__item .miniaccordion__title:hover {
+
+transition: all 0.5s ease-out;
+}
+.miniaccordion__item .miniaccordion-active {
+background-color: #3d538379;
+}
+
+.miniaccordion__title .miniaccordion-active {
+color:white
+}
+.miniaccordion__item .miniaccordion__title .miniaccordion__arrow {
+position: absolute;
+top: 13px; right: 10px;
+display: inline-block;
+vertical-align: middle;
+width: 30px;
+height: 30px;
+text-align: center;
+color: #ffeaea;
+line-height: 30px;
+font-size: 20px;
+font-weight: 700;
+margin-right: 5px;
+background-color: #eafdaa00;
+border-radius: 50%;
+-webkit-transition: all 0.2s ease-out;
+transition: all 0.2s ease-out;
+}
+
+
+.miniaccordion__item .miniaccordion__title{
+text-shadow: -1px 2px 2px rgba(0, 0, 0, 0.648);
+color: #5b5b5b;
+font-weight: 900;
+
+}
+.miniaccordion__item .miniaccordion__rotate {
+transform: rotate(225deg);
+}
+.miniaccordion__item .miniaccordion__content {
+padding: 30px;
+margin-bottom: 2px;
+font-size: 14px;
+display: none;
+background-color: #f3f3f300;
+
+}
+.miniaccordion__item .miniaccordion__arrow-item {
+font-weight: 700;
+}
+</style>
+
+<!--SUBACCORDION-->
+<style>
+.accordion::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.panel {
+padding: 0 18px;
+background-color: rgba(0, 0, 0, 0);
+max-height: 0;
+overflow: hidden;
+transition: max-height 0.2s ease-out;
+
+width:90%;
+}
+
+.accordion {
+background-color: #eeeeee00;
+color: #000000;
+cursor: pointer;
+padding: 18px;
+width: 100%;
+text-align: left;
+left:-3vw;
+border: none;
+outline: none;
+transition: 0.4s;
+margin-top:10px;
+top:0
+}
+.active .accordion{
+background-color: rgba(11, 2, 26, 0.5) !important;
+left:-3vw;
+display: inline-block;
+
+}
+/* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
+
+
+.active:after {
+content: "\2796"; /* Unicode character for "minus" sign (-) */
+}
+</style>
+
+<!--ACCORDION-->
+<style>
+.accordion_item::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.accordion_title::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.accordion__item {
+margin: 5px auto;
+background-color: rgba(255, 192, 203, 0);
+margin-left:-10px;
+}
+.accordion__item .subpop{
+margin-left:-15px;
+}
+.accordion__item .accordion__title {
+position: relative;
+display: block;
+padding: 13px 60px 15px 13px;
+margin-bottom: 2px;
+font-size: 28px;
+text-decoration: none;
+background-color: #00000000;
+border-radius: 3px;
+-webkit-transition: background-color 0.2s;
+transition: background-color 0.2s;
+cursor: pointer;
+width:92% !important;
+}
+.accordion__item .accordion__title:hover {
+
+transition: all 0.5s ease-out;
+}
+.accordion__item .accordion-active {
+
+width:90% !important;
+color:pink;
+height:30px;
+}
+
+.accordion__title .accordion-active {
+color:rgb(218, 192, 60)
+}
+.accordion__item .accordion__title .accordion__arrow {
+position: absolute;
+top: 13px; right: 10px;
+display: inline-block;
+vertical-align: middle;
+width: 30px;
+height: 30px;
+text-align: center;
+color: #ffeaea;
+line-height: 30px;
+font-size: 20px;
+font-weight: 700;
+margin-right: 5px;
+background-color: #eafdaa00;
+border-radius: 50%;
+-webkit-transition: all 0.2s ease-out;
+transition: all 0.2s ease-out;
+}
+
+
+.accordion__item .accordion__title{
+
+color:white;
+font-weight: 900;
+
+}
+.accordion__item .accordion__rotate {
+transform: rotate(225deg);
+
+}
+.accordion__item .accordion__content {
+padding: 30px;
+margin-bottom: 2px;
+display: none;
+color:white;
+background-color: #00000000;
+
+}
+
+.accordion__item .accordion__arrow-item {
+font-weight: 700;
+}
+.modal-container::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.modal-content::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+
+.dropdown::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.dropdown{
+background-color: #00000000;
+color: #ffffff;
+cursor: pointer;
+padding: 8px;
+width: 100%;
+text-align: left;
+left:-3vw;
+border: none;
+outline: none;
+transition: 0.4s;
+margin-top:5px;
+border-radius: 10px;
+top:0
+}
+.active .dropdown{
+background-color: rgba(0, 0, 255, 0);
+left:-3vw;
+display: inline-block;
+
+}
+.dropdown.active {
+background-color: rgba(0, 0, 255, 0);
+left:-3vw;
+display: inline-block;
+
+}
+.panel .keyimg{
+margin-top:30px;
+transition: all 300ms ease-in-out;
+pointer-events: all;
+cursor: pointer;
+margin-bottom: 30px;
+}
+.panel .keyimg:hover{
+width:150%;
+transform: scale(1.7);
+transition: all 300ms ease-in-out;
+
+}
+
+/*SUB SUB ACCORDION*/
+.subacc_btn {
+cursor: pointer;
+-moz-user-select: none;
+-webkit-user-select: none;
+-ms-user-select: none;
+user-select: none;
+min-width:50%;
+position: relative;
+}
+.subacc_btn + .subacc_content {
+display: none;
+}
+.subacc_btn.is-open + .subacc_content {
+display:block;
+margin-top:50px;
+box-sizing: border-box;
+width:100% !important;
+}
+.subacc_text{
+width:100%; 
+}
+.subacc_inner{
+display:inline-block; width:100%; 
+}
+
+/*-------------------------------------*/
+</style>
+
+<!--KEY-BUTTONS-->
+<style>
+/*2A HOW MANY EYES*/
+
+.Zero_eyed::before{
+content:'Zero';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Two_eyed::before{
+content:'Two';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Four_eyed::before{
+content:'Four';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Six_eyed::before{
+content:'Six';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Eight_eyed::before{
+content:'Eight';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;}
+
+
+
+/*2B  EYE ROWS*/
+.One_eye_row::before{
+content:'One';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Two_eye_rows::before{
+content:'Two';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Three_eye_rows::before{
+content:'Three';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Four_eye_rows::before{
+content:'Four';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+
+/*2C  EYE GROUP AMOUNT*/
+.Eye_group_third::before{
+content:'1/3';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+
+}
+.Eye_group_half::before{
+content:'1/2';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Eye_group_most::before{
+content:'Most';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+
+
+
+/*2D  EQUAL UNEQUAL*/
+.Eyes_equal::before{
+content:'Equal';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+
+}
+.Eyes_unequal::before{
+content:'Unequal';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+
+/*2D_1*/
+.AME_larger::before{
+content:'Larger';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.AME_smaller::before{
+content:'Smaller';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.AME_same::before{
+content:'Same';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+
+
+/*2E OVAL PEAR SHAPED EYES*/
+.Pear_shaped_eyes::before{
+content:'Pear';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Oval_shaped_eyes::before{
+content:'Oval';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+
+/*2F BOTTOM EYE CURVE*/
+.Bottom_eyes_smiling::before{
+content:'Smiling';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Bottom_eyes_straight::before{
+content:'Straight';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Bottom_eyes_frowning::before{
+content:'Frowning';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+
+
+.AME_largest::before{
+content:'AME';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.ALE_largest::before{
+content:'ALE';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.PME_largest::before{
+content:'PME';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.PLE_largest::before{
+content:'PLE';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:-20px;
+cursor:pointer;
+height:20px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+
+/*HEAD shape*/
+.Head_shape_A{
+background-image: url(images/0_extra/A.webp);
+background-repeat: no-repeat;
+background-size: 100% 110%;
+background-color: rgb(249,228,80);
+transform: scaleY(1.2);
+display:inline-block;
+border-left:2px solid rgb(108, 103, 72);
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:65px;
+padding-bottom:20px;
+width:105%;
+font-weight: 700;
+margin:10px;
+}
+.Head_shape_B{
+background-image: url(images/0_extra/B.webp);
+background-repeat: no-repeat;
+background-size: 100% 110%;
+transform: scaleY(1.2);
+display:inline-block;
+border-left:2px solid rgb(108, 103, 72);
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:65px;
+padding-bottom:20px;
+width:105%;
+font-weight: 700;
+margin:10px;
+}
+.Head_shape_C{
+background-image: url(images/0_extra/C.webp);
+background-repeat: no-repeat;
+background-size: 100% 110%;
+transform: scaleY(1.2);
+display:inline-block;
+border-left:2px solid rgb(108, 103, 72);
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:65px;
+padding-bottom:20px;
+width:105%;
+font-weight: 700;
+margin:10px;
+}
+.Head_shape_D{
+background-image: url(images/0_extra/D.webp);
+background-repeat: no-repeat;
+background-size: 100% 120%;
+transform: scaleY(1.2);
+display:inline-block;
+border-left:2px solid rgb(108, 103, 72);
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:65px;
+padding-bottom:20px;
+width:105%;
+font-weight: 700;
+margin:10px;
+}
+.Head_shape_E{
+background-image: url(images/0_extra/E.webp);
+background-repeat: no-repeat;
+background-size: 100% 120%;
+transform: scaleY(1.2);
+display:inline-block;
+border-left:2px solid rgb(108, 103, 72);
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:65px;
+padding-bottom:20px;
+width:105%;
+font-weight: 700;
+margin:10px;
+}
+.Head_shape_F{
+background-image: url(images/0_extra/F.webp);
+background-repeat: no-repeat;
+background-size: 100% 120%;
+transform: scaleY(1.2);
+display:inline-block;
+border-left:2px solid rgb(108, 103, 72);
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:65px;
+padding-bottom:20px;
+width:105%;
+font-weight: 700;
+margin:10px;
+}
+.Head_shape_G{
+background-image: url(images/0_extra/G.webp);
+background-repeat: no-repeat;
+background-size: 100% 120%;
+transform: scaleY(1.2);
+display:inline-block;
+border-left:2px solid rgb(108, 103, 72);
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:65px;
+padding-bottom:20px;
+width:105%;
+font-weight: 700;
+margin:10px;
+}
+.Head_shape_H{
+background-image: url(images/0_extra/H.webp);
+background-repeat: no-repeat;
+background-size: 100% 120%;
+transform: scaleY(1.2);
+display:inline-block;
+border-left:2px solid rgb(108, 103, 72);
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:65px;
+padding-bottom:20px;
+width:105%;
+font-weight: 700;
+margin:10px;
+}
+
+/*B1 B2 tubercles*/
+.B_no_eye_tubercles{
+background-image: url(images/0_extra/B1.webp);
+background-repeat: no-repeat;
+background-size: 100% 110%;
+transform: scaleY(1.2);
+display:inline-block;
+border-left:2px solid rgb(108, 103, 72);
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:65px;
+padding-bottom:20px;
+width:105%;
+font-weight: 700;
+margin:10px;
+}
+.B_eye_tubercles{
+background-image: url(images/0_extra/B2.webp);
+background-repeat: no-repeat;
+background-size: 100% 110%;
+transform: scaleY(1.2);
+display:inline-block;
+border-left:2px solid rgb(108, 103, 72);
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:65px;
+padding-bottom:20px;
+width:105%;
+font-weight: 700;
+margin:10px;
+}
+
+/*COMMON*/
+.Crab_spider::before{
+content:'Crab spider';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Mouse_spider::before{
+content:'Mouse spider';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Daddy_long_legs::before{
+content:'Daddy long legs';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Jumping_spider::before{
+content:'Jumping spider';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Red_back::before{
+content:'Red back';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Peacock_spider::before{
+content:'Peacock spider';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Huntsman::before{
+content:'Huntsman';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Funnel_web::before{
+content:'Funnel web';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Orbweaver::before{
+content:'Orb weaver';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Sac_spider::before{
+content:'Sac spider';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Wolf_spider::before{
+content:'Wolf spider';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.White_tip::before{
+content:'White tip';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Trapdoor::before{
+content:'Trapdoor';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Wrap_around::before{
+content:'Wrap around';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Lynx_spider::before{
+content:'Lynx spider';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Tetrablemma_okei_key{
+margin-left: 20%;  
+background-color: #00000000; 
+filter:drop-shadow(-2px 5px 5px black);
+border:none;
+transition: all 250ms ease-in-out;
+width:50%;
+border-radius: 10px;
+}
+.Tetrablemma_okei_key:hover{
+transform: scale(1.1);
+transition: all 250ms ease-in-out;
+width:50%;
+border-radius: 40px;
+}
+.Tetrablemma_okei_key::before{
+content:'T.okei';
+display:inline-block;
+background-image: url(images/Tetra/Tetra_o_lehtinen.webp);
+background-repeat: no-repeat;
+background-size: cover;
+color:black;
+text-align: center;
+margin-top:0px;
+padding-top:20px;
+cursor:pointer;
+height:35px;
+padding-bottom:20px;
+width:50%;
+font-weight: 700;
+border:none;
+
+}
+.Lets_go{
+transition: all 250ms ease-in-out;
+text-decoration: underline;
+width:100%;text-align: center;
+}
+.Lets_go:hover{
+color:rgb(222, 76, 163);
+transform: scale(1.1)translateX(0px);
+transition: all 250ms ease-in-out;
+}
+.headling{
+color:white; font-size: 2.5vw;
+}
+
+.pink{
+color:pink
+}
+.Synspermiata_No::before{
+content:'No';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Synspermiata_Yes::before{
+content:'Yes';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+.Synspermiata_unknown::before{
+content:'Unsure';
+display:inline-block;
+color:black;
+text-align: center;
+margin-top:0px;
+cursor:pointer;
+height:25px;
+padding-bottom:20px;
+width:100%;
+font-weight: 700;
+}
+
+h4{
+
+width:90%; color:pink; font-size: 3vw; margin-left:1vw;
+}
+</style>
+
+<!--?======================================================================-->
+</head>
+
+<body class="body" class="body">
+
+<!--3D BACKGROUND_CANVAS-->
+<div class="canvasframe">
+<canvas class="scenelong" id="canvas2"></canvas>
+</div>
+<!--?======================================================================-->
+<div class="shade shadowman">
+<div class="spotlight" >
+<div class="masked" >  </div>
+</div>
+<!--?======================================================================-->
+
+
+<input type="text" class="mysearch" id="fam-search" placeholder="Search Families" style="pointer-events: all;z-index: 999999999999;position: fixed;left:-60%;">
+
+
+<input type="text" class="mysearch" id="search-input" placeholder="Search...">
+
+
+<!--KEY OPEN-->
+<button class="modal-button"><p class="main_name">Key</p></button>
+
+<div class="modal-container" id="Key" fetchpriority="low" loading="lazy">
+<div class="modal-content anim">
+<button class="closer">X</button>
+
+<!--KEY-->
+<div id="filter-buttons">  
+<div class="rex" ></div>
+<div class="rex2" ></div>
+<div class="shine-layer"></div>
+<div class="button_tray">
+
+<button class="filter-button clear-all" style="margin-left:10px;display:none">Clear All
+
+</button>
+
+<!--START-->
+<div class="accordion">
+
+<!-- ALL KEYS-->
+<div class="accordion__item" style="border-bottom: 2px solid pink;border-top: 2px solid pink;">
+<div class="accordion__title" style="margin-top:-20px">
+<div class="accordion__arrow">
+<span class="accordion__arrow-item ">+</span>
+</div> <!--accordion__arrow-->
+<span class="accordion__title-text" style="margin-top:-20px"><p class="Lets_go" >All keys</p></span>
+</div><!--accordion__title-->
+<div class="accordion__content" style="font-size: 3vw;">
+
+</div>
+</div><!--accordion__item-->
+
+<!--COMPLEX KEY-->
+
+
+
+<div class="accordion__item" style="border-bottom: 2px solid pink;">
+<div class="accordion__title" style="margin-top:-20px">
+<div class="accordion__arrow"><span class="accordion__arrow-item ">+</span>
+</div> 
+<span class="accordion__title-text" style="margin-top:-20px"><p class="Lets_go"> Complex key</p></span>
+</div>
+<div class="accordion__content" style="font-size: 3vw;">Do I belong in Mygalomorphae or Araneomorphae?  
+
+<!--EXAMPLE-->  
+<button class="dropdown">Compare pictures 👈</button>
+<div class="panel">
+
+<img class="keyimg" src="images/0_extra/Infra.webp" style="width:100%; height:auto;object-fit: contain;">
+Usually fairly easy to tell apart; Araneomorphae are our regular house spider variety, whereas Mygalomorphae tend to be very large with forward projecting jaws.
+</div>
+
+<div class="subpop" style="font-size: 12px;grid-template-columns: repeat(2,49%);">
+<button class="filter-button Araneomorphae" onclick="myFunction('Syn_Hap')">Araneomorphae</button>
+<button  onclick="myFunction('Mygalomorphae')" class="filter-button Mygalomorphae" >Mygalomorphae</button>
+</div><!--subpop-->
+
+</div><!--accordion__content-->
+</div><!--accordion__item-->
+<div id="Syn_Hap" class="microcordion-container microcordion-hide flip" style="width:100%">
+<p class="headling"> Could I belong in one of these groups?</p>    
+
+<!-- EXAMPLE IMAGE -->  
+<button class="dropdown">What do these rediculous words even mean? 👈</button>
+<div class="panel" style="color:white;font-size: 2vw;width:90% !important">
+<button class="dropdown">Haplogynae</button>
+<div class="panel" style="color:white;font-size: 2vw;width:90% !important">
+<p>There is conflict as to whether to keep this term or replace it with the new favourite: 'synspermiata.'  Seeing as research papers will not all be ammended to accommodate the rebrand the 'Haplogyne' button will remain until its phase out. <br><br>As a general rule Haplogynes lack hardened female reporductive organs (epigynes) and most have six eyes.</p> 
+</div>
+<button class="dropdown">Synspermiata</button>
+<div class="panel" style="color:white;font-size: 2vw;width:90% !important">
+<p>Wikipedia claims that ecribellate Haplogyne spiders form the Synspermiata clade. So seeing as Haplogynes are usually superficially identified as 6-eyed with squishy ladybits the Sysnpermiata have these qualities with the addition of lacking a cribellum. Arachnology is maddeningly vague, unkempt and often outdated so the currently accepted cladistics are probably lost inhouse emails circulated among aged museum curators</p>
+
+<p> Synspermiata is a fairly newly minted (2014) latin/greek pidginized term. 'Spermia' just relates to 'sperm' and 'seed.'Spermiata' or 'spermiation' is simply a male giving sperm to a female and  'syn', as an unattached prefix,  denotes 'together.'  <br><br>Since spermiation is hopefully performed together (wink wink) this ambiguous title likely refers to the pre-spermiation process.   At some point two or more spermatids from the same spermatocyte get together and maybe this is how the term 'Synspermiata' got together as well.  Rolling the dice that wikipedia is accurate here: if all Haplogynes possess this newly observed trait it would have been infinately more logical to keep the term Haplogyne but update the diagnostics.  If it is a subclade within Haplogyne it's not an openly publicized assignation.  </p>
+</div>
+
+<button class="dropdown">Entelegynae</button>
+<div class="panel" style="color:white;font-size: 2vw;width:90% !important">
+Synspermiata: It's a newly minted word, 2014. 'Spermiation' is simply a male giving sperm to a female and the 'syn' part means 'together.' Since spermiation is hopefully performed together (wink wink) this ambiguous title likely refers to the pre-spermiation process.   At some point two or more spermatids from the same spermatocyte get together and maybe this is how the term 'Synspermiata' got together as well.  Can you see it? Only with the right equipment and a dead volunteer. 
+</div>
+</div>
+<!--large, medium,small,tiny-->
+<div class="subpop" style="margin-left:-20px; width:95%;">
+
+
+<button  class="filter-button" onclick="myFunction('Syn_clades')">Synspermiata</button>
+<button class="filter-button" onclick="myFunction('Araneomorphae')">Haplogynae</button>
+<button class="filter-button" onclick="myFunction('Araneomorphae')">Filistatidae</button>
+<button class="filter-button " onclick="myFunction('Araneomorphae')" >Entelegynae</button>
+
+</div>
+
+</div><!--micro - Hap_Ent-->
+
+<div id="Syn_clades" class="microcordion-container microcordion-hide flip" style="width:100%">
+<p class="headling"> Could I belong in any of these groups? </p>    
+
+<!-- EXAMPLE IMAGE -->  
+<button class="dropdown">What do these rediculous words even mean? 👈</button>
+<div class="panel" style="color:white;font-size: 2vw;width:90% !important">
+<button class="dropdown">Haplogynae</button>
+<div class="panel" style="color:white;font-size: 2vw;width:90% !important">
+<p>As a general rule Haplogynes lack hardened female reporductive organs (epigynes) and most have six eyes.</p> 
+</div>
+<button class="dropdown">Synspermiata</button>
+<div class="panel" style="color:white;font-size: 2vw;width:90% !important">
+<p>Online sources claim  that ecribellate haplogyne spiders form the Synspermiata clade. So seeing as Haplogynes are usually 6-eyed and lack hardened ladybits the Sysnpermiata have these qualities with the addition of lacking a cribellum.</p>
+<p> Synspermiata : It's a newly minted word, 2014. 'Spermiation' is simply a male giving sperm to a female and the 'syn' part means 'together.' Since spermiation is hopefully performed together (wink wink) this ambiguous title likely refers to the pre-spermiation process.   At some point two or more spermatids from the same spermatocyte get together and maybe this is how the term 'Synspermiata' got together as well.  </p>
+</div>
+
+<button class="dropdown">Entelegynae</button>
+<div class="panel" style="color:white;font-size: 2vw;width:90% !important">
+Synspermiata: It's a newly minted word, 2014. 'Spermiation' is simply a male giving sperm to a female and the 'syn' part means 'together.' Since spermiation is hopefully performed together (wink wink) this ambiguous title likely refers to the pre-spermiation process.   At some point two or more spermatids from the same spermatocyte get together and maybe this is how the term 'Synspermiata' got together as well.  Can you see it? Only with the right equipment and a dead volunteer. 
+</div>
+</div>
+<!--large, medium,small,tiny-->
+<div class="subpop" style="margin-left:-20px; width:95%;">
+
+
+<button  class="filter-button" onclick="myFunction('')">Hedgehog HH1 & HH2</button>
+<button class="filter-button" onclick="myFunction('')">Haplogynae</button>
+<button class="filter-button" onclick="myFunction('')">Filistatidae</button>
+<button class="filter-button " onclick="myFunction('')" >Entelegynae</button>
+
+</div>
+
+</div><!--micro - Hap_Ent-->
+
+
+
+<!--EASY KEY-->
+
+<div class="accordion__item" style="border-bottom: 2px solid pink;border-top: 2px solid pink;">
+<div class="accordion__title" style="margin-top:-20px">
+<div class="accordion__arrow"><span class="accordion__arrow-item ">+</span>
+</div> 
+<span class="accordion__title-text" style="margin-top:-20px"><p class="Lets_go" > Easy guided key</p></span>
+</div>
+<div class="accordion__content">Do I belong in Mygalomorphae or Araneomorphae?  
+
+<!--EXAMPLE-->  
+<button class="dropdown">Compare pictures 👈</button>
+<div class="panel">
+
+<img class="keyimg" src="images/0_extra/Infra.webp" style="width:100%; height:auto;object-fit: contain;">
+Usually fairly easy to tell apart; Araneomorphae are our regular house spider variety, whereas Mygalomorphae tend to be very large with forward projecting jaws.
+</div>
+
+<div class="subpop" style="font-size: 12px;grid-template-columns: repeat(2,49%);">
+<button class="filter-button Araneomorphae" onclick="myFunction('Araneomorphae')">Araneomorphae</button>
+<button  onclick="myFunction('Mygalomorphae')" class="filter-button Mygalomorphae" >Mygalomorphae</button>
+</div><!--subpop-->
+
+</div><!--accordion__content-->
+</div><!--accordion__item-->
+
+<!--2A) ARANEOMORPHAE =================================  ================================================================-->
+
+
+<!--  how big am I?-->
+<div id="Araneomorphae" class="microcordion-container microcordion-hide flip" style="width:100%">
+<p class="headling"><a style="color:pink">SIZE:</a>  How big am I? </p>    
+
+<!-- EXAMPLE IMAGE -->  
+<button class="dropdown">Spider sizes chart 👈</button>
+<div class="panel">
+
+<img class="keyimg" src="images/0_extra/sizes.webp" style="width:90%; height:auto;object-fit: contain;">
+</div>
+<!--large, medium,small,tiny-->
+<div class="subpop" style="margin-left:-20px; width:95%;">
+
+<button class="filter-button" onclick="myFunction('eyes')">Large</button>
+<button class="filter-button" onclick="myFunction('eyes')">Medium</button>
+<button class="filter-button" onclick="myFunction('Small_tiny')">Small</button>
+<button class="filter-button" onclick="myFunction('Small_tiny')">Tiny</button>
+
+</div>
+
+</div><!--micro - araneomorphae-->
+
+<!--how many eyes do I have? From SIZE: 'Large', 'medium'-->
+<div id="eyes" class="microcordion-container microcordion-hide flip">
+<p class="headling" style="color:rgb(254, 233, 237); margin-left: 20px;"><a style="color:pink">EYES:</a>  How many eyes do I have? </p>  
+
+<!--EXAMPLE IMAGE-->
+<button class="dropdown">Help👈</button>
+<div class="panel" style="color:white">
+<p>Some eyes can appear joined but are counted separately.</p>
+<img class="keyimg" src="images/0_extra/eye_number.webp" style="width:90%; height:auto;object-fit: contain;">
+
+<p>
+Spiders have a complete outer layer (exoskeleton) and this includes transparent eye regions. When they are growing a new layer and are about to shed something curious happens.  Due to the new layer pushing up through the old the eye regions can look like your spider has more eyes than possible.  If you look closely at the picture the left eyes have a third bump.</p>
+</div>
+<!--0,2,4,6,8-->
+<div class="subpop">
+<button  onclick="myFunction('zero_i_large_medium')" class="filter-button Zero_eyed" style="color:#00000000;">Zero_eyed</button>
+<button  onclick="myFunction('zero_i_large_medium')"  class="filter-button Two_eyed" style="color:#00000000;">Two_eyed</button>
+<button  onclick="myFunction('four')" class="filter-button Four_eyed" style="color:#00000000 ">Four_eyed</button>
+<button onclick="myFunction('six_eight')" class="filter-button Six_eyed" style="color:#00000000">Six_eyed</button>
+<button onclick="myFunction('six_eight')" class="filter-button Eight_eyed" style="color:#00000000">Eight_eyed</button>
+<br>
+
+</div> <!--'eyes' micro-->
+
+
+
+<!-- Are my eyes in one row or two? From Araneomorphae - Medium - Four-eyed-->
+<div id="four" class="microcordion-container microcordion-hide flip" style="width:35vw; color:white">
+<p class="headling">Are my eyes in one row or two?</p>
+
+<button class="dropdown">Help👈</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/rows.webp" style="width:90%; height:auto;object-fit: contain;">
+</div>
+<!--1-row, 2-row-->
+<div class="subpop">
+<button  class="filter-button One_eye_row" style="color:#00000000;" onclick="myFunction('four_End')">One_eye_row</button>
+<button class="filter-button Two_eye_rows" style="color:#00000000;" onclick="myFunction('four_End')" >Two_eye_rows</button>
+</div><!--subpop-->
+
+
+</div><!--four-->
+
+<div id="four_End" class="accordion__item microcordion-container microcordion-hide flip" style="width:95%; color:pink; font-size: 3vw;"><h4>This narrows the scope considerably <br><br>Close the key to see results or click here to read up on Miagrammopes, a fascinating four eyed spider in Uloboridae. </h4>
+</div><!--four_End micro--> 
+
+
+<!--EYE ROWS-->
+<div id="six_eight" class="microcordion-container microcordion-hide flip" style="width:40vw; margin-left:-20px; border-bottom:2px dashed rgb(211, 179, 38);">
+<p class="headling">How many eye-rows do I have?</p>
+
+
+<button class="dropdown">Eye-row examples👈</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/rows.webp" style="width:90%; height:auto;object-fit: contain;">
+</div>
+<div class="subpop">
+<button  onclick="myFunction('eye_group')" class="filter-button Two_eye_rows" style="color:#00000000;">Two_eye_rows</button>
+<button  onclick="myFunction('eye_group')" class="filter-button Three_eye_rows" style="color:#00000000;">Three_eye_rows</button>
+<button  onclick="myFunction('eye_group')" class="filter-button Four_eye_rows" style="color:#00000000;">Four_eye_rows</button>
+</div><!--eye row subpop-->
+
+
+<!--EYE GROUP AMOUNT-->
+<div id="eye_group" class="microcordion-container microcordion-hide flip" style="width:40vw; margin-left:-20px;">
+<p class="headling">From above: How much room does my entire eye group take up on my head?</p>
+
+<button class="dropdown">Eye group help 👈</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/eye_group_percent.webp" style="width:90%; height:auto;object-fit: contain;">
+</div><!--panel-->
+<div class="subpop">
+<button  onclick="myFunction('go_to_equal')" class="filter-button Eye_group_third" style="color:#00000000;">Eye_group_third</button>
+<button onclick="myFunction('go_to_equal')"  class="filter-button Eye_group_half" style="color:#00000000">Eye_group_half</button>
+<button onclick="myFunction('go_to_equal')"  class="filter-button Eye_group_most" style="color:#00000000">Eye_group_most</button>
+
+</div><!--fraction subpop-->
+
+
+</div><!--eye_group fraction amount-->
+
+
+<!--EQUAL/UNEQUAL-->
+<div id="go_to_equal" class="microcordion-container microcordion-hide flip" style="width:40vw; margin-left:-20px;">
+<p class="headling">
+Are all my eyes roughly equal in size?  Or Unequal (some bigger or smaller)?</p>   
+
+<button class="dropdown">Eye size help 👈</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/eyediam.webp" style="width:110%; height:auto;object-fit: contain;margin-left:-20px">
+</div>
+
+<div class="subpop" >
+<button onclick="myFunction('equal')" class="filter-button Eyes_equal" style="color:#00000000">Eyes_equal</button>
+<button onclick="myFunction('unequal')" class="filter-button Eyes_unequal" style="color:#00000000;">Eyes_unequal</button>
+</div><!-- are my eyes equual subpop-->
+
+
+<!--UNEQUAUL OPTION-->
+<div id="unequal" class="microcordion-container microcordion-hide flip" style="width:40vw;margin-left:-20px;">
+
+
+
+<p class="headling"> Let's narrow that down.  Which set of eyes are biggest?</p>
+
+<!--panel_image-->
+<button class="dropdown" style="width:40vw;"> Eye abbreviations</button>
+<div class="panel" style="width:40vw; font-size: 2vw;">
+
+<img class="keyimg"src="images/0_extra/eye_abbr.webp" style="width:100%; height:auto;object-fit: contain; margin-left:-2vw">
+</div><!--panel-->
+
+
+<div class="subpop">
+<button  onclick="myFunction('AME')" class="filter-button AME_largest" style="color:#00000000">AME_largest</button>
+
+<button  onclick="myFunction('ALE')" class="filter-button ALE_largest" style="color:#00000000">ALE_largest</button>
+
+<button  onclick="myFunction('PME')" class="filter-button PME_largest" style="color:#00000000">PME_largest</button>
+
+<button  onclick="myFunction('PLE')" class="filter-button PLE_largest" style="color:#00000000">PLE_largest</button>
+
+</div><!--subpop-->
+<div id="AME" class="microcordion-container microcordion-hide flip" style="width:40vw; margin-left:-20px;">
+Can you determine second largest?
+<div class="subpop">
+<button  onclick="myFunction('ALE')" class="filter-button ALE_largest" style="color:#00000000">ALE_largest</button>
+
+<button  onclick="myFunction('PME')" class="filter-button PME_largest" style="color:#00000000">PME_largest</button>
+
+<button  onclick="myFunction('PLE')" class="filter-button PLE_largest" style="color:#00000000">PLE_largest</button>
+</div>
+</div>
+
+<!--2E PEAR OVAL-->
+
+<br>
+
+<p class="headling">Select one or both: Are any of my eyes pear and/or oval shaped?</p>
+
+<div class="subpop">
+<button class="filter-button Pear_shaped_eyes" style="color:#00000000;">Pear_shaped_eyes</button>
+<button class="filter-button Oval_shaped_eyes" style="color:#00000000;">Oval_shaped_eyes</button>
+
+
+
+</div>
+
+
+
+<!--2F EYE ROWS-->     
+
+<br>
+<div style="width:40vw;">
+<p class="headling">Front view: Is my bottom eye row smiling, straight or frowning?</p>
+
+<button class="dropdown">Example image</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/row_smile.webp" style="width:90%; height:auto;object-fit: contain;">
+</div>
+<div class="subpop">
+<button class="filter-button Bottom_eyes_smiling" style="color:#00000000;">Bottom_eyes_smiling</button>
+<button class="filter-button Bottom_eyes_straight" style="color:#00000000;">Bottom_eyes_straight</button>
+<button class="filter-button Bottom_eyes_frowning" style="color:#00000000;">Bottom_eyes_frowning</button>
+
+</div>
+
+
+<div id="AME" class="microcordion-container microcordion-hide">
+<div class="subpop">
+<button class="filter-button">AME bigger</button>
+<button class="filter-button">AME smaller</button>
+
+</div>
+</div>
+<div id="ALE" class="microcordion-container microcordion-hide">
+<h4>ALE</h4>
+<p>Some text.</p>
+</div>
+<div id="PME" class="microcordion-container microcordion-hide">
+<h4>PME</h4>
+<p>Some text.</p>
+</div>
+<div id="PLE" class="microcordion-container microcordion-hide">
+<h4>PLE</h4>
+<p>Some text.</p>
+</div>
+<br>
+
+<!---->
+
+</div>
+</div><!--unequal-->
+<!--FROM AME SUB-->
+
+
+
+<!--EQUAUL OPTION-->
+<div id="equal" class="microcordion-container microcordion-hide flip" style="width:40vw; margin-left:-10px;">
+<!--2E PEAR OVAL-->
+<br>
+<p class="headling">Select one or both: Are any of my eyes pear and/or oval shaped?</p>
+<div class="subpop">
+<button class="filter-button Pear_shaped_eyes" style="color:#00000000;">Pear_shaped_eyes</button>
+<button class="filter-button Oval_shaped_eyes" style="color:#00000000;">Oval_shaped_eyes</button>
+</div>
+
+<!--2F EYE ROWS-->     
+<br>
+<div style="width:40vw;">
+<p class="headling">Front view: Is my bottom eye row smiling, straight or frowning?</p>
+<button class="dropdown">Example image</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/row_smile.webp" style="width:90%; height:auto;object-fit: contain;">
+</div>
+<div class="subpop">
+<button class="filter-button Bottom_eyes_smiling" style="color:#00000000;">Bottom_eyes_smiling</button>
+<button class="filter-button Bottom_eyes_straight" style="color:#00000000;">Bottom_eyes_straight</button>
+<button class="filter-button Bottom_eyes_frowning" style="color:#00000000;">Bottom_eyes_frowning</button>
+
+</div>
+
+<div id="AME" class="microcordion-container microcordion-hide">
+<div class="subpop">
+<button class="filter-button">AME bigger</button>
+<button class="filter-button">AME smaller</button>
+
+</div>
+</div>
+<div id="ALE" class="microcordion-container microcordion-hide">
+<h4>ALE</h4>
+<p>Some text.</p>
+</div>
+<div id="PME" class="microcordion-container microcordion-hide">
+<h4>PME</h4>
+<p>Some text.</p>
+</div>
+<div id="PLE" class="microcordion-container microcordion-hide">
+<h4>PLE</h4>
+<p>Some text.</p>
+</div>
+<br>
+<!---->
+</div>
+</div><!--subacc-content-->
+</div><!--to fraction-->
+</div><!--six_eight-->
+
+
+</div><!--eyes - micro-->
+
+<!--how many eyes do I have?  From SIZE: 'Small', 'Tiny' -->
+<div id="Small_tiny" class="microcordion-container microcordion-hide flip" style="width:100%;margin-left:-20px">
+<p class="headling" style="color:rgb(254, 233, 237); margin-left: 20px;"><a style="color:pink">EYES:</a>  How many eyes do I have? </p>  
+
+<button class="dropdown">Help👈</button>
+<div class="panel" style="color:white">
+Some eyes can appear joined but are counted separately.
+<img class="keyimg" src="images/0_extra/eye_number.webp" style="width:90%; height:auto;object-fit: contain;">
+
+<p style="font-size: 2.5vw;color:white">
+Spiders have a complete outer layer (exoskeleton) and this includes transparent eye regions. When they are growing a new layer and are about to shed something curious happens.  Due to the new layer pushing up through the old the eye regions can look like your spider has more eyes than possible.  If you look closely at the picture the left eyes have a third bump.
+</p>
+</div>
+<!--0,2,4,6,8-->
+<div class="subpop" style="width:90%">
+<button  onclick="myFunction('zero_i_small')" class="filter-button Zero_eyed" style="color:#00000000;">Zero_eyed</button>
+<button  onclick="myFunction('zero_i')" class="filter-button Two_eyed" style="color:#00000000;">Two_eyed</button>
+<button  onclick="myFunction('End_small_four')" class="filter-button Four_eyed" style="color:#00000000 ">Four_eyed</button>
+<button onclick="myFunction('six_small')" class="filter-button Six_eyed" style="color:#00000000">Six_eyed</button>
+<button onclick="myFunction('six_eight')" class="filter-button Eight_eyed" style="color:#00000000">Eight_eyed</button>
+<br>
+
+</div> <!-- subpop-->
+</div><!--small tiny - micro-->
+
+
+
+<!--END four fractions-->
+<div id="End_small_four" class="microcordion-container microcordion-hide flip" style="width:90%">
+
+<p class="pink">
+There aren't too many dwarf spiders with four eyes. Close key to see results or check out some descriptions of 'Tetrablemma okei.' <br><br>
+<button class="popup Tetrablemma_okei_key" style="color:#00000000">Tetrablemma_okei_key</button>
+
+</p>
+
+
+
+</div><!--End_four_fractions-->
+
+
+
+
+<div id="six_small" class="microcordion-container microcordion-hide flip" style="width:90%">
+<p class="headling">Are my eyes in one row or two?</p>
+
+<button class="dropdown">Help👈</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/rows.webp" style="width:90%; height:auto;object-fit: contain;">
+</div>
+<div class="subpop">
+<button class="filter-button One_eye_row" style="color:#00000000;">One_eye_row</button>
+<button class="filter-button Two_eye_rows" style="color:#00000000;">Two_eye_rows</button>
+</div><!--subpop-->
+
+
+</div><!--four-->
+
+
+
+<div id="four" class="microcordion-container microcordion-hide flip" style="width:35vw">
+<p class="headling">Are my eyes in one row or two?</p>
+
+<button class="dropdown">Help👈</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/rows.webp" style="width:90%; height:auto;object-fit: contain;">
+</div>
+<div class="subpop">
+<button class="filter-button One_eye_row" style="color:#00000000;">One_eye_row</button>
+<button class="filter-button Two_eye_rows" style="color:#00000000;">Two_eye_rows</button>
+</div><!--subpop-->
+
+
+</div><!--four-->
+
+
+<!--SIX-EIGHT_SMALL_TINY-->
+<div id="six_eight" class="microcordion-container microcordion-hide flip" style="width:40vw; margin-left:-20px; border-bottom:2px dashed rgb(211, 179, 38);">
+<p class="headling">How many eye-rows do I have?</p>
+
+<button class="dropdown">Eye-row examples👈</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/rows.webp" style="width:90%; height:auto;object-fit: contain;">
+</div>
+<div class="subpop">
+<button  onclick="myFunction('eye_group')" class="filter-button Two_eye_rows" style="color:#00000000;">Two_eye_rows</button>
+<button  onclick="myFunction('eye_group')" class="filter-button Three_eye_rows" style="color:#00000000;">Three_eye_rows</button>
+<button  onclick="myFunction('eye_group')" class="filter-button Four_eye_rows" style="color:#00000000;">Four_eye_rows</button>
+</div><!--eye row subpop-->
+
+
+<!--EYE GROUP AMOUNT-->
+<div id="eye_group" class="microcordion-container microcordion-hide flip" style="width:40vw; margin-left:-20px;">
+<p class="headling">From above: How much room does my entire eye group take up on my head?</p>
+
+<button class="dropdown">Eye group help 👈</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/eye_group_percent.webp" style="width:90%; height:auto;object-fit: contain;">
+</div><!--panel-->
+<div class="subpop">
+<button  onclick="myFunction('go_to_equal')" class="filter-button Eye_group_third" style="color:#00000000;">Eye_group_third</button>
+<button onclick="myFunction('go_to_equal')"  class="filter-button Eye_group_half" style="color:#00000000">Eye_group_half</button>
+<button onclick="myFunction('go_to_equal')"  class="filter-button Eye_group_most" style="color:#00000000">Eye_group_most</button>
+
+</div><!--fraction subpop-->
+
+
+</div><!--eye_group fraction amount-->
+
+
+<!--EQUAL/UNEQUAL-->
+<div id="go_to_equal" class="microcordion-container microcordion-hide flip" style="width:40vw; margin-left:-20px;">
+<p class="headling">
+Are all my eyes roughly equal in size?  Or Unequal (some bigger or smaller)?</p>   
+
+<button class="dropdown">Eye size help 👈</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/eyediam.webp" style="width:110%; height:auto;object-fit: contain;margin-left:-20px">
+</div>
+
+<div class="subpop" >
+<button onclick="myFunction('equal')" class="filter-button Eyes_equal" style="color:#00000000">Eyes_equal</button>
+<button onclick="myFunction('unequal')" class="filter-button Eyes_unequal" style="color:#00000000;">Eyes_unequal</button>
+</div><!-- are my eyes equual subpop-->
+
+
+<!--UNEQUAUL OPTION-->
+<div id="unequal" class="microcordion-container microcordion-hide flip" style="width:40vw;margin-left:-20px;">
+
+
+
+<p class="headling"> Let's narrow that down.  Which set of eyes are biggest?</p>
+
+<!--panel_image-->
+<button class="dropdown" style="width:40vw;"> Eye abbreviations</button>
+<div class="panel" style="width:40vw; font-size: 2vw;">
+
+<img class="keyimg"src="images/0_extra/eye_abbr.webp" style="width:100%; height:auto;object-fit: contain; margin-left:-2vw">
+</div><!--panel-->
+
+
+<div class="subpop">
+<button  onclick="myFunction('AME')" class="filter-button AME_largest" style="color:#00000000">AME_largest</button>
+
+<button  onclick="myFunction('ALE')" class="filter-button ALE_largest" style="color:#00000000">ALE_largest</button>
+
+<button  onclick="myFunction('PME')" class="filter-button PME_largest" style="color:#00000000">PME_largest</button>
+
+<button  onclick="myFunction('PLE')" class="filter-button PLE_largest" style="color:#00000000">PLE_largest</button>
+
+</div><!--subpop-->
+<div id="AME" class="microcordion-container microcordion-hide flip" style="width:40vw; margin-left:-20px;">
+Can you determine second largest?
+<div class="subpop">
+<button  onclick="myFunction('ALE')" class="filter-button ALE_largest" style="color:#00000000">ALE_largest</button>
+
+<button  onclick="myFunction('PME')" class="filter-button PME_largest" style="color:#00000000">PME_largest</button>
+
+<button  onclick="myFunction('PLE')" class="filter-button PLE_largest" style="color:#00000000">PLE_largest</button>
+</div>
+</div>
+
+<!--2E PEAR OVAL-->
+
+<br>
+
+<p class="headling"> </p>Select one or both: Are any of my eyes pear and/or oval shaped?
+
+<div class="subpop">
+<button class="filter-button Pear_shaped_eyes" style="color:#00000000;">Pear_shaped_eyes</button>
+<button class="filter-button Oval_shaped_eyes" style="color:#00000000;">Oval_shaped_eyes</button>
+
+
+
+</div>
+
+
+
+<!--2F EYE ROWS-->     
+
+<br>
+<div style="width:40vw;">
+<p class="headling">Front view: Is my bottom eye row smiling, straight or frowning?</p>
+
+<button class="dropdown">Example image</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/row_smile.webp" style="width:90%; height:auto;object-fit: contain;">
+</div>
+<div class="subpop">
+<button class="filter-button Bottom_eyes_smiling" style="color:#00000000;">Bottom_eyes_smiling</button>
+<button class="filter-button Bottom_eyes_straight" style="color:#00000000;">Bottom_eyes_straight</button>
+<button class="filter-button Bottom_eyes_frowning" style="color:#00000000;">Bottom_eyes_frowning</button>
+
+</div>
+
+
+<div id="AME" class="microcordion-container microcordion-hide">
+<div class="subpop">
+<button class="filter-button">AME bigger</button>
+<button class="filter-button">AME smaller</button>
+
+</div>
+</div>
+<div id="ALE" class="microcordion-container microcordion-hide">
+<h4>ALE</h4>
+<p>Some text.</p>
+</div>
+<div id="PME" class="microcordion-container microcordion-hide">
+<h4>PME</h4>
+<p>Some text.</p>
+</div>
+<div id="PLE" class="microcordion-container microcordion-hide">
+<h4>PLE</h4>
+<p>Some text.</p>
+</div>
+<br>
+
+<!---->
+
+</div>
+</div><!--unequal-->
+<!--FROM AME SUB-->
+
+
+
+<!--EQUAUL OPTION-->
+<div id="equal" class="microcordion-container microcordion-hide flip" style="width:40vw; margin-left:-10px;">
+<!--2E PEAR OVAL-->
+<br>
+<p class="headling">Select one or both: Are any of my eyes pear and/or oval shaped?</p>
+<div class="subpop">
+<button class="filter-button Pear_shaped_eyes" style="color:#00000000;">Pear_shaped_eyes</button>
+<button class="filter-button Oval_shaped_eyes" style="color:#00000000;">Oval_shaped_eyes</button>
+</div>
+
+<!--2F EYE ROWS-->     
+<br>
+<div style="width:40vw;">
+<p class="headling">Front view: Is my bottom eye row smiling, straight or frowning?</p>
+<button class="dropdown">Example image</button>
+<div class="panel">
+<img class="keyimg" src="images/0_extra/row_smile.webp" style="width:90%; height:auto;object-fit: contain;">
+</div>
+<div class="subpop">
+<button class="filter-button Bottom_eyes_smiling" style="color:#00000000;">Bottom_eyes_smiling</button>
+<button class="filter-button Bottom_eyes_straight" style="color:#00000000;">Bottom_eyes_straight</button>
+<button class="filter-button Bottom_eyes_frowning" style="color:#00000000;">Bottom_eyes_frowning</button>
+
+</div>
+
+<div id="AME" class="microcordion-container microcordion-hide">
+<div class="subpop">
+<button class="filter-button">AME bigger</button>
+<button class="filter-button">AME smaller</button>
+
+</div>
+</div>
+<div id="ALE" class="microcordion-container microcordion-hide">
+<h4>ALE</h4>
+<p>Some text.</p>
+</div>
+<div id="PME" class="microcordion-container microcordion-hide">
+<h4>PME</h4>
+<p>Some text.</p>
+</div>
+<div id="PLE" class="microcordion-container microcordion-hide">
+<h4>PLE</h4>
+<p>Some text.</p>
+</div>
+<br>
+<!---->
+</div>
+</div><!--subacc-content-->
+</div><!--to fraction-->
+</div><!--six_eight-->
+
+
+<div id="zero_i" class="accordion__item microcordion-container microcordion-hide flip" ><h4>Interesting one!  Spiders with 0-2 eyes are rare  </h4>
+
+</div><!--zero_i--> 
+
+<div id="zero_i_small" class="accordion__item microcordion-container microcordion-hide flip" ><p>Good find! Small and tiny spiders with no eyes are rare, some being in the Anapidae family.  Close the key and check out the results. </p>
+<p >One researcher documented how spiders without eyes are still able to detect light!
+</p>   
+<a href="https://www.scientificamerican.com/article/eyeless-cave-spiders-can-still-see-the-light/" target="_new" style="color:pink">Read about it</a>
+
+</div>
+
+<div id="small_two_eyed" class="accordion__item microcordion-container microcordion-hide flip" ><h4>You dont see two eyed dwarf spiders every day!  Close the key and see what we have</h4>
+<p  style="width:90%; color:pink; font-size: 3vw;">Check this out! One researcher documented how spiders without eyes are still able to detect light!
+</p>   
+<a href="https://www.scientificamerican.com/article/eyeless-cave-spiders-can-still-see-the-light/" target="_new" style="color:pink">Read about it</a>
+
+</div>
+
+
+<div id="zero_i_large_medium" class="accordion__item microcordion-container microcordion-hide flip" >  <p  style="width:95% !important; color:rgb(248, 169, 182); font-size: 3vw;padding-right:20px"> Not much to see here.  Medium and large spiders generally don't have two or no eyes but one that springs to mind is <a style="color:white" href="https://www.caveanimaloftheyear.org.au/#:~:text=As%20their%20common%20name%20suggests,of%20highly%20sensitive%20'hairs'." target="_new">The Nullabor Cave Spider</a>, a large, eyeless, mygalomorph, Trapdoor in the Anamidae: Troglodiplura lowryi.<br><br>
+Western Australia has an eyeless Trochanteriid and Africa has one with two eyes. America has Caponiidae: small, two eyed, ecribellate spiders.<br><br>
+
+<a href="https://www.scientificamerican.com/article/eyeless-cave-spiders-can-still-see-the-light/" target="_new" style="color:pink">Click here</a> to read how one researcher documented the ability of eyeless spiders to detect light.
+</p>   
+
+
+</div>
+
+
+
+<!-- 2B MYGALOMORPHAE =================================  ================================================================-->
+<div id="Mygalomorphae" class="microcordion-container microcordion-hide flip" style="width:90%">
+
+<p class="headling" style="color:rgb(254, 233, 237); margin-left: 20px;"><a style="color:pink">EYES:</a>  How many eyes do I have? </p>  
+
+<!--EXAMPLE IMAGE-->
+<button class="dropdown">Help👈</button>
+<div class="panel" style="color:white">
+Some eyes can appear joined but are counted separately.
+<img class="keyimg" src="images/0_extra/eye_number.webp" style="width:90%; height:auto;object-fit: contain;">
+
+<p style="font-size: 2.5vw;color:white">
+Spiders have a complete outer layer (exoskeleton) and this includes transparent eye regions. When they are growing a new layer and are about to shed something curious happens.  Due to the new layer pushing up through the old the eye regions can look like your spider has more eyes than possible.  If you look closely at the picture the left eyes have a third bump.</p>
+</div> <!--panel-->
+<div class="subpop">
+<button  onclick="myFunction('zero_i_large_medium')" class="filter-button Zero_eyed" style="color:#00000000;">Zero_eyed</button>
+<button  onclick="myFunction('zero_i_large_medium')"  class="filter-button Two_eyed" style="color:#00000000;">Two_eyed</button>
+<button  onclick="myFunction('M_four')" class="filter-button Four_eyed" style="color:#00000000 ">Four_eyed</button>
+<button onclick="myFunction('six_eight')" class="filter-button Six_eyed" style="color:#00000000">Six_eyed</button>
+<button onclick="myFunction('six_eight')" class="filter-button Eight_eyed" style="color:#00000000">Eight_eyed</button>
+<br>
+
+</div>
+
+
+
+
+
+
+
+
+
+</div><!--mygal micro-->
+
+<div id="M_four" class="microcordion-container microcordion-hide flip" style="width:90%">
+<p class="headling">There really isn't a need for further questions with the limited number of four-eyed mygalomorphs.  Close the key to see what we have</p>
+
+
+
+
+</div><!--four-->
+
+
+</div><!--accordion-->
+</div><!--button_tray-->
+</div><!--filter-buttons-->
+</div><!--modal-content-->
+
+<div id="selected-filters">
+<p style="width:100%; text-align: center; color:pink; font-size: 3vw;text-shadow: -2px 3px 3px black;text-decoration: underline;">My selection</p><p style="width:100%; text-align: center; color:rgb(255, 168, 183); font-size: 2vw;text-shadow: -2px 3px 3px black">(click to remove)</p>
+<div class="shine-layer"></div>
+
+</div><!--selected-filters-->
+</div><!--modal-container for key-->
+
+<!--?======     MAIN HERE   =====================================_MAIN_HERE_===========================-->
+
+
+<div class="MAIN HERE buffer tilterymain" >
+<div id="filtered-results">
+
+</div></div>
+
+<!--SPECIES MODAL-->
+
+<!--ACTINOPODIDAE-->
+<x class="actinopidae">
+<div id="speciesModal" class="speciesModal" style="z-index: 9999;position:fixed">
+<div class="modal-content">
+
+<span class="close" style="top:50px">&times;</span>
+<div id="speciesGrid" class="speciesGrid"></div>
+</div>
+</div>
+
+
+<!--AMAUROBIIDAE-->
+<!--Oztira-->
+<div class="popupmod"  id="gen:04024" fetchpriority="low">
+<div class="popmodinner" style="justify-content: center;justify-items: center;align-items: center; align-content: center;">
+<iframe style="width:100%;height:100vh;pointer-events: all;border:none" src=""></iframe>
+
+<button class="closer_two">X </button>
+</div>
+</div>
+
+
+
+
+<!--GEN_MAG_MODAL-->
+<div id="mag_modal" >
+
+<div class="mag_modal_inner" style="box-sizing: border-box;z-index: 999 !important;"> </div>
+<iframe  src="images/0_extra/web.svg" style="width:120vw; height:120vh;position: absolute;align-self: center;vertical-align: middle;justify-self: center;margin-left:-10vw; margin-top:-1vh;box-sizing: border-box;z-index: 1 !important;top: 0;"></iframe>
+<span class="close_btn">&times;</span>
+
+<div class="background" style="backdrop-filter: blur(4px); background-color: rgba(0, 0, 0, 0.406);width:100vw;height:100vh"></div>
+</div>
+
+
+<!--AMAUROBIIDAE-->
+<div class="popupmod"  id="sp:022991" fetchpriority="low">
+<div class="popmodinner">
+<button class="closer_two">X </button>
+<iframe class="modal_iframe anim5" loading="lazy" src=""></iframe>
+</div>
+</div>
+
+<div class="popupmod"  id="fam:0043" fetchpriority="low">
+<div class="popmodinner">
+<button class="closer_two">X </button>
+<iframe class="modal_iframe anim5" loading="lazy" src=""></iframe>
+</div>
+</div>
+
+
+<div class="popupmod"  id="gen:04024" fetchpriority="low">
+<div class="popmodinner">
+<button class="closer_two">X </button>
+<iframe class="modal_iframe anim5" loading="lazy" src=""></iframe>
+</div>
+</div>
+
+
+<!--SPEC_MAG_MODAL-->
+<div id="spec_mag_modal" >  
+
+
+
+<iframe  src="images/0_extra/web.svg" style="width:120vw; height:120vh;position: absolute;align-self: center;vertical-align: middle;justify-self: center;margin-left:-10vw; margin-top:-1vh;box-sizing: border-box;z-index: 1 !important;top: 0;"></iframe> 
+<div class="spec_mag_modal_inner" style="z-index: 99;">
+
+
+
+</div>
+
+<span class="spec_close_btn" style="z-index: 9999999999999999999999999999999 !important;position:fixed; transform: translateY(30px);">&times;</span>
+
+
+</div>
+
+
+</div><!--shadowman-->
+
+<sss>
+
+
+<!--FILTER KEY-->
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+let csvData = [];
+let activeFilters = [];
+const searchInput = document.getElementById("fam-search"); // Make sure an input with this ID exists
+
+// Fetch CSV data and store in memory
+fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vRBKkro9xxjosoUYxLzRgwEo4DXhrvOHsQisMMe2mEZtxLkUWQh3akxALQXreK0LH82BOx8-7JQ2_WA/pub?gid=793001381&single=true&output=csv')
+.then(response => response.text())
+.then(csv => {
+csvData = parseCSV(csv);
+displayAllData();
+});
+// Function to handle the search
+function handleSearch() {
+const searchTerm = document.getElementById('search-input').value.toLowerCase();
+if (searchTerm === "") {
+displayAllData(); // Reset to show all data when the input is empty
+return; // Exit the function early
+}
+const filteredResults = csvData.filter(item => {
+return (
+item.family.toLowerCase().includes(searchTerm) ||
+item.genus.toLowerCase().includes(searchTerm) ||
+item.species.toLowerCase().includes(searchTerm)
+);
+});
+displaySearchResults(filteredResults);
+}
+// Function to display search results
+function displaySearchResults(filteredData) {
+const filteredResultsDiv = document.getElementById('filtered-results');
+filteredResultsDiv.innerHTML = ""; // Clear previous results
+let groupedData = groupByFamilyAndGenus(filteredData);
+// Generate HTML for each family and genus and insert into DOM
+for (let family in groupedData) {
+let familyCard = document.createElement("div");
+familyCard.classList.add("Fam_Cards");
+familyCard.setAttribute("data-family", family.toLowerCase()); // Store lowercase family name for filtering
+familyCard.innerHTML = `<p class="FamilyName">${family}</p>`;
+for (let genus in groupedData[family]) {
+let genusDiv = document.createElement("div");
+genusDiv.classList.add("genus");
+genusDiv.classList.add("filtered"); // Add filtered class for styling
+
+genusDiv.innerHTML = `<p class="genustext">${genus}</p><img class="genus_image" src="" ><ul class="species_list"></ul>`;
+let speciesList = genusDiv.querySelector(".species_list");
+// Add each species within the genus
+groupedData[family][genus].forEach(speciesData => {
+let speciesItem = document.createElement("li");
+speciesItem.classList.add("species");
+speciesItem.classList.add("filtered"); // Add filtered class for styling
+
+speciesItem.innerHTML = `<p class="famtitle" >${speciesData.family}</p>
+<p class="speciestext">${speciesData.species}</p>
+<p class="author">${speciesData.author}</p> 
+<div class="cutter"><div class="shine-layer"></div><img class="spec_image" src="${speciesData.imageUrl}"></div>
+<button class="popup">${speciesData.species}</button>
+<p class="key item">${speciesData.keywords.join(" ")}</p>`;
+speciesList.appendChild(speciesItem);
+
+});
+familyCard.appendChild(genusDiv); // Add genus to family card
+}
+filteredResultsDiv.appendChild(familyCard); // Add family card to results
+}
+}
+// Call the search handler when the input changes
+document.getElementById('search-input').addEventListener('input', handleSearch);
+// Parse CSV file into a structured array
+function parseCSV(csv) {
+let rows = csv.split("\n");
+return rows.map(row => {
+let cols = row.split(",");
+return {
+family: cols[0],
+genus: cols[1],
+species: cols[2],
+imageUrl: cols[3],
+author: cols[4],
+keywords: cols[6].toLowerCase().trim().split(" "),
+specInitial: cols[9],
+source: cols[7],
+Lsid: cols[12],
+genLsid: cols[13],
+};
+});
+}
+
+function groupByFamilyAndGenus(data) {
+let groupedData = {};
+data.forEach(item => {
+if (!groupedData[item.family]) {
+groupedData[item.family] = {};
+}
+if (!groupedData[item.family][item.genus]) {
+groupedData[item.family][item.genus] = [];
+}
+groupedData[item.family][item.genus].push(item);
+});
+return groupedData;
+}
+
+function displayAllData() {
+const filteredResultsDiv = document.getElementById('filtered-results');
+filteredResultsDiv.innerHTML = ""; // Clear only on first load
+
+let groupedData = groupByFamilyAndGenus(csvData);
+
+for (let family in groupedData) {
+let familyCard = document.createElement("div");
+familyCard.classList.add("Fam_Cards");
+familyCard.setAttribute("data-family", family.toLowerCase()); // Store lowercase family name for filtering
+familyCard.innerHTML = `<p class="FamilyName">${family}</p>`;
+
+for (let genus in groupedData[family]) {
+let genusDiv = document.createElement("div");
+genusDiv.classList.add("genus");
+genusDiv.classList.add("unfiltered");
+let aaRow = groupedData[family][genus].find(row => row.genus === "aa");
+let genusImageRow = aaRow || csvData.find(row => row.genus === genus && row.genus === row.species);
+/*FAM SEARCH*/
+if (genusImageRow) {
+genusDiv.innerHTML = `
+<p class="genustext">${genus}</p>
+<p class="author">${genusImageRow.author}</p> <a href="${genusImageRow.source}" class="source"></a><button class="mygenname">${genusImageRow.genLsid}</button>
+<button class="gen_btn">${genus}</button><div class="cutter"><div class="shine-layer"></div><img class="genus_image" src="${genusImageRow.imageUrl}"></div>
+<ul class="species_list"></ul>`;
+} else {
+genusDiv.innerHTML = `
+<p class="genustext">${genus}</p>
+<p class="author">${genusImageRow.author}</p> <a href="${genusImageRow.source}" class="source"></a><button class="mygenname">${genusImageRow.genLsid}</button>
+<button class="gen_btn">${genus}</button><div class="cutter"><div class="shine-layer"></div><img class="genus_image" src="${genusImageRow.imageUrl}"></div>
+<ul class="species_list"></ul>`;
+}
+
+let speciesList = genusDiv.querySelector(".species_list");
+
+groupedData[family][genus].forEach(speciesData => {
+let speciesItem = document.createElement("li");
+speciesItem.classList.add("species", "unfiltered");
+speciesItem.style.display = 'none';
+speciesItem.innerHTML = `<p class="famtitle">${genusImageRow.family}</p>
+<p class="speciestext">${speciesData.species}</p>
+<p class="author">${speciesData.author}</p> <a href="https://wsc.nmbe.ch/lsid/urn:lsid:nmbe.ch:spider${speciesData.Lsid}" class="WSClink" target="_new">${speciesData.Lsid}</a>
+<div class="cutter"><div class="shine-layer"></div><img class="spec_image" src="${speciesData.imageUrl}"></div>
+<button class="popup">${speciesData.species}</button>
+<p class="key item">${speciesData.keywords.join(" ")}</p>`;
+speciesList.appendChild(speciesItem);
+});
+
+familyCard.appendChild(genusDiv);
+}
+
+filteredResultsDiv.appendChild(familyCard);
+}
+}
+
+// **Family Search Filtering**
+function filterFamilies() {
+let searchValue = searchInput.value.toLowerCase();
+let familyCards = document.querySelectorAll(".Fam_Cards");
+
+familyCards.forEach(card => {
+let familyName = card.getAttribute("data-family");
+if (familyName.includes(searchValue) || searchValue === "") {
+card.style.display = "grid"; // Show matched families
+} else {
+card.style.display = "none"; // Hide non-matching families
+}
+});
+}
+
+// Attach event listener to search input
+searchInput.addEventListener("input", filterFamilies);
+
+
+function openPopup(popupId) {const popup = document.getElementById(popupId);
+if (popup) {popup.style.display = 'block';
+const closeButton = popup.querySelector('.closer_two');
+if (closeButton) {closeButton.addEventListener('click', () => {popup.style.display = 'none';});}} 
+else {console.error(`Popup with ID '${popupId}' not found.`);}}
+
+});
+
+</script>
+<!--FILTER KEY
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+let csvData = [];
+let activeFilters = [];
+// Fetch CSV data and store in memory
+fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vRBKkro9xxjosoUYxLzRgwEo4DXhrvOHsQisMMe2mEZtxLkUWQh3akxALQXreK0LH82BOx8-7JQ2_WA/pub?gid=793001381&single=true&output=csv')
+.then(response => response.text())
+.then(csv => {
+csvData = parseCSV(csv);
+displayAllData();// Show everything initially
+});
+
+// Function to handle the general search
+function handleSearch() {
+const searchTerm = document.getElementById('search-input').value.toLowerCase();
+if (searchTerm === "") {
+displayAllData(); // Reset to show all data when the input is empty
+return; // Exit the function early
+}
+const filteredResults = csvData.filter(item => {
+return (
+item.family.toLowerCase().includes(searchTerm) ||
+item.genus.toLowerCase().includes(searchTerm) ||
+item.species.toLowerCase().includes(searchTerm)
+);
+});
+displaySearchResults(filteredResults);
+}
+
+
+// Function to display search results
+function displaySearchResults(filteredData) {
+const filteredResultsDiv = document.getElementById('filtered-results');
+filteredResultsDiv.innerHTML = ""; // Clear previous results
+let groupedData = groupByFamilyAndGenus(filteredData);
+// Generate HTML for each family and genus and insert into DOM
+for (let family in groupedData) {
+let familyCard = document.createElement("div");
+familyCard.classList.add("Fam_Cards");
+familyCard.innerHTML = `<p class="FamilyName">${family}</p>`;
+for (let genus in groupedData[family]) {
+let genusDiv = document.createElement("div");
+genusDiv.classList.add("genus");
+genusDiv.classList.add("filtered"); // Add filtered class for styling
+genusDiv.innerHTML = `<p class="genustext">${genus}</p><img class="genus_image" src="" ><ul class="species_list"></ul>`;
+let speciesList = genusDiv.querySelector(".species_list");
+// Add each species within the genus
+groupedData[family][genus].forEach(speciesData => {
+let speciesItem = document.createElement("li");
+speciesItem.classList.add("species");
+speciesItem.classList.add("filtered"); // Add filtered class for styling
+speciesItem.innerHTML = `
+<p class="speciestext">${speciesData.species}</p>
+<p class="author">${speciesData.author}</p> <a href="https://wsc.nmbe.ch/lsid/urn:lsid:nmbe.ch:spider${speciesData.Lsid}" class="WSClink" target="_new">${speciesData.Lsid}</a>
+<div class="cutter"><div class="shine-layer"></div><img class="spec_image" src="${speciesData.imageUrl}"></div>
+<button class="popup">${speciesData.species}</button>
+<p class="key item">${speciesData.keywords.join(" ")}</p>`;
+speciesList.appendChild(speciesItem);
+});
+familyCard.appendChild(genusDiv); // Add genus to family card
+}
+filteredResultsDiv.appendChild(familyCard); // Add family card to results
+}
+}
+
+// Attach event listener to Fam_Card search input
+document.getElementById("fam-card-search-input").addEventListener("input", handleFamCardSearch);
+// Call the search handler when the input changes
+document.getElementById('search-input').addEventListener('input', handleSearch);
+// Parse CSV file into a structured array
+function parseCSV(csv) {
+let rows = csv.split("\n");
+return rows.map(row => {
+let cols = row.split(",");
+return {
+family: cols[0],
+genus: cols[1],
+species: cols[2],
+imageUrl: cols[3],
+genpop: cols[5],
+keywords: cols[6].toLowerCase().trim().split(' '),
+author: cols[4], // Assuming column 5 contains the author
+specInitial: cols[9],
+source: cols[7],
+Lsid: cols[12],
+genLsid: cols[13],
+
+};
+});
+}
+// Grouping logic: group species by family and genus
+function groupByFamilyAndGenus(data) {
+let groupedData = {};
+data.forEach(item => {
+if (!groupedData[item.family]) {
+groupedData[item.family] = {};
+}
+if (!groupedData[item.family][item.genus]) {
+groupedData[item.family][item.genus] = [];
+}
+groupedData[item.family][item.genus].push(item);
+});
+return groupedData;
+}
+//MAIN HTML
+// Function to display all data
+function displayAllData() {
+const filteredResultsDiv = document.getElementById('filtered-results');
+filteredResultsDiv.innerHTML = ""; // Clear previous results
+let groupedData = groupByFamilyAndGenus(csvData);
+
+for (let family in groupedData) {
+let familyCard = document.createElement("div");
+familyCard.classList.add("Fam_Cards", "unfiltered");
+familyCard.innerHTML = `<p class="FamilyName">${family}</p>`;
+// Loop through each genus within the family
+for (let genus in groupedData[family]) {
+let genusDiv = document.createElement("div");
+genusDiv.classList.add("genus", "unfiltered");
+// Add this class
+// Find the first row in the genus group with "aa" in column 2
+let aaRow = groupedData[family][genus].find(row => row.genus === "aa");
+let genusImageRow;
+// If aaRow is found, assign it to genusImageRow
+if (aaRow) {
+genusImageRow = aaRow;
+} else {
+// Otherwise, find the first row with matching genus and species
+genusImageRow = csvData.find(row => row.genus === genus && row.genus === row.species);
+}
+// Set the image source if a genus image row is found
+if (genusImageRow) {
+genusDiv.innerHTML = `<p class="genustext">${genus}</p>
+<p class="author">${genusImageRow.author}</p> <a href="${genusImageRow.source}" class="source"></a><button class="mygenname">${genusImageRow.genLsid}</button>
+<button class="gen_btn">${genus}</button><div class="cutter"><div class="shine-layer"></div><img class="genus_image" src="${genusImageRow.imageUrl}"></div>
+<ul class="species_list"><p class="famtitle">${genusImageRow.family}</p></ul>`;
+} else {
+genusDiv.innerHTML = `<p class="genustext">${genus}</p><img class="genus_image" src=""><button class="gen_btn">${genus}</button><ul class="species_list"></ul>`;
+}
+let speciesList = genusDiv.querySelector(".species_list");
+// Add each species within the genus, initially hidden
+groupedData[family][genus].forEach(speciesData => {
+let speciesItem = document.createElement("li");
+speciesItem.classList.add("species", "unfiltered");
+speciesItem.style.display = 'none'; // Initially hide species
+speciesItem.innerHTML = `
+<p class="speciestext">${speciesData.species}</p><button class="myname">${speciesData.Lsid}</button><a href="https://wsc.nmbe.ch/lsid/urn:lsid:nmbe.ch:spider${speciesData.Lsid}" class="WSClink" target="_new">${speciesData.Lsid}</a>
+<p class="author">${speciesData.author}</p> 
+<a href="${speciesData.source}" class="source"></a>
+<div class="cutter"><div class="shine-layer"></div><img class="spec_image" src="${speciesData.imageUrl}"></div>
+<button class="popup">${speciesData.specInitial}${speciesData.species}  ${speciesData.Lsid}</button>
+<p class="key item">${speciesData.keywords.join(" ")}</p>`;
+speciesList.appendChild(speciesItem);
+});
+familyCard.appendChild(genusDiv); // Add genus to family card
+}
+filteredResultsDiv.appendChild(familyCard); // Add family card to results
+}
+}
+
+// Function to create a family card element
+function createFamilyCard(family, generaData) {
+let familyCard = document.createElement("div");
+familyCard.classList.add("Fam_Cards");
+familyCard.innerHTML = `<p class="FamilyName">${family}</p>`;
+for (let genus in generaData) {
+let genusDiv = createGenusCard(genus, generaData[genus]);
+familyCard.appendChild(genusDiv);
+}
+return familyCard;
+}
+// Function to create a genus card element
+function createGenusCard(genus, speciesData) {
+let genusDiv = document.createElement("div");
+genusDiv.classList.add("genus", "unfiltered");
+let genus_image = document.createElement("img");
+genus_image.classList.add("genus_image", "unfiltered");
+genusDiv.appendChild(genus_image);
+genusDiv.innerHTML = `<p class="genustext">${genus}</p><button class="gen_btn">${genus}</button><ul class="species_list"></ul>`;
+
+let speciesList = genusDiv.querySelector(".species_list");
+speciesData.forEach((species) => {
+let speciesItem = document.createElement("li");
+speciesItem.classList.add("species", "unfiltered");
+speciesItem.style.display = 'none'; // Initially hide species
+speciesItem.innerHTML = `
+<p class="speciestext">${species.species}</p>
+<p class="author">${species.author}</p>`;
+speciesList.appendChild(speciesItem);
+});
+return genusDiv;
+}
+
+// Group data by family and genus
+function groupByFamilyAndGenus(data) {
+let groupedData = {};
+data.forEach((item) => {
+if (!groupedData[item.family]) {
+groupedData[item.family] = {};
+}
+if (!groupedData[item.family][item.genus]) {
+groupedData[item.family][item.genus] = [];
+}
+groupedData[item.family][item.genus].push(item);
+});
+return groupedData;
+}
+
+// Function to handle Fam_Card search
+function handleFamCardSearch() {
+const searchTerm = document.getElementById("fam-card-search-input").value.toLowerCase();
+const resultsDiv = document.getElementById("filtered-results");
+
+if (searchTerm === "") {
+displayAllData(); // Show everything when the search input is empty
+return;
+}
+
+const filteredFamilies = csvData.filter((item) =>
+item.family.toLowerCase().includes(searchTerm)
+);
+const groupedFilteredData = groupByFamilyAndGenus(filteredFamilies);
+
+resultsDiv.innerHTML = ""; // Clear previous results
+for (let family in groupedFilteredData) {
+let familyCard = createFamilyCard(family, groupedFilteredData[family]);
+resultsDiv.appendChild(familyCard);
+}
+}
+
+
+
+
+
+function openPopup(popupId) {const popup = document.getElementById(popupId);
+if (popup) {popup.style.display = 'block';
+const closeButton = popup.querySelector('.closer_two');
+if (closeButton) {closeButton.addEventListener('click', () => {popup.style.display = 'none';});}} 
+else {console.error(`Popup with ID '${popupId}' not found.`);}}
+
+// Filter results and update the DOM based on selected filters
+function applyFilters() {
+const filteredResultsDiv = document.getElementById('filtered-results');
+filteredResultsDiv.innerHTML = ""; // Clear previous results
+// Filter CSV data based on active filters
+let filteredData = csvData.filter(item => {
+return activeFilters.every(filter => item.keywords.includes(filter));
+});
+// Group the filtered data by family and genus
+let groupedData = groupByFamilyAndGenus(filteredData);
+// Generate HTML for each family and genus and insert into DOM
+for (let family in groupedData) {
+let familyCard = document.createElement("div");
+familyCard.classList.add("Fam_Cards", "filtered");
+familyCard.innerHTML = `<p class="FamilyName">${family}</p>`;
+for (let genus in groupedData[family]) {
+let genusDiv = document.createElement("div");
+genusDiv.classList.add("genus", "filtered");
+let genus_image = document.createElement("img");
+genus_image.classList.add("genus_image", "filtered");
+genusDiv.appendChild(genus_image);
+genusDiv.innerHTML = `<p class="genustext">${genus}</p><img class="genus_image" src="${image}" ><button class="gen_btn">${genus}</button><ul class="species_list"></ul>`;
+let speciesList = genusDiv.querySelector(".species_list");
+// Add each species within the genus
+groupedData[family][genus].forEach(speciesData => {
+let speciesItem = document.createElement("li");
+speciesItem.classList.add("species", "filtered");
+speciesItem.innerHTML = `
+<p class="speciestext">${speciesData.species}</p>
+<p class="author">${speciesData.author}</p> 
+<div class="cutter"><div class="shine-layer"></div><img class="spec_image" src="${speciesData.imageUrl}"></div>
+<button class="popup">${speciesData.species}</button>
+<p class="key item">${speciesData.keywords.join(" ")}</p>`;
+speciesList.appendChild(speciesItem);
+});
+familyCard.appendChild(genusDiv); // Add genus to family card
+}
+filteredResultsDiv.appendChild(familyCard); // Add family card to results
+}
+}
+
+// Event delegation for filter button clicks
+document.addEventListener('click', function(event) {
+if (event.target.classList.contains('filter-button') && !event.target.classList.contains('clear-all')) {
+let filter = event.target.textContent.toLowerCase();
+let filterIndex = activeFilters.indexOf(filter);
+// If filter is active, remove it; otherwise, add it
+if (filterIndex > -1) {
+activeFilters.splice(filterIndex, 1); // Remove filter
+event.target.classList.remove('active'); // Update button UI
+} else {
+activeFilters.push(filter);
+event.target.classList.add('active');
+}
+// Apply filters and update results
+if (activeFilters.length > 0) {
+applyFilters();
+} else {
+// If no filters, reset to display all data with species hidden
+displayAllData();
+}
+}
+});
+// Handle Clear All button
+document.querySelector('.filter-button.clear-all').addEventListener('click', function() {
+activeFilters = []; // Clear all filters
+// Reset button states to inactive
+document.querySelectorAll('.filter-button').forEach(button => {
+button.classList.remove('active'); // Remove active class
+});
+// Call displayAllData to show everything again
+displayAllData();
+});
+});
+</script>-->
+
+<!--FILTER KEY
+<script>
+document.addEventListener("DOMContentLoaded", function() {
+let csvData = [];
+let activeFilters = [];
+const searchInput = document.getElementById("fam-search"); // Make sure an input with this ID exists
+
+// Fetch CSV data and store in memory
+fetch('https://docs.google.com/spreadsheets/d/e/2PACX-1vRBKkro9xxjosoUYxLzRgwEo4DXhrvOHsQisMMe2mEZtxLkUWQh3akxALQXreK0LH82BOx8-7JQ2_WA/pub?gid=793001381&single=true&output=csv')
+.then(response => response.text())
+.then(csv => {
+csvData = parseCSV(csv);
+displayAllData();
+});
+// Function to handle the search
+function handleSearch() {
+const searchTerm = document.getElementById('search-input').value.toLowerCase();
+if (searchTerm === "") {
+displayAllData(); // Reset to show all data when the input is empty
+return; // Exit the function early
+}
+const filteredResults = csvData.filter(item => {
+return (
+item.family.toLowerCase().includes(searchTerm) ||
+item.genus.toLowerCase().includes(searchTerm) ||
+item.species.toLowerCase().includes(searchTerm)
+);
+});
+displaySearchResults(filteredResults);
+}
+// Function to display search results
+function displaySearchResults(filteredData) {
+const filteredResultsDiv = document.getElementById('filtered-results');
+filteredResultsDiv.innerHTML = ""; // Clear previous results
+let groupedData = groupByFamilyAndGenus(filteredData);
+// Generate HTML for each family and genus and insert into DOM
+for (let family in groupedData) {
+let familyCard = document.createElement("div");
+familyCard.classList.add("Fam_Cards");
+familyCard.setAttribute("data-family", family.toLowerCase()); // Store lowercase family name for filtering
+familyCard.innerHTML = `<p class="FamilyName">${family}</p>`;
+for (let genus in groupedData[family]) {
+let genusDiv = document.createElement("div");
+genusDiv.classList.add("genus");
+genusDiv.classList.add("filtered"); // Add filtered class for styling
+genusDiv.innerHTML = `<p class="genustext">${genus}</p><img class="genus_image" src="" ><ul class="species_list"></ul>`;
+let speciesList = genusDiv.querySelector(".species_list");
+// Add each species within the genus
+groupedData[family][genus].forEach(speciesData => {
+let speciesItem = document.createElement("li");
+speciesItem.classList.add("species");
+speciesItem.classList.add("filtered"); // Add filtered class for styling
+speciesItem.innerHTML = `
+<p class="speciestext">${speciesData.species}</p>
+<p class="author">${speciesData.author}</p> 
+<div class="cutter"><div class="shine-layer"></div><img class="spec_image" src="${speciesData.imageUrl}"></div>
+<button class="popup">${speciesData.species}</button>
+<p class="key item">${speciesData.keywords.join(" ")}</p>`;
+speciesList.appendChild(speciesItem);
+});
+familyCard.appendChild(genusDiv); // Add genus to family card
+}
+filteredResultsDiv.appendChild(familyCard); // Add family card to results
+}
+}
+// Call the search handler when the input changes
+document.getElementById('search-input').addEventListener('input', handleSearch);
+// Parse CSV file into a structured array
+function parseCSV(csv) {
+let rows = csv.split("\n");
+return rows.map(row => {
+let cols = row.split(",");
+return {
+family: cols[0],
+genus: cols[1],
+species: cols[2],
+imageUrl: cols[3],
+author: cols[4],
+keywords: cols[6].toLowerCase().trim().split(" "),
+specInitial: cols[9],
+source: cols[7],
+Lsid: cols[12],
+genLsid: cols[13],
+};
+});
+}
+
+function groupByFamilyAndGenus(data) {
+let groupedData = {};
+data.forEach(item => {
+if (!groupedData[item.family]) {
+groupedData[item.family] = {};
+}
+if (!groupedData[item.family][item.genus]) {
+groupedData[item.family][item.genus] = [];
+}
+groupedData[item.family][item.genus].push(item);
+});
+return groupedData;
+}
+
+function displayAllData() {
+const filteredResultsDiv = document.getElementById('filtered-results');
+filteredResultsDiv.innerHTML = ""; // Clear only on first load
+
+let groupedData = groupByFamilyAndGenus(csvData);
+
+for (let family in groupedData) {
+let familyCard = document.createElement("div");
+familyCard.classList.add("Fam_Cards");
+familyCard.setAttribute("data-family", family.toLowerCase()); // Store lowercase family name for filtering
+familyCard.innerHTML = `<p class="FamilyName">${family}</p>`;
+
+for (let genus in groupedData[family]) {
+let genusDiv = document.createElement("div");
+genusDiv.classList.add("genus");
+
+let aaRow = groupedData[family][genus].find(row => row.genus === "aa");
+let genusImageRow = aaRow || csvData.find(row => row.genus === genus && row.genus === row.species);
+
+if (genusImageRow) {
+genusDiv.innerHTML = `
+<p class="genustext">${genus}</p>
+<p class="author">${genusImageRow.author}</p> <a href="${genusImageRow.source}" class="source"></a> 
+<button class="gen_btn">${genus}</button>
+<div class="cutter"><div class="shine-layer"></div><iframe class="genus_image" src="${genusImageRow.imageUrl}"></iframe></div>
+<ul class="species_list"></ul>`;
+} else {
+genusDiv.innerHTML = `
+<p class="genustext">${genus}</p>
+<img class="genus_image" src="">
+<button class="gen_btn">${genus}</button>
+<ul class="species_list"></ul>`;
+}
+
+let speciesList = genusDiv.querySelector(".species_list");
+
+groupedData[family][genus].forEach(speciesData => {
+let speciesItem = document.createElement("li");
+speciesItem.classList.add("species", "unfiltered");
+speciesItem.style.display = 'none';
+speciesItem.innerHTML = `
+<p class="speciestext">${speciesData.species}</p>
+<p class="author">${speciesData.author}</p>
+<a href="${speciesData.source}" class="source"></a>
+<div class="cutter">
+<div class="shine-layer"></div>
+<img class="spec_image" src="${speciesData.imageUrl}">
+</div>
+<button class="popup">${speciesData.species}</button>
+<p class="key item">${speciesData.keywords.join(" ")}</p>`;
+speciesList.appendChild(speciesItem);
+});
+
+familyCard.appendChild(genusDiv);
+}
+
+filteredResultsDiv.appendChild(familyCard);
+}
+}
+
+// **Family Search Filtering**
+function filterFamilies() {
+let searchValue = searchInput.value.toLowerCase();
+let familyCards = document.querySelectorAll(".Fam_Cards");
+
+familyCards.forEach(card => {
+let familyName = card.getAttribute("data-family");
+if (familyName.includes(searchValue) || searchValue === "") {
+card.style.display = "grid"; // Show matched families
+} else {
+card.style.display = "none"; // Hide non-matching families
+}
+});
+}
+
+// Attach event listener to search input
+searchInput.addEventListener("input", filterFamilies);
+
+});
+
+</script>-->
+<!--BUTTON - TWIN_FILTER-->
+<script>
+
+// Function to handle filter logic
+function toggleFilter(button) {
+const filterText = button.textContent;
+// Perform your filtering logic here
+console.log(`Filter ${filterText} applied or removed`);
+}
+
+// Function to create and add a twin button in the 'selected-filters' div
+function createTwinButton(filterButton) {
+const twinButton = document.createElement("button");
+twinButton.classList.add("twin-button");
+twinButton.textContent = filterButton.textContent;
+
+// Append the twin button to the 'selected-filters' div
+const selectedFiltersDiv = document.getElementById("selected-filters");
+selectedFiltersDiv.appendChild(twinButton);
+
+// Add event listener for the twin button
+twinButton.addEventListener("click", () => {
+filterButton.click(); // Trigger the original filter button's function
+twinButton.remove();  // Remove the twin button
+});
+}
+
+// Event listener for all filter buttons
+document.querySelectorAll(".filter-button").forEach((filterButton) => {
+filterButton.addEventListener("click", function () {
+const isActive = filterButton.classList.toggle("active");
+toggleFilter(filterButton); // Call the filtering logic
+
+// Check if a twin button already exists
+const twinExists = Array.from(
+document.querySelectorAll("#selected-filters .twin-button")
+).some((btn) => btn.textContent === filterButton.textContent);
+
+if (isActive && !twinExists) {
+// Create and add twin button if it's active and doesn't already exist
+createTwinButton(filterButton);
+} else if (!isActive) {
+// If the button is being deactivated, remove its twin button
+const twinButton = Array.from(
+document.querySelectorAll("#selected-filters .twin-button")
+).find((btn) => btn.textContent === filterButton.textContent);
+if (twinButton) twinButton.remove();
+}
+});
+});
+
+</script>
+
+
+<!--DROPDOWN-->
+<script>
+var acc = document.getElementsByClassName("dropdown");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+acc[i].addEventListener("click", function() {
+this.classList.toggle("active");
+var panel = this.nextElementSibling;
+if (panel.style.maxHeight) {
+panel.style.maxHeight = null;
+} else {
+panel.style.maxHeight = panel.scrollHeight + "300px";
+}
+});
+}
+</script>
+
+<!--MAIN miniACCORDION-->
+<script>
+$(function() {
+
+//BEGIN
+$(".miniaccordion__title").on("click", function(e) {
+
+e.preventDefault();
+var $this = $(this);
+
+if (!$this.hasClass("miniaccordion-active")) {
+$(".miniaccordion__content").slideUp(400);
+$(".miniaccordion__title").removeClass("miniaccordion-active");
+$('.miniaccordion__arrow').removeClass('miniaccordion__rotate');
+}
+
+$this.toggleClass("miniaccordion-active");
+$this.next().slideToggle();
+$('.miniaccordion__arrow',this).toggleClass('miniaccordion__rotate');
+});
+//END
+
+});
+</script>
+
+<!--POPUP
+<script>
+// Separate script to manage popups independently
+document.addEventListener('DOMContentLoaded', function() {
+// Listen for clicks on any element with class 'popup'
+document.body.addEventListener('click', function(event) {
+if (event.target.classList.contains('popup')) {
+const popupId = event.target.textContent;  // Get button text (popup ID)
+openPopup(popupId);
+}
+});
+// Function to open the popup
+function openPopup(popupId) {
+const popup = document.getElementById(popupId);
+if (popup) {
+// Hide all currently open popups
+const openPopups = document.querySelectorAll('.popupmod');
+openPopups.forEach(p => p.style.display = 'none');  // Hide all popups
+// Show the clicked popup
+popup.style.display = 'block';
+// Close popup on button click (separate listener inside popup)
+const closeButton = popup.querySelector('.closer_two');
+if (closeButton) {
+closeButton.addEventListener('click', function() {
+popup.style.display = 'none';  // Close the popup
+});
+}
+} else {
+console.error(`Popup with ID '${popupId}' not found.`);
+}
+}
+});
+
+</script>
+-->
+
+<script>
+// Separate script to manage popups independently
+document.addEventListener('DOMContentLoaded', function() {
+// Listen for clicks on any element with class 'popup'
+document.body.addEventListener('click', function(event) {
+if (event.target.classList.contains('myname')) {
+const popupId = event.target.textContent;  // Get button text (popup ID)
+openPopup(popupId);
+}
+});
+// Function to open the popup
+function openPopup(popupId) {
+const popup = document.getElementById(popupId);
+if (popup) {
+// Hide all currently open popups
+const openPopups = document.querySelectorAll('.popupmod');
+openPopups.forEach(p => p.style.display = 'none');  // Hide all popups
+// Show the clicked popup
+popup.style.display = 'block';
+// Close popup on button click (separate listener inside popup)
+const closeButton = popup.querySelector('.closer_two');
+if (closeButton) {
+closeButton.addEventListener('click', function() {
+popup.style.display = 'none';  // Close the popup
+});
+}
+} else {
+console.error(`Popup with ID '${popupId}' not found.`);
+}
+}
+});
+
+</script>
+
+<!--SPECIES MODAL-->
+<script>
+// Function to show the species modal
+function showSpeciesModal(genusDiv) {
+const speciesModal = document.getElementById('speciesModal');
+const speciesGrid = document.getElementById('speciesGrid');
+const speciesList = genusDiv.querySelector('.species_list');
+
+// Clear the previous content of the species grid
+speciesGrid.innerHTML = '';
+
+// Clone the species list and append it to the species grid
+const clonedSpeciesList = speciesList.cloneNode(true);
+speciesGrid.appendChild(clonedSpeciesList);
+
+// Remove the "unfiltered" class from the cloned species items
+clonedSpeciesList.querySelectorAll('.species.unfiltered').forEach(speciesItem => {
+speciesItem.classList.remove('unfiltered');
+speciesItem.style.display = 'block';
+});
+
+// Show the modal
+speciesModal.style.display = 'block';
+}
+
+
+// Handle closing the modal
+document.querySelector('.close').addEventListener('click', () => {
+const speciesModal = document.getElementById('speciesModal');
+speciesModal.style.display = 'none';
+});
+
+// Add event listeners to the genus buttons
+document.addEventListener('click', function(event) {
+if (event.target.classList.contains('gen_btn')) {
+event.stopPropagation(); // Prevent bubbling
+const genusDiv = event.target.closest('.genus');
+showSpeciesModal(genusDiv);
+}
+});
+</script>
+
+
+<!--GENUS_MAG_MODAL-->
+<script>
+function setupImagePopupsWithDelegation() {
+const container = document.getElementById('filtered-results');
+
+if (!container) {
+console.error('Container not found');
+return;
+}
+
+container.addEventListener('click', function(event) {
+// Check if the clicked element is a genus_image, genustext, or popup button
+if (
+(event.target && event.target.classList.contains('genus_image')) ||
+(event.target && event.target.classList.contains('genustext')) ||
+(event.target && event.target.classList.contains('popup'))
+) {
+const clickedElement = event.target;
+const genusElement = clickedElement.closest('.genus'); // Find the parent '.genus' element
+const clickedImage = genusElement.querySelector('.genus_image') || genusElement.querySelector('.spec_image'); // Get the corresponding image in the same 'genus'
+const author = genusElement.querySelector('.author'); // Get the corresponding author
+const source = genusElement.querySelector('.source'); // Get the corresponding source
+const modal = document.getElementById('mag_modal');
+const modalInner = document.querySelector('.mag_modal_inner');
+const closeButton = document.querySelector('.close_btn');
+
+if (!modal || !modalInner || !closeButton || !clickedImage) {
+console.error('Modal elements or image not found');
+return;
+}
+
+// Create and append the large image to the modal
+const largeImage = document.createElement('img');
+largeImage.src = clickedImage.src;
+largeImage.style.width = '100%';
+
+// Create and append the author to the modal
+const modalAuthor = document.createElement('p');
+modalAuthor.textContent = author ? author.textContent : 'Unknown author';
+
+// Create and append the source link to the modal
+const modalSource = document.createElement('a');
+modalSource.href = source ? source.href : '#';
+modalSource.textContent = source ? source.textContent : 'No source available';
+modalSource.target = '_blank'; // Open in new tab
+
+
+// Clear previous content in the modal and append new elements
+modalInner.innerHTML = ''; // Clear previous content
+modalInner.appendChild(largeImage);
+modalInner.appendChild(modalAuthor);
+modalInner.appendChild(modalSource);
+
+// Show the modal
+modal.classList.add('active');
+modal.style.display = 'block';
+closeButton.style.display = 'block';
+
+// Close modal on button click
+closeButton.addEventListener('click', function() {
+modal.style.display = 'none';
+modal.classList.remove('active');
+});
+
+// Close modal when clicking outside the image
+modal.addEventListener('click', function(event) {
+if (event.target === modal) {
+modal.style.display = 'none';
+modal.classList.remove('active');
+}
+});
+}
+});
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+setupImagePopupsWithDelegation();
+});
+
+</script>
+
+
+
+<!--SPECIES_POPUP_MAG_MODAL-->
+<script>
+function setupSpeciesImagePopupsWithDelegation() {
+//MAKE SURE TO SPECIFY 'speciesModal' as this is inside a popup not the main hierarchy
+const container = document.getElementById('speciesModal');
+
+if (!container) {
+console.error('Container not found');
+return;
+}
+
+container.addEventListener('click', function(event) {
+// Check if the clicked element is a spec_image, speciestext, or popup button
+if (
+(event.target && event.target.classList.contains('spec_image')) ||
+(event.target && event.target.classList.contains('speciestext')) ||
+(event.target && event.target.classList.contains('author'))
+) {
+const clickedElement = event.target;
+const speciesElement = clickedElement.closest('.species'); // Find the parent '.species' element
+const clickedImage = speciesElement.querySelector('.spec_image') || speciesElement.querySelector('.spec_image'); // Get the corresponding image in the same 'species'
+const author = speciesElement.querySelector('.author'); // Get the corresponding author
+const source = speciesElement.querySelector('.source'); // Get the corresponding source
+const speciesmodal = document.getElementById('spec_mag_modal');
+const speciesmodalInner = document.querySelector('.spec_mag_modal_inner');
+const closeButton = document.querySelector('.spec_close_btn');
+
+if (!speciesmodal || !speciesmodalInner || !closeButton || !clickedImage) {
+console.error('speciesModal elements or image not found');
+return;
+}
+
+// Create and append the large image to the speciesmodal
+const largeImage = document.createElement('img');
+largeImage.src = clickedImage.src;
+largeImage.style.width = '100%';
+
+// Create and append the author to the speciesmodal
+const speciesmodalAuthor = document.createElement('p');
+speciesmodalAuthor.textContent = author ? author.textContent : 'Unknown author';
+
+// Create and append the source link to the speciesmodal
+const speciesmodalSource = document.createElement('a');
+speciesmodalSource.href = source ? source.href : '#';
+speciesmodalSource.textContent = source ? source.textContent : 'No source available';
+speciesmodalSource.target = '_blank'; // Open in new tab
+
+
+// Clear previous content in the speciesmodal and append new elements
+speciesmodalInner.innerHTML = ''; // Clear previous content
+speciesmodalInner.appendChild(largeImage);
+speciesmodalInner.appendChild(speciesmodalAuthor);
+speciesmodalInner.appendChild(speciesmodalSource);
+
+// Show the speciesmodal
+speciesmodal.classList.add('active');
+speciesmodal.style.display = 'block';
+closeButton.style.display = 'block';
+
+// Close speciesmodal on button click
+closeButton.addEventListener('click', function() {
+speciesmodal.style.display = 'none';
+speciesmodal.classList.remove('active');
+});
+
+// Close speciesmodal when clicking outside the image
+speciesmodal.addEventListener('click', function(event) {
+if (event.target === speciesmodal) {
+speciesmodal.style.display = 'none';
+speciesmodal.classList.remove('active');
+}
+});
+}
+});
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+setupSpeciesImagePopupsWithDelegation();
+});
+</script>
+<!--FILTERED_SPECIES MAG_MODAL-->
+<script>
+function setupImagePopupsWithFilterSpecieshDelegation() {
+const filterspeciescontainer = document.getElementById('filtered-results');
+
+if (!filterspeciescontainer) {
+console.error('filterspeciesContainer not found');
+return;
+}
+
+filterspeciescontainer.addEventListener('click', function(event) {
+// Check if the clicked element is a spec_image or speciestext
+if (
+(event.target && event.target.classList.contains('spec_image')) ||
+(event.target && event.target.classList.contains('speciestext'))
+) {
+const speciesclickedElement = event.target;
+const filterspeciesElement = speciesclickedElement.closest('.species'); // Find the parent '.species' element
+const filterspeciesclickedImage = filterspeciesElement.querySelector('.spec_image'); // Get the corresponding image in the same 'genus'
+const filterspeciesmodal = document.getElementById('spec_mag_modal');
+const filterspeciesmodalInner = document.querySelector('.spec_mag_modal_inner');
+const speciescloseButton = document.querySelector('.spec_close_btn');
+
+if (!filterspeciesmodal || !filterspeciesmodalInner || !speciescloseButton || !filterspeciesclickedImage) {
+console.error('Modal elements or image not found');
+return;
+}
+
+// Create and append the large image to the modal
+const filterspecieslargeImage = document.createElement('img');
+filterspecieslargeImage.src = filterspeciesclickedImage.src;
+filterspecieslargeImage.style.width = '100%';
+
+filterspeciesmodalInner.innerHTML = ''; // Clear previous content in the modal
+filterspeciesmodalInner.appendChild(filterspecieslargeImage);
+
+// Show the modal
+filterspeciesmodal.classList.add('active');
+filterspeciesmodal.style.display = 'block';
+speciescloseButton.style.display = 'block';
+
+// Close modal on button click
+speciescloseButton.addEventListener('click', function() {
+filterspeciesmodal.style.display = 'none';
+filterspeciesmodal.classList.remove('active');
+});
+
+// Close modal when clicking outside the image
+filterspeciesmodal.addEventListener('click', function(event) {
+if (event.target === modal) {
+filterspeciesmodal.style.display = 'none';
+filterspeciesmodal.classList.remove('active');
+}
+});
+}
+});
+}
+
+document.addEventListener('DOMContentLoaded', function() {
+setupImagePopupsWithFilterSpecieshDelegation();
+});
+
+
+</script>
+
+
+<x class="blanks">
+
+<script>
+setTimeout(function () {
+const genustextElements = document.querySelectorAll('.mygenname');
+genustextElements.forEach(element => {
+if (element.textContent.endsWith('aa')) {
+element.style.opacity = '0';
+}});}, 3000);
+</script>
+
+<script>
+setTimeout(function () {
+const genustextElements = document.querySelectorAll('.Buzz');
+genustextElements.forEach(element => {
+if (element.textContent.endsWith('0/5')) {
+element.style.opacity = '0';}});}, 3000);
+</script>
+
+<script>
+setTimeout(function () {
+
+const genustextElements = document.querySelectorAll('.genustext');
+
+
+genustextElements.forEach(element => {
+if (element.textContent.endsWith('aaa_3d')) {
+
+element.style.opacity = '0';
+}
+});
+}, 3000);
+
+</script>
+<!--
+<script>
+setTimeout(function () {
+const genustextElements = document.querySelectorAll('.gen_btn');genustextElements.forEach(element => {
+if (element.textContent.endsWith('aa')) {element.style.opacity = '0';}});}, 3000);
+</script>
+-->
+</x>
+
+<!--3D ENVIRONMENT-->
+<script type="module" >
+
+//console.clear();
+const textureLoader = new THREE.TextureLoader()
+const normalTexture = textureLoader.load('')
+const canvas = document.querySelector('canvas.scenelong')
+THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace( 'return shadow;', 'return max( 10.5, shadow );' );
+
+import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.121.1/examples/jsm/loaders/GLTFLoader.js";
+
+const scene = new THREE.Scene()
+
+const sizes = {
+width: window.innerWidth,
+height: window.innerHeight
+}
+
+window.addEventListener('resize', () =>
+{
+
+sizes.width = window.innerWidth
+sizes.height = window.innerHeight
+camera.aspect = sizes.width / sizes.height
+camera.updateProjectionMatrix()
+
+
+renderer.setSize(sizes.width, sizes.height)
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1))
+})
+
+const camera = new THREE.PerspectiveCamera(48, sizes.width / sizes.height, 10.3, 320)
+camera.position.x = 1.5
+camera.position.y = -1
+camera.position.z = 33
+scene.add(camera)
+
+const renderer = new THREE.WebGLRenderer({
+canvas: canvas,
+antialias: true,
+alpha: true
+})
+
+renderer.setSize(sizes.width, sizes.height)
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1))
+renderer.outputEncoding = THREE.sRGBEncoding;
+
+const geometry = new THREE.Geometry( .3, 64, 64 );
+
+
+const material = new THREE.MeshStandardMaterial()
+material.metalness = 0.01
+material.roughness = 0.02
+material.normalMap = normalTexture;
+material.color = new THREE.Color(0x292929)
+
+const sphere = new THREE.Mesh(geometry,material)
+scene.add(sphere)
+
+const loader = new GLTFLoader();
+let myModel;
+loader.load('Background/untitled3.gltf', function ( gltf ) {
+myModel = gltf.scene;
+scene.add(myModel);
+gltf.animations; 
+gltf.scene;
+gltf.scenes; 
+gltf.cameras; 
+gltf.asset; 
+},
+
+
+);
+document.addEventListener('mousemove', onDocumentMouseMove)
+
+let mouseX
+let mouseY
+
+let targetX
+let targetY
+
+const windowHalfX = window.innerWidth / 1
+const windowHalfY = window.innerHeight / 1
+
+function onDocumentMouseMove (event) {
+
+mouseX = (event.clientX - windowHalfX)
+mouseY = (event.clientY - windowHalfY)
+
+}
+
+
+const clock = new THREE.Clock()
+//this bit controls how far mouse move yaws model
+
+function animate () {
+targetX = mouseX * .00003
+targetY = mouseY * .00005
+
+const elapsedTime = clock.getElapsedTime()
+
+
+sphere.rotation.x = 0 * elapsedTime
+sphere.rotation.y = 0 * elapsedTime
+
+sphere.rotation.x += 2 * (targetY - sphere.rotation.x)
+sphere.rotation.y += 1.5 * (targetX - sphere.rotation.y)
+
+if (myModel){
+
+myModel.rotation.set(targetY, targetX, myModel.rotation.z);
+
+}
+
+renderer.render(scene, camera)
+
+window.requestAnimationFrame(animate)
+function myFunction(x) {
+if (x.matches) { 
+targetY = mouseY * .00005;
+} else {
+targetY = mouseY * .000001;
+}
+}
+
+var x = window.matchMedia("(max-width: 110vw)")
+myFunction(x) 
+x.addListener(myFunction) 
+
+}
+animate()
+sphere.position.x = 5
+sphere.position.y = 2
+sphere.position.z = 2
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+⁡⁣⁢⁣<!--^SHADOWS-->⁡⁡
+<script>
+(function () {
+
+'use strict';
+
+var spotAreaElem,
+spotIndicatorElem,
+spotShadowElem,
+spotRotateElem;
+
+function getSpotElems() {
+spotAreaElem = document.getElementsByClassName("spot-area");
+spotShadowElem = document.getElementsByClassName("shade");
+spotRotateElem = document.getElementsByClassName("spot-rotate");
+spotIndicatorElem = document.getElementsByClassName("spot-indicator");
+}
+
+getSpotElems();
+
+var indicatorOverlays = document.getElementsByClassName("spot-indicator-overlay"),
+spotShadowInstance = [],
+spotRotateInstance = [],
+spotIndicatorInstance = [],
+shadowDist = [],
+indicator = [],
+scrollTimer = null,
+elems = {
+spotShadow: spotShadowElem,
+spotRotate: spotRotateElem,
+spotIndicator: spotIndicatorElem,
+spotArea: spotAreaElem
+},
+i;
+var spotFPS = 25,
+shadowBlur = 94;
+
+var mouseX,
+mouseY;
+function getMousePosition(event) {
+mouseX = event.clientX;
+mouseY = event.clientY;
+}
+function throttle(delay, callback) {
+var previousCall = new Date().getTime();
+return function () {
+var time = new Date().getTime();
+if ((time - previousCall) >= delay) {
+previousCall = time;
+callback.apply(null, arguments);
+}
+};
+}
+function SpotInstance(elem) {
+this.elem = elem;
+this.elemX = elem.getBoundingClientRect().left + (elem.offsetWidth / 2);//make shadow move left and right
+this.elemY = elem.getBoundingClientRect().top + (elem.offsetHeight / 2);
+this.getRadians = function () {
+var rad = Math.atan2(this.elemY - mouseY, mouseX - this.elemX);
+return rad;
+};
+this.getAngle = function () {
+var angle = -Math.round(this.getRadians() * 300 / Math.PI) / 100;
+if (angle < 0) {
+angle += 360;
+}
+return angle;
+};
+this.getDistance = function () {
+var dist = Math.round(Math.sqrt(Math.pow(mouseX - this.elemX, 2) + Math.pow(this.elemY - mouseY, 2)));
+return dist;
+};
+}
+function createSpotInstances() {
+for (i = 1; i < elems.spotIndicator.length; i += 2) {
+spotIndicatorInstance[i] = new SpotInstance(elems.spotIndicator[i]);
+}
+for (i = 0; i < elems.spotShadow.length; i += 4) {
+spotShadowInstance[i] = new SpotInstance(elems.spotShadow[i]);
+}
+for (i = 0; i < elems.spotRotate.length; i += -1) {
+spotRotateInstance[i] = new SpotInstance(elems.spotRotate[i]);
+}
+for (i = 0; i < spotIndicatorInstance.length; i += 2) {
+indicator[i] = document.createElement("div");
+indicator[i].className = "spot-indicator-overlay";
+indicator[i].style.cssText = "display:table; position:absolute; pointer-events:none;transition:all 0.5ms ease" + (window.scrollX + spotIndicatorInstance[i].elem.getBoundingClientRect().left) + "transition:all 0.5ms ease" + (window.scrollY + spotIndicatorInstance[i].elem.getBoundingClientRect().top) + "transition:all 0.5ms ease" + spotIndicatorInstance[i].elem.offsetHeight + "transition:all 0.5ms ease" + spotIndicatorInstance[i].elem.offsetWidth + "px;  outline:15px solid rgba(0,200,0,0.3); outline-offset:15px; background:rgba(0,0,0,0.2);pointer-events:none;transition:all 0.5ms ease "
+document.body.appendChild(indicator[i]);
+}
+}
+function initiateSpotEffects(event) {
+getMousePosition(event);
+for (i = 0; i < spotShadowInstance.length; i += 3) {
+shadowDist[i] = Math.round(spotShadowInstance[i].getDistance() / shadowBlur);
+if (spotShadowInstance[i].getDistance() > 3) {
+spotShadowInstance[i].elem.style.webkitFilter = "drop-shadow(" + shadowDist[i] * -Math.round(Math.cos(spotShadowInstance[i].getRadians()) * -8) / -4 + "px " + shadowDist[i] * Math.round(Math.sin(spotShadowInstance[i].getRadians()) * 8) / -3 + "px " + shadowDist[i] + "transition:all 0.5ms ease";
+spotShadowInstance[i].elem.style.filter = "drop-shadow(" + shadowDist[i] * -Math.round(Math.cos(spotShadowInstance[i].getRadians()) * 50) / -12 + "px " + shadowDist[i] * Math.round(Math.sin(spotShadowInstance[i].getRadians()) * -7) / 2 + "px " + shadowDist[i] + "px rgba(0,0,0,0.8))";
+} else {
+spotShadowInstance[i].elem.style.webkitFilter = "none";
+spotShadowInstance[i].elem.style.filter = "none";
+
+}
+}
+for (i = 0; i < spotRotateInstance.length; i += 1) {
+spotRotateInstance[i].elem.style.transform = "rotate(" + spotRotateInstance[i].getAngle() + "deg)";
+}
+}
+function updateIndicatorInfo() {
+for (i = 0; i < spotIndicatorInstance.length; i += 1) {
+indicator[i].innerHTML = spotIndicatorInstance[i].getDistance() + "px " + spotIndicatorInstance[i].getAngle() + "º";
+}
+}
+function clearAllEffects() {
+for (i = 0; i < spotShadowInstance.length; i += 1) {
+spotShadowInstance[i].elem.style.filter = "none";
+spotShadowInstance[i].elem.style.pointerEvents= "none";
+spotShadowInstance[i].elem.style.webkitFilter = "none";
+spotShadowInstance[i].elem.style.transition= "all 0.5ms ease";
+}
+for (i = 0; i < spotRotateInstance.length; i += 1) {
+spotRotateInstance[i].elem.style.transform = "rotate(360deg);";
+}
+while (indicatorOverlays[0]) {
+indicatorOverlays[0].parentNode.removeChild(indicatorOverlays[0]);
+}
+}
+if (elems.spotArea[0]) {
+for (i = 0; i < elems.spotArea.length; i += 2) {
+elems.spotArea[i].onmousemove = throttle(100 / spotFPS, function (event) {
+initiateSpotEffects(event);
+updateIndicatorInfo();
+});
+}
+} else {
+window.onmousemove = throttle(100 / spotFPS, function (event) {
+initiateSpotEffects(event);
+updateIndicatorInfo();
+});
+}
+
+window.onload = function () {
+createSpotInstances();
+};
+
+window.onresize = function () {
+clearAllEffects();
+createSpotInstances();
+};
+
+window.onscroll = function () {
+if (scrollTimer !== null) {
+clearTimeout(scrollTimer);
+}
+scrollTimer = setTimeout(function () {
+clearAllEffects();
+createSpotInstances();
+}, 20);
+};
+
+function killSpot() {
+spotIndicatorInstance = [];
+spotShadowInstance = [];
+spotRotateInstance = [];
+}
+
+var innerCircle = document.getElementById("circle1"),
+outerCircle = document.getElementById("circle2");
+
+var innerShadow = document.getElementById("innershadow"),
+innerRotation = document.getElementById("innerrotation"),
+innerIndicator = document.getElementById("innerindicator"),
+outerShadow = document.getElementById("outershadow"),
+outerRotation = document.getElementById("outerrotation"),
+outerIndicator = document.getElementById("outerindicator"),
+shadowBlurControl = document.getElementById("shadowblurControl");
+
+
+
+
+}());
+</script>
+
+<!--LILT-->
+<script >
+const tiltElement = document.querySelector('.body');
+
+
+document.addEventListener('mousemove', (e) => {
+const tiltContainer = document.querySelector('.tilterymain'); // Select the main container
+const tiltElements = document.querySelectorAll('.shine-layer'); // Select all shine layers
+
+if (!tiltContainer) return; // Make sure the container exists
+const containerRect = tiltContainer.getBoundingClientRect();
+
+const containerWidth = tiltContainer.offsetWidth;
+const containerHeight = tiltContainer.offsetHeight;
+const centerX = containerWidth / 0.2;
+const centerY = containerHeight / 0.2;
+const mouseX = e.clientX;
+const mouseY = e.clientY;
+const screenHeight = window.innerWidth;
+const screenWidth = window.innerWidth;
+let angleX = (centerY - mouseY) / centerY * 2;
+let angleY= (centerY - mouseY) / centerY * 2;
+
+const shineX = (mouseX / containerRect.width) * 100;
+const shineY = (mouseY / containerRect.height) * 100;
+
+tiltElements.forEach((shineLayer) => {
+shineLayer.style.transform = `translateX(${shineX}%) translateY(${shineY}%)`;
+
+if (screenWidth > 1150) {
+angleY = (mouseX - centerX) / centerX * 10; // Adjust this value for faster movement
+} else {
+angleY = (mouseX - centerX) / centerX * 10; // Adjust this value for faster movement
+}
+
+if (screenWidth > 1250) {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+} else {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+}
+
+if (screenWidth > 1350) {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+} else {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+}
+if (screenWidth > 1450) {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+} else {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+}
+tiltElement.style.transform = `rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+});
+});
+</script>
+
+<script src="/js/modal_fetch.js" defer></script>
+
+<script src='js/js2/three.min.js'></script>
+<!---->
+
+</sss>
+<!---->
+<!--SUB SUB ACCORDION-->
+<script>
+    const subacc_btns = document.querySelectorAll(".subacc_btn");
+    
+    subacc_btns.forEach((subacc_btn) => {
+    subacc_btn.addEventListener("click", () => {
+    if (subacc_btn.classList.contains("is-open")) {
+    subacc_btn.classList.remove("is-open");
+    } else {
+    const subacc_btnsWithIsOpen = document.querySelectorAll(".is-open");
+    subacc_btnsWithIsOpen.forEach((subacc_btnWithIsOpen) => {
+    subacc_btnWithIsOpen.classList.remove("is-open");
+    });
+    subacc_btn.classList.add("is-open");
+    }
+    });
+    });
+    
+    </script>
+    
+    
+    <script src='https://cdnjs.cloudflare.com/ajax/libs/jquery/3.1.1/jquery.min.js'></script>
+    
+    <!--MAIN ACCORDION-->
+    <script>
+    $(function() {
+    
+    //BEGIN
+    $(".accordion__title").on("click", function(e) {
+    
+    e.preventDefault();
+    var $this = $(this);
+    
+    if (!$this.hasClass("accordion-active")) {
+    $(".accordion__content").slideUp(400);
+    $(".accordion__title").removeClass("accordion-active");
+    $('.accordion__arrow').removeClass('accordion__rotate');
+    }
+    
+    $this.toggleClass("accordion-active");
+    $this.next().slideToggle();
+    $('.accordion__arrow',this).toggleClass('accordion__rotate');
+    });
+    //END
+    
+    });
+    </script>
+    <!--MICROaccordion-->
+    <script>
+    function myFunction(id) {
+    var x = document.getElementById(id);
+    var filterButtons = document.getElementById('filter-buttons');
+    
+    // Toggle the display of the div
+    if (x.className.indexOf("microcordion-show") == -1) {
+    x.className += " microcordion-show";
+    
+    // Calculate the position of the revealed div relative to filter-buttons
+    var yOffset = x.getBoundingClientRect().top - filterButtons.getBoundingClientRect().top;
+    
+    // Scroll the button_tray within filter-buttons to make the revealed div visible near the top
+    filterButtons.scrollTop += yOffset;
+    } else { 
+    x.className = x.className.replace(" microcordion-show", "");
+    }
+    }
+    </script>
+</body>

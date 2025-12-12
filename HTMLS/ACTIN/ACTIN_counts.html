@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spider Family Overview</title>
+    <script src="/js/321jquery.min.js"></script>
+    <link href="/CSS/counts.css" rel="stylesheet">
+
+</head>
+<body>
+
+
+<div class="gridly">
+
+
+<!--TWO-->
+<div class="gridbubs">
+<div class="wrap">
+<p class="pea">Actinopodidae </p><a style="font-size: 0.5em;">Live check.... Tas Region</a></div>
+<p class="italic_c"></p>
+<div id="familyOverview3"></div>
+<p class="italic"></p>
+<div class="wrap" style="margin-top:2vh">
+<p class="pea"><br><a></a></p></div>
+<div id="familyOverview" style="margin-top:-2vh"></div>
+<p></p>
+</div>
+
+
+
+
+
+
+<!--SIX-->
+<div class="gridbubs">
+<div class="wrap">
+<p class="pea">iNaturalist</p><i style="font-size: 0.5em;">Aus region records....none for Tas</i></div>
+  <p id="genera"></p>
+  <p id="species"></p>
+<br>
+Records:
+<table id="observationTable">
+<thead>
+<tr>
+<th></th>
+<th></th>
+<th></th>
+<th class="thumbs"></th>
+<!-- Add more headers as needed -->
+</tr>
+</thead>
+<tbody>
+<!-- Table rows will be generated dynamically using JavaScript -->
+</tbody>
+</table>
+</div>
+
+
+
+</div>
+
+
+
+
+
+
+<!--=============================================-->
+<!--iNat_count-->
+  <script>
+    // Fetch data from the provided URL
+    const url = "https://www.inaturalist.org/observations.json?place_id=6744&taxon_id=143556";
+    fetch(url)
+      .then(response => response.json())
+      .then(data => {
+        // Initialize sets to store unique genera and species
+        const uniqueGenera = new Set();
+        const uniqueSpecies = new Set();
+
+        // Extract genera and species from observations
+        data.forEach(observation => {
+          if (observation.taxon && observation.taxon.rank === 'genus') {
+            uniqueGenera.add(observation.taxon.name);
+          }
+          if (observation.taxon && observation.taxon.rank === 'species') {
+            const species = `${observation.taxon.genus} ${observation.taxon.species}`;
+            uniqueSpecies.add(species);
+          }
+        });
+
+        // Count the number of unique genera and species
+        const numGenera = uniqueGenera.size;
+        const numSpecies = uniqueSpecies.size;
+
+        // Display the results
+        document.getElementById('genera').textContent = `Number of unique genera: ${numGenera}`;
+        document.getElementById('species').textContent = `Number of unique species: ${numSpecies}`;
+
+      if (numGenera > 0) {
+    const generaList = Array.from(uniqueGenera).join(', ');
+    document.getElementById('genera').innerHTML += `<br><br>List of genera: ${generaList}`;
+}
+
+        if (numSpecies > 0) {
+          const speciesList = Array.from(uniqueSpecies).join(', ');
+          document.getElementById('species').textContent += `\nList of species: ${speciesList}`;
+        }
+      })
+      .catch(error => console.error('Error fetching data:', error));
+  </script>
+<!--iNat_Gen_pics-->
+<script>
+// URL to fetch JSON data from
+const jsonUrl = 'https://www.inaturalist.org/observations.json?place_id=6744&taxon_id=143556';
+
+const tableBody = document.querySelector('#observationTable tbody');
+
+// Fetch JSON data from the URL
+fetch(jsonUrl)
+.then(response => response.json())
+.then(jsonData => {
+jsonData.forEach(entry => {
+const row = document.createElement('tr');
+const idCell = document.createElement('td');
+const observedOnCell = document.createElement('td');
+const speciesGuessCell = document.createElement('td');
+const thumbnailsCell = document.createElement('td');
+
+idCell.textContent = entry.id;
+observedOnCell.textContent = entry.observed_on;
+speciesGuessCell.textContent = entry.species_guess;
+
+// Create thumbnail images with links
+entry.photos.forEach(photo => {
+const link = document.createElement('a');
+link.href = photo.large_url; // Set the link URL
+link.target = '_blank'; // Open link in a new tab
+const img = document.createElement('img');
+img.src = photo.thumb_url;
+img.alt = 'Thumbnail';
+img.style.width = '50px'; // Adjust image size as needed
+link.appendChild(img);
+thumbnailsCell.appendChild(link);
+});
+
+row.appendChild(idCell);
+row.appendChild(observedOnCell);
+row.appendChild(speciesGuessCell);
+row.appendChild(thumbnailsCell);
+
+tableBody.appendChild(row);
+});
+})
+.catch(error => {
+console.error('Error fetching JSON data:', error);
+});
+</script>
+
+
+
+
+
+
+
+<script>
+var familyName = 'Actinopodidae';
+
+// Function to fetch CSV data and process it
+function fetchDataAndProcess2(family) {
+    var csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRWowREoSlh_6cIZ6Kt0Ot1RYm0uF0Z0psKANbYxnkNMKhxPXa6ZupZAeyz76vKyCgIn7oVCj8NZZ0p/pub?gid=0&single=true&output=csv&sheet=Sheet1';
+
+    // Fetch CSV data
+    $.ajax({
+        url: csvUrl,
+        dataType: 'text',
+        success: function(csvData) {
+            // Parse CSV data
+            const csvRows = csvData.split('\n').map(row => row.split(','));
+
+            // Group the data by FamilyName
+            const familyData = {};
+            csvRows.forEach(row => {
+                const family = row[0];
+                const genus = row[1];
+                const species = row[2];
+
+                if (!familyData[family]) {
+                    familyData[family] = { genera: [], species: [] };
+                }
+
+                if (genus && !familyData[family].genera.includes(genus)) {
+                    familyData[family].genera.push(genus);
+                }
+
+                if (species) {
+                    familyData[family].species.push({ genus, species });
+                }
+            });
+
+            // Display family information
+            displayFamilyInformation2(familyData[family]);
+        },
+        error: function(error) {
+            console.error('Error fetching CSV data:', error);
+        }
+    });
+}
+
+// Function to display family information
+function displayFamilyInformation2(data) {
+    var numGenera = data.genera.length;
+    var numSpecies = data.species.length;
+
+    // Display family information in the specified div
+    var htmlContent = `
+        <h5>${familyName}</h5>
+        <p>Number of Genera: ${numGenera}</p>
+        <ul>${data.genera.map(genera => `<li>${genera}</li>`).join('')}</ul>
+        <p>Number of Species: ${numSpecies}</p>
+        <ul>${data.species.map(species => `<li>${species.genus} ${species.species}</li>`).join('')}</ul>
+    `;
+
+    $('#familyOverview2').html(htmlContent);
+}
+
+// Fetch and process data for the specified family
+fetchDataAndProcess2(familyName);
+</script>
+
+
+<script>
+var familyName = 'Actinopodidae';
+
+// Function to fetch CSV data and process it
+function fetchDataAndProcess3(family) {
+    var csvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRWowREoSlh_6cIZ6Kt0Ot1RYm0uF0Z0psKANbYxnkNMKhxPXa6ZupZAeyz76vKyCgIn7oVCj8NZZ0p/pub?gid=0&single=true&output=csv&sheet=Sheet1';
+
+    // Fetch CSV data
+    $.ajax({
+        url: csvUrl,
+        dataType: 'text',
+        success: function(csvData) {
+            // Parse CSV data
+            const csvRows = csvData.split('\n').map(row => row.split(','));
+
+            // Group the data by FamilyName
+            const familyData = {};
+            csvRows.forEach(row => {
+                const family = row[0];
+                const genus = row[1];
+                const species = row[2];
+
+                if (!familyData[family]) {
+                    familyData[family] = { genera: [], species: [] };
+                }
+
+                if (genus && !familyData[family].genera.includes(genus)) {
+                    familyData[family].genera.push(genus);
+                }
+
+                if (species) {
+                    familyData[family].species.push({ genus, species });
+                }
+            });
+
+            // Display family information
+            displayFamilyInformation3(familyData[family]);
+        },
+        error: function(error) {
+            console.error('Error fetching CSV data:', error);
+        }
+    });
+}
+
+// Function to display family information
+function displayFamilyInformation3(data) {
+    var numGenera = data.genera.length;
+    var numSpecies = data.species.length;
+
+    // Display family information in the specified div
+    var htmlContent = `
+        <h5>${familyName}</h5>
+        <p>Number of Genera: ${numGenera}</p>
+        <ul>${data.genera.map(genera => `<li>${genera}</li>`).join('')}</ul>
+        <p>Number of Species: ${numSpecies}</p>
+        <ul>${data.species.map(species => `<li>${species.genus} ${species.species}</li>`).join('')}</ul>
+    `;
+
+    $('#familyOverview3').html(htmlContent);
+}
+
+// Fetch and process data for the specified family
+fetchDataAndProcess3(familyName);
+</script>
+
+
+
+</body>
+</html>

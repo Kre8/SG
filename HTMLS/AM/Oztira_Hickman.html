@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en" ><head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <title>Oztira</title>
+    <script src="/js/tooltip_dictionary.js"></script>
+    <link href="/css/jquery.magnify.css" rel="stylesheet">
+    
+    <!--POP UP with magnify/move-->
+<style>
+    /*Side buttons*/
+    .gallery{
+    font-size: 15px;
+    text-align: center; 
+    background-color: rgb(112, 112, 112);
+    padding-top: 5px;
+    padding-left:2px; padding-right:2px;
+    filter:drop-shadow(0px 8px 8px rgba(0, 0, 0, 0.482));
+    color:white;
+    padding-bottom: 5px;
+    border-radius: 20px;
+    border-top:2px solid white;
+    border-right:1px solid white;
+    border-left:1px solid rgb(50, 68, 69);
+    border-bottom: 2px solid rgb(29, 39, 29);
+    text-shadow: 1px -1px 1px black;  transform: scale(1);
+    transition: all 250ms ease-in-out;
+    word-wrap: break-word;
+    width:40px;
+    z-index: 9999999999999999;
+    }
+    .gallery:hover{
+    transform: scale(0.9);
+    transition: all 250ms ease-in-out;
+    filter:drop-shadow(0px 5px 5px rgba(0, 0, 0, 0.79));
+    }
+    
+    
+    
+    .image-set img {
+    display: block;
+    }
+    
+    .image-set a {
+    display: inline-block;
+    cursor: pointer;
+    }
+    
+    
+    .container {
+    grid-template-columns: repeat(1, 100%);margin: auto;width:10vw; align-items: center;justify-content: center;justify-items: center;align-content: center;position: relative;background-color: white;
+    }
+    .box .container{
+    position:fixed;
+    z-index: 99999 !important;
+    
+    
+    }
+    .magnify-modal {
+    position: absolute;
+    z-index: 999999999999999999999999999999999999999999999 !important;
+    width: 90vw;
+    box-shadow: 0px 18px 18px rgba(0, 0, 0, 0.452);
+    filter: drop-shadow(0px 18px 18px rgba(0, 0, 0, 0.452));
+    height: 90vh;
+    background-color: #ffffff;
+    background-color: rgb(255, 255, 255);
+    -webkit-box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.3);
+    box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.3);
+    cursor: default;
+    }
+
+    </style>
+    <style>
+.tooltip-word{
+color:rgb(97, 97, 97);
+z-index: 1 !important;
+cursor: pointer;
+pointer-events: all;
+z-index: 999999999999999999999999999!important;
+
+}
+.tooltip-word span{
+color:rgb(40, 40, 139);
+z-index: 999999999999999999999999999999999999999999999999999999999 !important;
+background-color: white;
+cursor: pointer;
+position:absolute !important;
+font-size: 16px;
+border-radius:20px;
+height:fit-content;
+z-index: 999999999999999999999999999!important;
+padding:10px;
+margin-left:-70px;
+box-shadow: 2px 5px 6px rgba(0, 0, 0, 0.505);
+margin-top:-60px;
+
+}
+
+.tooltip-text{
+z-index: 1;
+cursor: pointer;
+pointer-events: none;
+color:rgb(189, 88, 21);
+font-size: 16px;
+text-align: left;
+}
+
+.tooltip-text span{
+z-index: 999999999999999999999999999!important;
+cursor: pointer;
+pointer-events: none;
+
+}
+
+        body::-webkit-scrollbar {
+width: 0.01px;
+pointer-events: none;
+background-color: transparent;
+display:none;
+height:0.001px;
+--scrollbarBG: #cfd8dc00;
+--thumbBG: #90a4ae00;
+opacity:0;
+background-color: #00000000;
+}
+body::-webkit-scrollbar-track {
+width: 0.01px;
+pointer-events: none;
+background-color: transparent;
+display:none;
+height:0.001px;
+--scrollbarBG: #cfd8dc00;
+--thumbBG: #90a4ae00;
+opacity:0;
+background-color: #00000000;
+}
+body::-webkit-scrollbar-track-piece {
+width: 0.01px;
+pointer-events: none;
+background-color: transparent;
+display:none;
+height:0.001px;
+--scrollbarBG: #cfd8dc00;
+--thumbBG: #90a4ae00;
+opacity:0;
+background-color: #00000000;
+}
+    body{
+    height:100vh;
+    width:100vw;
+    padding:0vw;
+    background-color: rgba(255, 244, 208, 0);
+    color:rgb(0, 0, 0);
+   
+    }
+h1, h2{
+  padding:0vw; 
+}
+.header1{
+    width:48%;
+    float:left;
+    text-align: center;
+    padding-right:2px
+    
+}
+.header2{
+    width:48%;
+    float:right;
+    border:1px solid black;
+    box-shadow: -1px 4px 12px black;
+    background-color: white;
+}
+.mask{
+    width:100%;
+    height:300px;
+    overflow: hidden;
+    background-color: white;
+}
+
+
+.headers{
+    height:320px;
+    width:100%;
+    border-bottom: 2px solid black;
+    position: relative;
+}
+.poster3{
+    position:absolute;
+    width:102%;
+    margin-left:-1%;
+    margin-top:-1vh;
+    height:700vh;
+    background: linear-gradient(90deg, rgba(222, 222, 222, 0.32) 0%, rgba(255, 250, 241, 0.53) 11%, rgba(255,250,239,1) 32%, rgba(67, 67, 67, 0.345) 50%, rgba(45, 34, 3, 0.24) 50%, rgba(255,255,255,1) 73%, rgba(254, 254, 253, 0.333) 90%, rgba(245, 238, 225, 0.279) 100%);z-index: -1 !important;opacity:1
+}
+.poster4{
+    position:absolute;
+    width:102%;
+    margin-top:-1vh;
+    margin-left:-1%;
+    height:700vh;
+  z-index: -2 !important;
+}
+.main_text p{
+    width:80% !important;
+    margin-left: 10%;
+    display:inline-block;
+   
+ 
+}
+.red{
+    color:red;
+    display:inline;
+}
+.p_alt{
+ 
+    width:80% !important;
+    margin-left: 10%;
+    display:inline-block;
+   
+ 
+
+}
+    </style>
+
+
+    <style>
+@media (min-width: 212px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 212';
+}
+.header1 p{
+   font-size: 13px !important;
+   padding-right: 20px;
+
+}
+.mask img{
+    transform: scale(1.3) translateY(0px) ;
+}
+.header1 h1{
+   font-size: 12px !important;
+   padding-right: 0px;
+   margin-left:2px;
+   padding-top: 0vh;
+   transform: scale(0.9);
+
+}
+.main_text{
+
+text-align: justify;
+
+}
+.header2{
+    height:230px;
+    margin-top:-350px; transform: scale(0.9);
+}
+.poster3{
+    margin-top:-250px   
+}
+.btn_one{
+    margin-top:-80px;
+    margin-left:40px
+}
+.btn_two{
+    margin-left: 60vw;
+    top:38vh;
+}
+.btn-right{
+    left:77%
+}
+}
+@media (min-width: 312px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 312';
+}
+.header1 p{
+   font-size: 13px !important;
+   padding-right: 20px;
+
+}
+.mask img{
+    transform: scale(1) translateY(0px) ;
+    height:200px
+}
+.mask{
+    height:170px
+}
+.header1 h1{
+   font-size: 14px !important;
+   padding-right: 20px;
+   transform: scale(1) translateX(10px);
+
+}
+
+.header2{
+    height:180px;
+    margin-top:-250px
+}
+.headers{
+    height:220px;
+}
+.btn_one{
+    margin-left: 30vw;
+}
+.btn_two{
+    margin-left: 76vw;
+    top:38vh;
+}
+.btn_three{
+    margin-left: 76vw;
+    top:45vh;
+}
+.poster3{
+    margin-top:-250px   
+}
+}
+@media (min-width: 412px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 412';
+}
+.header1 h1{
+   font-size: 17px !important;
+   padding-top: 10vh;
+
+
+}
+.header2{
+    height:310px;
+    margin-top:-370px
+}
+.mask img{
+    transform: scale(1.2) translateY(50px) ;
+}
+
+.btn_two{
+    margin-left: 81vw;
+    top:38vh;
+}
+.btn_three{
+    margin-left: 81vw;
+    top:45vh;
+}
+.headers{
+    height:350px;
+}
+.btn-right{
+    left:87% !important;
+   
+}
+}
+@media (min-width: 512px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 512';
+}
+.header1 h1{
+   font-size: 22px !important;
+
+}
+.header2{
+    height:310px
+}
+.mask img{
+    transform: scale(1.) translateY(50px) ;
+}
+
+.headers{
+    height:350px;
+}
+.btn_one{
+    margin-left: 36vw;
+}
+.btn_two{
+    margin-left: 83vw;
+    top:38vh;
+}
+.btn-right{
+    left:88% !important;
+   
+}
+}
+@media (min-width: 800px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 800';
+}
+.btn-right{
+    left:92% !important;
+   
+}
+}
+@media (min-width: 1450px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 1450';
+}
+.btn_three{
+    margin-left: 83vw;
+    top:38vh;
+}
+}
+iframe{
+    width:35vw;
+    height:500px;
+   float: right; margin:10px;
+   border:none
+
+}
+/* Style the buttons that are used to open and close the accordion panel */
+.accordion {
+  background-color: #eee;
+  color: #444;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  text-align: left;
+  border: none;
+  outline: none;
+  transition: 0.4s;
+}
+
+/* Add a background color to the button if it is clicked on (add the .active class with JS), and when you move the mouse over it (hover) */
+.active, .accordion:hover {
+  background-color: #ccc;
+}
+
+/* Style the accordion panel. Note: hidden by default */
+.panel {
+  padding: 0 18px;
+  background-color: white;
+  display: none;
+  overflow: hidden;
+}
+.btn-right{
+    position:fixed;padding:10px; background-color: rgb(113, 20, 20);top:0 !important;
+}
+.frame-sheet{
+    width:94vw; pointer-events: all;box-shadow: -2px 8px 8px black; transform: translateX(7.5vw) translateY(-2.7vh); height:67vh
+}
+.FSwrap{
+    width:88vw; height:60vh; overflow: hidden;margin-left:2vw; box-shadow: -2px 8px 8px black;border-radius: 10px;
+}
+
+    </style>
+    
+    </head>
+    
+    
+    <body style="padding:1vw;width:96vw;background-color: white;margin-top:1vh; top:2vh;padding-top: 50px;" >
+       <!--<rex>
+            <div class="rex" style="margin-top:8vh !important; margin-left:10vw !important;color:white; width:20vw"></div>
+            <div class="rex2" style="position:absolute;z-index: 99999999;margin-top:8vh !important; margin-left:1vw !important;color:white"></div>
+            <div class="rex3" style="position:absolute;z-index: 99999999;margin-top:8vh !important; margin-left:1vw !important;margin-top:25vw !important;color:white"></div>
+            <div class="rex4" style="position:absolute;z-index: 99999999;margin-top:8vh !important; margin-left:10vw !important;margin-top:25vw !important;color:white"></div>
+            </rex> --> 
+            <div class="poster3" ></div>
+            <div class="poster4" ></div>
+            <div class="poster3" style="margin-top:673.3vh" ></div>
+            <div class="poster4" style="margin-top:673.3vh"></div>
+      <div class="headers" style="z-index: 99 !important;">
+    <div class="header1">
+        <h1> Oztira affinis</h1>
+   
+<p>There really are only two authors that have given some details of Oztira affinis, perhaps a handful that mention the genus Oztira
+</p>
+
+    </div>
+
+    <div class="btn_popup"></div>
+        <div  class="image-set">
+        <a class="gallery anim3 btn-right" data-magnify="gallery" data-src="" data-caption="move, zoom, resize" data-group="a" href="/images/am/oztira-hick 2.webp" style="top:15px !important">Figs 23-28</a>
+       
+    
+        </div>
+      
+        <div class="btn_popup"></div>
+        <div  class="image-set">
+        <a class="gallery anim3 " data-magnify="gallery" data-src="" data-caption="move, zoom, resize" data-group="a" href="/images/am/Oztira_incertae.webp"  style="position:fixed;padding:10px; margin-right: 200px !important; background-color: rgb(113, 20, 20);top:15px !important;left:10px">Fig 1</a>
+       
+    
+        </div>
+        </div>
+        <div class="btn_popup"></div>
+        <div  class="image-set">
+        <a class="gallery anim3 " data-magnify="gallery" data-src="" data-caption="move, zoom, resize" data-group="a" href="/images/am/conspecificity oz aff6.webp"  style="position:fixed;padding:10px; top:15px !important; background-color: rgb(113, 20, 20);left:90px">Fig 2</a>
+       
+    
+        </div>
+        </div></div>
+<div class="header2" style="background-image:url(/images/am/oztira_hickman.webp); background-size:cover;"> 
+  </div>
+</div>
+
+
+
+<button class="accordion" style="box-shadow: -1px 5px 12px black;">Why aren't there any photos of Oztira?
+
+</button>
+<div class="panel" style="border:2px solid black;">
+<p>
+Studies of plants and insects was once the hobby of wealthy women and youngest, socially inept, sons of wealth.  Having received an adequate education their musings have provided invaluable insight into flora and fauna.  
+<br><br>
+Unfortunately, though botany has adopted rigorous 21st century empirical standards in scientific research; over 80% of Arachnology has obstinately clung to the anecdotal methodology best seen in ladies' field journals of the 1800s.
+<br><br>
+As of writing this, Nov 2024, no adequate photos of this genus or its many species could be found so the spiders are unlikely to be either. 
+
+<br><br>
+'Recognition models attain higher performances for species that are reported with pictures...for both humans and machines' - The Norwegian Department of Mathematical and biological Sciences (2023).
+<br><br>
+Outdated species diagnosis employing text only colour description (ie. light brown, greyish) achieve lowest possible score in qualitative replicability . Text with evidentiary photos achieve highest “core object recognition,” the ability to rapidly recognize objects despite substantial appearance (color, hue, shade, tone, shape) variation, is solved in the brain via a cascade of reflexive, largely feed-forward computations that culminate in a powerful neuronal representation in the inferior temporal cortex.  
+<br><br>
+Photography, predictably achieved highest recognition in humans, across professions and languages, and in machine learning. Reticence in adoption of demonstrably superior practice is likely due to the burden of authors to update existing, inferior, research and retract malformed species records - National library of medicine
+<br><br>
+GBIF and the European Network for Biodiversity Information now encourages photographic empirical evidence standards to support the assertions made in research papers.  Type specimens, where possible, should be photographed/videoed alive and preferably within their habitat.  After collection time should be taken to photograph (microscopy, SEM, scans, 3d, photogrammetry), before, during and after the specimen's preserved state. Type specimens are still necessary for molecular analysis but are not a viable excuse for omission of photographic evidence within textual species diagnosis. The intelligence of this should not need to be explained.  <a href="https://downloads.ctfassets.net/uo17ejk9rkwj/2KqW2Gsq5OsoQc0aI4e4qE/1ec3bbbb28128981cd4de7163af206d2/enbi_ImagingBiologicalSpecimens_manual_en_v1.pdf"> Read manual here</a>
+<br><br> 
+
+The depletion of government funds, when viewed through this scope, is understandable.  The government is not the wealthy spouse/parent, with deep pockets, historically seen granting unlimited wealth to these individuals, regardless of work quality. 
+<br><br>
+The most vociferous against empirical practice are the eponymous - taxonomist.  The colonial practice of quickly erecting species diagnosis with minimal effort and making self tributes by way of naming the organisms in their own or crony's names. This affords an egocentric, solipsistic incentive for preserving the ineffective status quo...or the celebrity-status quo.
+<br><br>
+
+In order to qualify as worthy of government imbursement sciences need to demonstrate empirical standards of research, research that can be integrated seamlessly into digital data, the backbone of today's connected, global sciences.  Line drawings and vague, telegraphic color musings are not candidates for grants, nor should they be.<br><br>  Without visual comparison how can a description be peer reviewed?  As only one type species exists must peers from all nations wait in line for museum loan of the creature to validate said research? The reality is it can't, it can be published and appear peer reviewed but lacks the one thing all research must provide its audience: a clear evidentiary image of the topic under discussion and means to challenge that hypothesis.  It is a travesty to even call such documents research and an insult to science to claim they are peer reviewed.
+<br><br> 
+
+To understand the efficacy of photographic documentation one only needs to observe the global impact citizen science databases have had on ecological incentives, climate and animal relationship studies and the effect on global animal conservation and species discovery.  Going even further in informing probable historical geological formation, allopatric speciation and human colonization and climate patterns, all impossible without photographic proof and world wide reach of digital imagery and its accessibility in every language.
+
+
+    <br><br></p>
+</div>
+<div class="main_text" style="z-index: 99 !important;font-weight: 50;font-size: 18px;">
+
+<p> 
+
+    The first author to describe Oztira affinis is Hickman in 1981  ( <a href="https://eprints.utas.edu.au/14135/4/1981_Hickman_spiders.pdf" target="_new" >Read here</a>) and the second is Milledge in 2011 (<a href="https://archive.org/details/records-australian-museum-63-001-032" target="_new">Read here</a>) 
+</p>
+ 
+<button class="accordion" style="background-color: transparent;margin:0px; line-height: 2px; height:12px;color: blue; padding:0px"><p>Read inline PDF: Milledge</p></button>
+<div class="panel" style="border:2px solid black;">
+    <iframe src="https://archive.org/embed/records-australian-museum-63-001-032" style="width:100%; height:70vh"></iframe>
+</div>
+
+<button class="accordion" style="background-color: transparent;margin:0px; line-height: 2px; height:12px;color: blue; padding:0px"><p>Read inline PDF: Hickman</p></button>
+<div class="panel" style="border:2px solid black;">
+    <iframe src="/PDFS/AM/Hickman_1981.html" style="width:100%;height:70vh"></iframe>
+</div>
+    <p>
+    The two descriptions score poorly in species comparison algorithms and clear diagnosis (Fig 2).  Many conflicts are quickly apparent to the earnest reader. 
+    <br><br>Certain points of low integrity could be discounted, for example Hickman draws parts of the slit organ upside down, this alone resulted in all computations asserting non-conspecificy when comparing the two documents, especially given it is a key diagnostic.  It seems likely it is an unintentional human error. An error that only became noticeable 30 years later when an actual photo became available from Milledge to compare it to.
+    <br><br>
+    This highlights the importance of photographic verification of statements. Without photographic proof how can peer review challenge species hypothesis? It is apparent that, even with access to holotype specimens by a small demographic of peers, this access was insufficient for existing peers to notice chasmic holes in Hickman's research. 
+
+    <br><br>
+    The disharmonious data surrounding O. affinis it too lengthy to detail in full. 
+    This is not the first analysis of unresolved data: Christine Lambkin and V. Davies write: 'Platnick et al. (1991) showed that cladistic
+    computer analysis of data matrices containing
+    missing entries (missing or inapplicable data)
+    may produce fully resolved cladograms that cannot be supported by any conceivable assignment
+    of the possible states because of nodes supported
+    by mutually exclusive optimisations of the same
+    character, or optimisations at internal node of
+    unobserved conditions. Wilkinson (1995) considered that some of these trees contained linked
+    sets of interior branches that simultaneously have
+    zero and non-zero lengths, a problem that current
+    computer algorithms have difficulty dealing
+    with.'  Both Oztira (then Otira) and Storenosoma were included in her research.  <a href="https://www.researchgate.net/publication/236838063_Wabua_a_new_spider_Araneae_Amaurobioidea_Kababininae_from_North_Queensland_Australia" target="_new">Read here</a>
+</p>
+<button class="accordion" style="background-color: transparent;margin:0px; line-height: 2px; height:12px;color: blue; padding:0px"><p>Read inline PDF: Lambkin & Davies</p></button>
+<div class="panel" style="border:2px solid black;">
+    <iframe src="/PDFS/AM/Lambkin&Davies.html" style="width:100%;height:70vh"></iframe>
+</div><br><br>
+
+    <a class="p_alt" style="width:80% !important;margin-left: 10%;text-align: left;"><div style="width:45vw;float:right; margin:10px"><img src="/images/am/oz-af.webp" style="width:100%"><i>Artist's interpretation of Milledge's Oztira affinis sketch</i></div>These 'dark nodes' were also identified by Wheeler and Co. in a 2016 paper that proposed transferrance of 3 genera out of Amaurobiidae (despite only DNA barcoding one species/genus -  and without ascertaining the credibility of relationship of those moved, en masse, with it)<a class="accordion" style="background-color: transparent;margin:0px; line-height: 2px; height:12px;color: blue; padding:0px; display:inline; text-align: left; padding: 0px;
+     width:2vw !important;"><p style="display: inline-flex;">Wheeler&Co PDF</p></a>
+    
+    <div class="panel" style="border:2px solid black;">
+        <iframe src="/PDFS/AM/Wheeler.html" style="width:100%;height:70vh"></iframe>
+    </div></a>
+    <p>
+    This move was made despite "families without clearly discernible morphological
+    synapomorphies" (Davies) being ascertained
+
+
+
+
+Click the tab below to see a spreadsheet of comparative data consistences and inconsistencies.</p>
+<button class="accordion" style="background-color: transparent;"><p style="box-shadow: -1px 5px 12px black;margin-bottom:2vh;padding:10px">Oztira affinis diagnosis spreadsheet</p></button>
+<div class="panel" style="border:2px solid black;"><p>
+   Rows highlighted green signify harmonious data (1). Rows shown in pink represent contradictory/discreditory data(-1), lighter pink shows disharmonious, omitted, partial or inadequate data for either authors' statement or to establish the proposed taxonomy(0). Both authors' observations were of the same holotype specimen as well as syntypes.
+</p>
+<!--
+ <div class="FSwrap" >
+    <iframe class="frame-sheet" src="https://1drv.ms/x/c/25ec916dae170b02/IQRe-xhy6ZcGQ53pgfIKKjABATWfrp1ILZJ9MHNWnWC1jVg?wdAllowInteractivity=False&wdHideGridlines=True&wdHideHeaders=True&wdDownloadButton=True&wdInConfigurator=True&wdInConfigurator=True"></iframe></div>-->
+    </div>
+
+
+
+   <p>
+    With so many crucial characteristic disparities it is odd that Milledge does not detail these findings.  He provides no independent measurements or details and states that Hickman's 1981 paper contains a sufficient description rather than provide personal observations of his own in his species 'description'. It is a little strange to come across a paper dedicated to the erection of a genus that omitts the type species description and its place within the new genus.  It is his drawings and broad genus comments that oppose many of Hickman's diagnoses. 
+    <br><br>
+The uncertainty left behind by this has impeded further species diagnosis. Vink, Servid and Duperre (2024) stating they would not suggest any family placement of a particular specimen morphologically or phylogenetically until Oztira and Storenosoma had been resolved by further analysis. <a href="https://www.researchgate.net/publication/386182257_A_redescription_of_the_Pacific_Bounty_hunter_Pacificana_cockayni_Hogg_1904_and_an_attempt_to_reunite_with_its_family" target="_new">(Here)</a>
+    <br><br>
+  As noted by Lambkin and Davies the 'unobserved conditions' pose a real problem in both papers. Milledge notes characteristics for all Oztira, some of which contradict Hickman's observations, yet Milledge does not specify whether Oztira affinis has the Oztira traits he outlines.  (Please note: Oztira traits defined by Milledge in 2011 have since been found in other genera, less related and separate from the Marronid clade - Vink and Co. 2024)
+  
+  <br><br>For example: Milledge says all Oztira can be identified by notched trochanters on L3 and 4 but Hickman states definitively that affinis has none.  Is it to be assumed that Milledge found these traits in affinis and believed the placement within Oztira to be correct?  Or did he agree with Hickman's observation as he implies in his 'description'? The title of Milledge's paper, in part, says  'description of a new genus, Oztira..' yet his definitions of the genus list traits that are absent in its type specimen according to Hickman and with which Milledge claims to agree. 
+  
+  <br><br>Such nodes cannot co-exist.  There are many instances of this ambiguity. Hickman made absolutely no mention of an MA or RTA yet this too is a diagnostic for Oztira and the Family Amaurobiidae, the form of which, according to Milledge, separates O. affinis from others in the genera.  
+  
+  <br><br>How much clarity could have been acheived had the original author or the second cemented his observations with photographic proof? What a boon to fellow arachnologists and interested readers, in the absense of cohesive accountancy, to simply see the truth.  Assumptions and implied meaning, coupled with absense of verifiabilty render both accounts nonsensical. Click tabs below to read Milledge's observations.
+</p>
+<button class="accordion" style="background-color: transparent; margin-bottom:0px; margin-top:0px"><p style="box-shadow: -1px 5px 12px black;padding:10px; margin-bottom:0px; margin-top:0px">Oztira</p></button>
+<div class="panel" style="border:2px solid black;">
+'Small (CL 1.3–2.3 mm), ecribellate, ground
+dwelling spiders. Cephalothorax, legs and chelicerae golden
+to orange brown. Cephalothorax often with darker dorsal
+markings in radial pattern around fovea, region around eyes
+very dark. Both eye rows strongly procurved, posterior eyes, particularly PLE, enlarged. Chilum absent. Legs with faint to distinct banding and blotches. <br><br>
+Chelicera vertical
+with prominent retrobasal boss, two retromarginal and two promarginal teeth, promargin also with row of minute teeth
+distal of and slightly posterior to large teeth. Paturon with
+numerous sensory hairs toward promargin of fang groove
+and a particularly elongate hair at fang base; single elongate
+hair at fang base on retromargin. 
+<br><br>
+Maxillae slightly longer
+than wide, lateral margins convex, with strong linear serrula.
+<br><br>Labium about as wide as long, with notched apex.
+<br><br> Single or
+paired stridulatory spines on the trochanter of the male palp (Vink, Servid and Dupere have disputed this in their paper noted above for 'Pacificana', cladistically placed outside the marronids with the same traits)
+and associated stridulatory field on prolateral face of coxa
+of leg 1. Cymbium of male palp  with trichobothria
+and sometimes with retrolateral bulge and associated basal
+depression. Complex RTA. Moderately stout embolus, membranous conductor and complex MA, TA well developed.
+<br><br>
+Legs 4-1-2-3. Trochanters of legs 3–4 shallowly notched. Tibia
+and metatarsi of legs strongly spinose, tarsal organ rod like
+and situated proximal to trichobothria, trichobothrial hoods
+longitudinally striated, metatarsus of leg 1 and sometimes leg
+2 of male swollen distally and with ventral scopula, preening
+combs on metatarsi 2–4.
+<br><br> Abdomen pale to grey ventrally,
+dorsally grey brown with pale blotches forming a rough
+chevron pattern. Epigynum with or without lateral teeth.'
+<br><br>
+
+Previously '..included in Otira largely based on the
+possession of a rod like tarsal organ. However, it appears
+that this character can be present or absent within members
+of a single genus e.g. Storenosoma, Amauropelma.
+<br><br>
+
+Also, the tarsal rod in the Australian species included in
+this group is proximal to the trichobothria rather than distal
+as in the New Zealand species. In addition, the form of
+the eye pattern in Oztira more closely resembles that of
+Storenosoma than Otira or Pakeha. This suggests
+that Storenosoma and Oztira are sister groups. The epigyne
+of many females collected are plugged with a hard, dark
+resinous substance, making specific identification difficult.</div>
+<br>
+<button class="accordion" style="background-color: transparent; margin-bottom:0px;margin-top:0px"><p style="box-shadow: -1px 5px 12px black;padding:10px; margin-bottom:0px;margin-top:0px">Oztira affinis</p></button>
+<div class="panel" style="border:2px solid black;">
+    <p>
+        Diagnosis. Both sexes can be separated from other Oztira
+spp. by the short tarsal rod which has a distinct flap like
+opening <i>(drawn upside down by Hickman)</i>. Males can also be separated from other
+Oztira spp. by the palpal trochanter having twin stridulatory
+spines and by the form of the MA and RTA ;
+females by the epigynum being without lateral teeth and
+the sclerotized gonopore openings being close together but
+separate <i>(These female traits were not observed at all by Hickman )</i>.<br><br>
+Description. Hickman gives a full description
+for this species......
+<br><br>
+<i>Here would have been a great opportunity, having just introduced MA and RTA as well as Hickman's description to maybe marvel at the fact that Hickman doesn't attribute either of those things to the spider we happen to be discussing.</i>  
+<br><br>A spinal notation from a representative
+specimen is given here for comparison with Storenosoma (see spreadsheet above)
+<br><br>
+<i>The End</i>
+    </p>
+</div>
+<br><br>
+<button class="accordion" style="background-color: transparent;margin:0px; line-height: 2px; height:12px;color: blue; padding:0px"><p>Read inline PDF: Milledge</p></button>
+<div class="panel" style="border:2px solid black;">
+    <iframe src="/PDFS/AM/Millige_2011.html" style="width:100%; height:70vh"></iframe>
+</div>
+
+<p>
+  Hickman originally placed Oztira affinis in Otira (<a href="https://www.biodiversitylibrary.org/part/97093" target="_new">Forster and Wilton</a>), whether this is because the specimen met all the characteristic of the genus or only some was largely unaddressed by Hickman.
+
+  <br><br>
+
+  Following is an examination of Hickman's affinis description.  Hickman's statements are in regular font with comments on these in italics.
+ <br><br><a class="red">Carapace</a> light brown with dark lateral margins. Black radial markings on thorax and a dark medial line from AME to thoracic fovea 
+  <i>(Milledge does not comment on fovea length but his drawing terminates fovea well before ocular area).</i>
+    <br><br> <a class="red">Chelicerae</a>, maxillae, labium, sternum and legs light brown. Brown bands on tibiae and metatarsi. 
+    <br><br>
+    </p>
+    <button class="accordion" style="box-shadow: -1px 5px 12px black;">Male measurements -simple dorsal
+
+    </button>
+<div class="panel" style="border:2px solid black;">
+<img src="/images/am/male-size-oz-hickman.webp" style="width:100%">
+</div><br><br>
+    <p>
+    <a class="red">Abdomen</a> greyish brown with a dorsal median row of five pairs of cream spots , the hind pair being joined together<i>  (Hickman's drawing shows 4 pairs of spots and one spot at the rear - 9 total. Milledge's shows 5 pairs and two singular towards the rear - 12 total. Fig 1.)</i>. Sides and ventral surface of abdomen pale brown.</p>
+    <p>
+    <i> Hickman's and Milledge's drawing of the abdomen differ significantly.  In addition to different spot numbers Hickman's image shows spots that are wider apart, differently shaped, 3 times smaller and occupying significantly less amdominal area than Milledge's drawing.   Hickman's also bear dark outlines</i></p>
+    <p>
+Shape of <a class="red">carapace</a> oval, widest between second coxae, narrowed in front to about half maximum width. Fovea longitudinal.
+<br><br>
+<i>It is uncertain why Hickman's illustration portrays a pyriform carapace when he states oval, nor why the widest part is at the 3rd coxa not 2nd.  Indeed, apart from Milledge and Hickman's data contradictions, Hickman contradicts his own data. Milledge's drawing, though conflicting in many ways to Hickman's account does show an oval carapace, widest at the 2nd coxa.(Fig 1)</i>
+<br><br>
+Ocular area longer than wide in ratio 6:5 <i> (Milledge records a square ocular area).</i>  Eight <a class="red">eyes</a> in two strongly procurved rows, the hind row longer than front row in ratio 25:13. 
+<br><br><i>To most this simply looks like three rows, however if it had been recorded as such it could not have been placed in Amaurobiidae. </i>
+<br><br>Ratio of eyes AME: ALE: PME: PLE 1:4:6:6. The procurvature of hind row is so great that PLE are almost in front of PME. Pigmentation of rims surrounding eyes is so extensive that the ocular area is mainly black (fig.23).
+<br><br>
+<i>
+Milledge and Hickman do not show the same ocular pigmentation amount, shape or ratio in their drawings.</i>
+</p>
+
+<p>
+
+<i>
+    When viewed from above, with the spiders head at the top: Hichman's illustration shows PLE as being angled +45deg (antero-distal/clockwise).  Milledge's illustration is disharmonious with this.  Milledge also records different size, spacing, position and pigmentation pattern (see Fig 1-EYES - pink lines). Neither author supplied photographic proof so both accounts are equally anecdotal and unreliable.  When run through various R packages offering morphometric/geometric plotting and cladistical analysis the average percentage likelihood of conspecificity achieved was 5% (Fig 2.)
+</i>
+</p>
+<div style="width:45vw;float:right; margin:10px">
+<iframe scrolling="no" src="/HTMLS/AM/AM_3D/jaw/index.html" ></iframe><a style="width:100%;color:red; float: right;margin-left:50vw; padding-left:10px">3D model of V.Hickman's drawing of Oztira affinis Chelicerae (Fig 24), he does not include hairs or scopula.  This would be the spider's left chelicera. <br><br> Attempts at constructing a 3D model of the whole spider failed as certain described parameters could not co-exist in physical space and X and Y axis size/structure information was insufficient. </a></div>
+
+
+<p style="width:35vw !important;float:left;"><a class="red">Chelicerae</a> slightly geniculate, with lateral condyles (<i>Milledge states Oztira affinis has 'prominent retrobasal' <a class="red">condyles</a> </i>). 
+
+    <br><br>
+    Clothed in front with a few long setae. Furrow oblique, promargin with six teeth, the distal <i>(Milledge says retro/behind)</i> four shorter than the others, retromargin with two teeth. Promarginal scopula of ten barbed setae. Fang well curved (fig.24). <br><br>
+    <i>It would have been interesting if Hickman had included what he meant by 'barbed setae.'  'Barbed setae' are not commonly recorded in araneomorphae and this would have been quite a unique identifier. In 1981 the terms for invertebrate setal characteristics had already been established <a href="https://www.stephentvedten.com/Glossary_of_terms.pdf">(Read Entomological terminology - 1970)</a> and in published circulation for at least a decade <a href="http://hbs.bpbmwebdata.org/pim/pdf/pim23-89.pdf">Read an example</a>.  Milledge does not record or draw barbed setae. </i>
+    
+    <br><br>
+ <a class="red">Maxillae</a> slightly converging with a dense scopula on inner side of apical half. Apex with a serrula of about 24 teeth. Outer margin slightly curved.
+</p>
+<p style="width:35vw !important;float:left;">
+</p>
+<button class="accordion" style="box-shadow: -1px 5px 12px black;">Spines</button>
+<div class="panel">
+    Spines are as follows but show some variation in the specimens and also on left and right sides of the one specimen. First leg. Femur dorsal 1-1-1, prolateral 0, retro- lateral 0, ventral 0. Patella dorsal 1 apical, elsewhere 0. Tibia dorsal 1 basal, prolateral 1-1, retrolateral 0, ventral 2-2. Metatarsus dorsal 0, prolateral 1 apical, retrolateral 0, ventral 2-2-2. Second leg. Femur dorsal 1-1-1, prolateral 0, retro- lateral 1, ventral 0. Patella dorsal 1-1, elsewhere 0. Tibia dorsal 0, prolateral 1-1, retrolateral 1-1, ventral 2-2. Metatarsus dorsal 0, prolateral 1-2, retrolateral 0, ventral 2-2-2. Tarsus 0. Third leg. Femur dorsal 1-1-1, prolateral 1 apical, retrolateral 1 apical, ventral 0.<br><br>
+
+    Patella dorsal 1-1, elsewhere 0. Tibia dorsal 0-1, prolateral 1-1, retrolateral 1-1, ventral 0-1. Metatarsus dorsal 1-0, prolateral 1-1, retrolateral 1-1-1, ventral 2-2-2. Tarsus 0. Fourth leg. Femur dorsal 1-1-1, prolateral 1 apical, retrolateral 1 apical, ventral 0. Patella dorsal 0-1, elsewhere 0. Tibia dorsal 1-1, prolateral 1-1, retrolateral 1-1, ventral 2-2-2. Metatarsus dorsal 2-2-2, prolateral 1-1, retrolateral 1-1-1, ventral 2-2-2. Tarsus 0.<br><br>
+</div>
+
+<p>
+    <a class="red">Labium</a> less than half the length of maxillae <i>(length of maxillae not provided)</i>; wider than long in ratio 4:3 <i>(Milledge disagrees: finding it as wide as long)</i>. Front margin slightly excavated, almost straight.(Milledge observes a 'notched apex')<br><br>
+    <a class="red">Sternum</a> shield-shape, straight in front, bluntly pointed between hind coxae. Lightly clothed with barbed hairs that slope inwards.
+   <br><br>
+   <a class="red">Legs</a> in order of length <i>(long to short)</i> 4-1-2-3; lightly clothed with barbed hairs. Trochanters not notched <i>(Milledge notes notches in his observations on L3 and L4).</i> Four trichobothria on tibia, metatarsus and tarsus. <a class="red">Sensory rod</a> on all tarsi basal to trichobothria (fig.25).
+   <br><br>
+   <i>Although Hickman's statement may leave a reader wondering whether there are four trichobothria on each segment (tibia, metatarsus and tarsus) or whether the three have a total of four the reader may also query where abouts these trichobothria may be positioned, ventral? dorsal?  The two dimensional nature of his drawing could place the trichobothria lateral -100deg,  dorsal or lateral +100deg, allowing for approx 200 radial degrees of uncertainty of placement (horiz-x-axis of 3d, naturally posed, upright leg).  The spine notations do not offer clarity as they do not specify spine types.  
+    <br><br>
+    Hickman states 'Sensory rod on all tarsi basal to trichobothria',  Milledge clarifies to 'proximal.'
+    <br><br>
+    By using the plural 'trichobothria' we at least know two trichobothrium exist on each tarsi  Now if we compare Hickman's drawing, locate the sensory rod, we see four differently represented squiggly lines which could perhaps infer that ONLY the tarsi have trichobothria. However, what would be the logic in assigning trichobothria to three segments when only one bears them?  As hickman does not draw the other two segments we cannot be certain.</i>
+   <br><br>
+   <i> Please note Hickman's drawing portrays the 'sensory rod' opening upside down (Fig 1).  This can be verified by Milledge's SEM photograph within his <a href="PDFS/AM/Millige_2011.html" target="_new" style="pointer-events: all;">research</a></i>
+   <br><br>
+   'Upper tarsal <a class="red">claws</a> of first and second legs with 7 teeth, those of third and fourth legs with 4 teeth; lower claw of all legs with one tooth.<br><br>
+Palp has a pair of short spines on ventral side of trochanter, one 60 um long and 18 um in maximum width, the other 45 um long and 12 um in greatest width. Each is marked with oblique curved ridges (fig.26). The femur has 1-1 dorsal spines and patella 0-1. Tibia has a group of long bristles on ventral side, and four trichobothria and apophyses on dorsal side (fig.27). The tarsus is spoon-shape, clothed with hairs, and with a few short spines at apex. 
+<br><br><i>In Milledge's spine notation he states that only surfaces containing spines are mentioned.  As such Milledge disagrees with Hickman in the area of palpal spination, he observes zero.</i><br><br>
+Genital bulb has a slender terminal apophysis and a narrow elongate conductor, which ends in a small hood-like cover for the short embolus <i>(Milledge's drawing does not concur with this observation. fig.27).</i>
+<br><br>
+<i>Re fig 27: Please be aware that, despite the text below the image stating '27-palp.Female', it is a male palp.</i>
+<br><br>
+<i>Hickman makes no mention of a Retrolateral Tibial Apophysis.  Whilst the term RTA has been recorded from as early as 1881 by Thorell it was not until 1991 that Coddington&Co decided it was clade worthy.  Hickman does, confusingly, state 'four trichobothria and apophyses' on the dorsal tibia - certainly not retro or lateral.'  RTA are a key diagnostic for Amarobiidae so this confuses things.  Hickman's drawing does not match Milledge's drawing of apophyses or relative sizing. As neither author provide evidentiary photos to support their statements the truth remains elusive regarding this key diagnostic.  Milledge does note that the holotype was badly deteriorated with one palp having broken into bits</i>
+<br><br>
+Abdomen oval, integument thin and with barbed hairs. 
+<br><br> Spinnerets small; anterior pair largest; middle pair fused into one structure <i>(It may be tempting to overlook this strange 'single fused middle structure' description, reasoning that it is a befuddled, topographically disorientated, description of a colulus but Hickman mentions the colulus seperately next..It certainly isn't a cribellum as both author's note 'ecribellate.')</i> with three setae at apex and two spigots on each side; hind pair minute with one spigot. Colulus present and furnished with a few
+hairs.  
+<br><br>
+<i>If only Hickman's statements had been backed up by visual proof, portaying either the real intent of his statements, the inaccuracy of his statements or the first record of middle spinneret fusion. Despite Milledge describing the same holotype specimen he does not note middle spinnerets being fused together.  In fact fused middle spinnerets is a characteristic that does not appear to be recorded by any research paper openly available for any spider.  </i>
+<br><br>
+Seldon, Shear and Dutton, in their paper (Fossil evidence for the origin of spider spinnerets, and a proposed arachnid order) define modern arachnid spinneret morphology like this:'Spider spinnerets are always paired, except where the anterior median spinnerets are fused into a single cribellar plate or nonfunctional colulus.' This makes Hickman's observations something of a mystery.  
+
+</p></div>  
+
+
+
+
+<br><br>
+References:
+<br><br>
+<a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC2634869/" target="_new">Fossil evidence for the origin of spider spinnerets, and a proposed arachnid order - Paul A Selden, William A Shear, Mark D Sutton</a>
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+<script>
+    var acc = document.getElementsByClassName("accordion");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+  acc[i].addEventListener("click", function() {
+    /* Toggle between adding and removing the "active" class,
+    to highlight the button that controls the panel */
+    this.classList.toggle("active");
+
+    /* Toggle between hiding and showing the active panel */
+    var panel = this.nextElementSibling;
+    if (panel.style.display === "block") {
+      panel.style.display = "none";
+    } else {
+      panel.style.display = "block";
+    }
+  });
+}
+</script>
+<script src="/js/jquery.min.js"></script>
+<script src="/js/vue.min.js"></script>
+<script src="/js/jquery.magnify.js"></script>
+    </body>
+    
+</html>

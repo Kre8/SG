@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+
+
+<svg
+   width="500mm"
+   height="500mm"
+   viewBox="0 0 500 500"
+   version="1.1"
+   id="svg1"
+   xml:space="preserve"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg" style="width:100%; height:100%; background-color:white">
+
+  <defs id="defs1">
+  <symbol width="354" height="260" viewBox="0 0 354 260" preserveAspectRatio="none" id="image_link"><image x="0" y="0" width="354" height="260" preserveAspectRatio="none" href="AST.webp">
+</image>
+</symbol>
+<style>
+#bye_box * {animation: 10000ms linear infinite normal both running;offset-rotate:0deg}
+
+#bye_box:hover * {animation-play-state:paused}
+
+@keyframes keyfranimation{0%{opacity:1}10%{opacity:0}50%{opacity:0}59.83%,100%{opacity:1}} #zodar{content:'some words'; font-size:20px; fill:black}</style>
+
+<style>.written{ font-size:20px} .written:after{ content:'WORDS'; color:black} </style><rect
+       x="606.12401"
+       y="1219.5728"
+       width="192.27499"
+       height="78.741185"
+       id="rect6" /><rect
+       x="499.91497"
+       y="1045.6097"
+       width="578.65615"
+       height="168.46951"
+       id="rect4" /><rect
+       x="234.39236"
+       y="880.80256"
+       width="1265.3525"
+       height="223.40522"
+       id="rect2" /><filter
+       style="color-interpolation-filters:sRGB;"
+       id="filter2"
+       x="-0.038641994"
+       y="-0.20639729"
+       width="1.0680835"
+       height="1.4772937"><feFlood
+         result="flood"
+         in="SourceGraphic"
+         flood-opacity="0.850980"
+         flood-color="rgb(0,0,0)"
+         id="feFlood1" /><feGaussianBlur
+         result="blur"
+         in="SourceGraphic"
+         stdDeviation="4.000000"
+         id="feGaussianBlur1" /><feOffset
+         result="offset"
+         in="blur"
+         dx="-3.000000"
+         dy="3.000000"
+         id="feOffset1" /><feComposite
+         result="comp1"
+         operator="in"
+         in="flood"
+         in2="offset"
+         id="feComposite1" /><feComposite
+         result="comp2"
+         operator="over"
+         in="SourceGraphic"
+         in2="comp1"
+         id="feComposite2" /></filter><filter
+       style="color-interpolation-filters:sRGB;"
+       id="filter4"
+       x="-0.13134375"
+       y="-0.29573343"
+       width="1.2314152"
+       height="1.6838836"><feFlood
+         result="flood"
+         in="SourceGraphic"
+         flood-opacity="0.850980"
+         flood-color="rgb(0,0,0)"
+         id="feFlood3" /><feGaussianBlur
+         result="blur"
+         in="SourceGraphic"
+         stdDeviation="4.000000"
+         id="feGaussianBlur3" /><feOffset
+         result="offset"
+         in="blur"
+         dx="-3.000000"
+         dy="3.000000"
+         id="feOffset3" /><feComposite
+         result="comp1"
+         operator="in"
+         in="flood"
+         in2="offset"
+         id="feComposite3" /><feComposite
+         result="comp2"
+         operator="over"
+         in="SourceGraphic"
+         in2="comp1"
+         id="feComposite4" /></filter><filter
+       style="color-interpolation-filters:sRGB;"
+       id="filter7"
+       x="-0.19407509"
+       y="-0.2573265"
+       width="1.3419418"
+       height="1.5950675"><feFlood
+         result="flood"
+         in="SourceGraphic"
+         flood-opacity="0.850980"
+         flood-color="rgb(0,0,0)"
+         id="feFlood6" /><feGaussianBlur
+         result="blur"
+         in="SourceGraphic"
+         stdDeviation="4.000000"
+         id="feGaussianBlur6" /><feOffset
+         result="offset"
+         in="blur"
+         dx="-3.000000"
+         dy="3.000000"
+         id="feOffset6" /><feComposite
+         result="comp1"
+         operator="in"
+         in="flood"
+         in2="offset"
+         id="feComposite6" /><feComposite
+         result="comp2"
+         operator="over"
+         in="SourceGraphic"
+         in2="comp1"
+         id="feComposite7" /></filter>
+         </defs>
+         <g
+     id="fader"><image 
+       width="499.55222"
+       height="501.4902"
+       preserveAspectRatio="none"
+       style="image-rendering:optimizeQuality"
+       xlink:href="SPID.webp"
+       id="image1"
+       x="0.1454138"
+       y="-1.5935313" />
+
+<text class="bye_box" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:15px;line-height:1.2;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect4);display:inline;fill:#000000;stroke-width:7.55906;stroke-linecap:round;stroke-linejoin:round"><tspan
+         x="183.68219"
+         y="423.4105"
+         id="tspan1"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEg6lo6s7gSqDr-4Btdz3_3-pFAo76h-GLAbc8PYt41E5Y1kCMZL3ouSaSJC6btC_Whseccf4hJXlSPNVnLAHm24shTQWI3ysw7gYYwcNh-rtfOKv_JvHflccCAogM3RBloqvq-wphlWU_ds0yINbUIUSkn8Xvt-ZvrsbKOHktvWY1l9XCGMaqxXqu7acXk/s500/SPID.jpg" target="_new">🔍</a></tspan>
+         
+         </text>
+<g id="bye_box" class="written">
+
+<g clip-path="url('#eaf-cc1b-1')" style="isolation: isolate;">
+
+<text class="bye_box" style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:23.3333px;line-height:1.2;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect4);display:inline;fill:#0ef816;stroke-width:7.55906;stroke-linecap:round;stroke-linejoin:round"><tspan 
+         x="3.68219"
+         y="23.4105"
+         id="tspan1">👇</tspan>
+         
+         </text>
+         
+         <a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEj68SECm5e3uQC-vMgTTLv6eUoYNQzryRxCQ-U_W2gAgz51ktITEmsUwnDQO1cHVVICETefCx2i4-cZc7KwpraVqQhcqxXu6koefHliMdNtr1MDP53z3XBJqTLx-jfEjMwm9sO3l6HBZ5oyn4DGtKwY3Yr2U4pgs6i3eD0u9h5vzDpiVjOBO3wyx0kMznA/s354/AST.jpg" target="_new"><use id="zodar" href="#image_link" width="360" height="278" style="animation-name: keyfranimation;"></use></a></g></g>
+<rect
+       style="fill:#e6e6e6;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:url(#filter2)"
+       id="rect1"
+       width="326.07013"
+       height="46.512238"
+       x="22.287113"
+       y="241.76671"
+       rx="10"
+       transform="matrix(1.0500821,0,0,1.3314056,-12.597712,-102.61996)" /><text
+       xml:space="preserve"
+       transform="matrix(0.26142935,0,0,0.3640012,-44.262433,-97.304553)"
+       id="text2"
+       style="font-size:53.3333px;line-height:1.2;font-family:'Blackadder ITC';-inkscape-font-specification:'Blackadder ITC';text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect2);display:inline;fill:#483737;stroke-width:7.55906;stroke-linecap:round;stroke-linejoin:round"><tspan
+         x="334.68219"
+         y="923.4105"
+         id="tspan1">Revisions of Genera in the Asteron-complex (Araneae: </tspan><tspan
+         x="250.96245"
+         y="987.41044"
+         id="tspan3">Zodariidae). Asteron Jocqué and the New Genus Pseudasteron</tspan></text><rect
+       style="fill:#f2f2f2;stroke-width:1.29544;stroke-linecap:round;stroke-linejoin:round;filter:url(#filter4)"
+       id="rect3"
+       width="95.93148"
+       height="32.461666"
+       x="164.73082"
+       y="275.68188"
+       rx="6.3870969"
+       transform="matrix(1.332212,0,0,1.0886366,-92.206899,-26.49161)" /><text
+       xml:space="preserve"
+       transform="matrix(0.26458333,0,0,0.26458333,-15.988581,-0.96900489)"
+       id="text4"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:53.3333px;line-height:1.2;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect4);display:inline;fill:#2b2200;stroke-width:7.55906;stroke-linecap:round;stroke-linejoin:round"><tspan
+         x="565.95846"
+         y="1092.3163"
+         id="tspan5">Joque and Baehr 
+</tspan><tspan
+         x="727.36931"
+         y="1156.3163"
+         id="tspan7">2001</tspan></text><rect
+       style="fill:#666666;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;filter:url(#filter7)"
+       id="rect5"
+       width="64.923325"
+       height="37.30669"
+       x="315.8956"
+       y="191.86296"
+       rx="8.5089664" /><a
+       id="a7"
+       xlink:href="https://journals.australian.museum/media/Uploads/Journals/17905/1321_complete.pdf"
+       target="new"><text
+         xml:space="preserve"
+         transform="matrix(0.26458333,0,0,0.26458333,162.30832,-118.7031)"
+         id="text5"
+         style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:53.3333px;line-height:1.2;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect6);display:inline;fill:#f4d7d7;stroke-width:7.55906;stroke-linecap:round;stroke-linejoin:round"><tspan
+           x="612.66958"
+           y="1266.2791"
+           id="tspan8">Read it</tspan></text></a>
+           
+           
+           </g>
+           </svg>

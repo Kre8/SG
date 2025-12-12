@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en" ><head>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta charset="UTF-8">
+    <title>Missulena_reflexa_Rainbow_Pulluine</title>
+    <script src="/js/tooltip_dictionary.js"></script>
+    <style>
+.tooltip-word{
+color:rgb(97, 97, 97);
+z-index: 1 !important;
+cursor: pointer;
+pointer-events: all;
+z-index: 999999999999999999999999999!important;
+
+}
+.tooltip-word span{
+color:rgb(40, 40, 139);
+z-index: 999999999999999999999999999999999999999999999999999999999 !important;
+background-color: white;
+cursor: pointer;
+position:absolute !important;
+font-size: 16px;
+border-radius:20px;
+height:fit-content;
+z-index: 999999999999999999999999999!important;
+padding:10px;
+margin-left:-70px;
+box-shadow: 2px 5px 6px rgba(0, 0, 0, 0.505);
+margin-top:-60px;
+
+}
+
+.tooltip-text{
+z-index: 1;
+cursor: pointer;
+pointer-events: none;
+color:rgb(189, 88, 21);
+font-size: 16px;
+text-align: left;
+}
+
+.tooltip-text span{
+z-index: 999999999999999999999999999!important;
+cursor: pointer;
+pointer-events: none;
+
+}
+
+        body::-webkit-scrollbar {
+width: 0.01px;
+pointer-events: none;
+background-color: transparent;
+display:none;
+height:0.001px;
+--scrollbarBG: #cfd8dc00;
+--thumbBG: #90a4ae00;
+opacity:0;
+background-color: #00000000;
+}
+body::-webkit-scrollbar-track {
+width: 0.01px;
+pointer-events: none;
+background-color: transparent;
+display:none;
+height:0.001px;
+--scrollbarBG: #cfd8dc00;
+--thumbBG: #90a4ae00;
+opacity:0;
+background-color: #00000000;
+}
+body::-webkit-scrollbar-track-piece {
+width: 0.01px;
+pointer-events: none;
+background-color: transparent;
+display:none;
+height:0.001px;
+--scrollbarBG: #cfd8dc00;
+--thumbBG: #90a4ae00;
+opacity:0;
+background-color: #00000000;
+}
+    body{
+    height:100vh;
+    width:100vw;
+    padding:0vw;
+    background-color: rgba(255, 244, 208, 0);
+    color:rgb(0, 0, 0);
+   
+    }
+h1, h2{
+  padding:0vw; 
+}
+.header1{
+    width:50%;
+    float:left;
+    text-align: center;
+    
+}
+.header2{
+    width:48%;
+    float:right;
+    border:1px solid black;
+    box-shadow: -1px 4px 12px black;
+    background-color: white;
+}
+.mask{
+    width:100%;
+    height:300px;
+    overflow: hidden;
+    background-color: white;
+}
+.main_text{
+    width:94vw;
+    margin:auto;
+font-size: 18px;
+
+
+
+}
+.main_text p{
+width:94vw;
+margin:auto;
+
+
+}
+.headers{
+    height:320px;
+    width:100%;
+    border-bottom: 2px solid black;
+    position: relative;
+}
+.poster3{
+    position:absolute;
+    width:102%;
+    margin-left:-1%;
+    margin-top:-1vh;
+    height:700vh;
+    background: linear-gradient(90deg, rgba(222, 222, 222, 0.32) 0%, rgba(255, 250, 241, 0.53) 11%, rgba(255,250,239,1) 32%, rgba(67, 67, 67, 0.345) 50%, rgba(45, 34, 3, 0.24) 50%, rgba(255,255,255,1) 73%, rgba(254, 254, 253, 0.333) 90%, rgba(245, 238, 225, 0.279) 100%);z-index: -1 !important;opacity:0.6
+}
+.poster4{
+    position:absolute;
+    width:102%;
+    margin-top:-1vh;
+    margin-left:-1%;
+    height:700vh;
+  z-index: -2 !important;
+}
+    </style>
+
+
+    <style>
+@media (min-width: 212px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 212';
+}
+.header1 p{
+   font-size: 13px !important;
+   padding-right: 20px;
+
+}
+.mask img{
+    transform: scale(1.3) translateY(0px) ;
+}
+.header1 h1{
+   font-size: large !important;
+   padding-right: 20px;
+
+}
+.main_text{
+width:100%;
+padding-right:50px;
+}
+.header2{
+    height:230px
+}
+
+}
+@media (min-width: 312px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 312';
+}
+.header1 p{
+   font-size: 13px !important;
+   padding-right: 20px;
+
+}
+.mask img{
+    transform: scale(1) translateY(0px) ;
+    height:200px
+}
+.mask{
+    height:170px
+}
+.header1 h1{
+   font-size: large !important;
+   padding-right: 20px;
+
+}
+.main_text{
+width:100%;
+
+padding-right:50px;
+}
+.header2{
+    height:180px;
+}
+.headers{
+    height:220px;
+}
+
+}
+@media (min-width: 412px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 412';
+}
+.header1 h1{
+   font-size: 36px !important;
+
+}
+.header2{
+    height:310px
+}
+.mask img{
+    transform: scale(1.2) translateY(50px) ;
+}
+.main_text{
+width:100%;
+
+padding-right: 30px;
+text-align: justify;
+
+}
+.main_text p{
+width:98%
+}
+.headers{
+    height:350px;
+}
+
+}
+@media (min-width: 512px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 512';
+}
+.header1 h1{
+   font-size: 36px !important;
+
+}
+.header2{
+    height:310px
+}
+.mask img{
+    transform: scale(1.) translateY(50px) ;
+}
+.main_text{
+width:100%;
+padding-right:50px;
+}
+.headers{
+    height:350px;
+}
+}
+@media (min-width: 1450px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 1450';
+}
+}
+    </style>
+    </head>
+    
+    
+    <body style="padding:1vw;width:96vw" >
+       <!--<rex>
+            <div class="rex" style="margin-top:8vh !important; margin-left:10vw !important;color:white; width:20vw"></div>
+            <div class="rex2" style="position:absolute;z-index: 99999999;margin-top:8vh !important; margin-left:1vw !important;color:white"></div>
+            <div class="rex3" style="position:absolute;z-index: 99999999;margin-top:8vh !important; margin-left:1vw !important;margin-top:25vw !important;color:white"></div>
+            <div class="rex4" style="position:absolute;z-index: 99999999;margin-top:8vh !important; margin-left:10vw !important;margin-top:25vw !important;color:white"></div>
+            </rex> --> 
+            <div class="poster3" ></div>
+            <div class="poster4" ></div>
+
+      <div class="headers" style="z-index: 99 !important;">
+    <div class="header1">
+        <h1>Missulena</h1>
+        <h2>Ravagers</h2>
+        <h1>The predators</h1>
+<p>(Page 8 of Walckenaer's "Tableau des aranéides" or "Table of Spiders" 1805)
+</p>
+
+    </div>
+
+<div class="header2" style="background-image:url(/images/act/Mis_ravager_result.webp); background-size:cover"> 
+  </div>
+</div>
+<div class="main_text"style="z-index: 99 !important;">
+<p> Read or download Walckenaer's "Tableau des aranéides"<a href="https://books.google.com.au/books?id=ptoTAAAAQAAJ&printsec=frontcover&hl=nl&output=html_text&source=gbs_ge_summary_r&cad=0" target="_new"> here</a> <br><br>"Missulena, Ravagers, predators!" <br><br>So began the sensational title; describing Missulena for the first time.  Who could blame the author: Walckenaer?  With the Lewis and Clark expedition; 1805 would have seen some stiff competition in the headline department. <br><br>It is probable 'Missulena' comes from Latin/French 'missilis' "missule", pertaining  to war, particularly used adjectively to denote attacking and throwing.  Where we get the modern term "missile."  Walckenaer notes mandible points as 'harrowed' which is where the type species 'occatoria' receives its name via the Latin 'occator' = "to harrow or harrower"<br><br>
+Walckenaer's short description (translated from French) and picture plates are as follows: <br><br>
+
+Eyes, eight, almost equal to each other, scattered on the front of the bodice, thus placed. P2-12.
+
+Lip elongated, higher than wide, extending between the jaws. Jaws broad, large, rhomboidal, dilated at their base, and ending in points at their extremity. Palps elongated, pediform, inserted on the sides of the jaws and at the extremity of their dilation P2-11.
+
+M. HERSEUSE (M. occatoria). P2-11 to 14.
+<br><br>
+New species brought back from 'Notasie ou Novelle Hollande' (Australia) by M. Péron.
+
+Obs. This species has the internal end of the first part of the mandibles provided with three rows of points which form a kind of harrow. See p-14. The shape of its corselet is shown p2-13.
+<br><br>
+</p></div>  
+
+<img src="/images/act/Pl1-2.PNG" style="width:100%;   box-shadow: -1px 4px 12px black;"><img src="/images/act/la Notasie _Australia.webp" style="width:100%; margin-top:4vh; box-shadow: -1px 8px 8px rgba(0, 0, 0, 0.774);">
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+    </body>
+    
+</html>

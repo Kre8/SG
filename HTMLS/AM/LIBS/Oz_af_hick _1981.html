@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en" >
+  <head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<title>Oztira</title>
+<script src="/js/tooltip_dictionary.js"></script>
+<link href="/css/jquery.magnify.css" rel="stylesheet">
+<link href="/css/PDF_style.css" rel="stylesheet">
+</head>
+<style>
+
+body::-webkit-scrollbar {
+width: 0.01px;
+pointer-events: none;
+background-color: transparent;
+display:none;
+height:0.001px;
+--scrollbarBG: #cfd8dc00;
+--thumbBG: #90a4ae00;
+opacity:0;
+background-color: #00000000;
+}
+body::-webkit-scrollbar-track {
+width: 0.01px;
+pointer-events: none;
+background-color: transparent;
+display:none;
+height:0.001px;
+--scrollbarBG: #cfd8dc00;
+--thumbBG: #90a4ae00;
+opacity:0;
+background-color: #00000000;
+}
+body::-webkit-scrollbar-track-piece {
+width: 0.01px;
+pointer-events: none;
+background-color: transparent;
+display:none;
+height:0.001px;
+--scrollbarBG: #cfd8dc00;
+--thumbBG: #90a4ae00;
+opacity:0;
+background-color: #00000000;
+}
+body{
+height:100vh;
+width:100vw;
+padding:0vw;
+justify-content: center;
+justify-items: center;
+align-items: center;
+background-color: rgba(255, 244, 208, 0);
+color:rgb(0, 0, 0);
+
+}
+
+
+.get_gen_spec::before{
+animation: fetcher 2s ease-in-out;
+content:''
+}
+.get_family::before{
+animation: famfetcher 2s ease-in-out;
+content:''
+
+}
+@keyframes fetcher{
+0%{content:'live fetch'}
+100%{content:''}
+}
+@keyframes famfetcher{
+0%{content:'WSC fetch'}
+100%{content:''}
+
+}
+</style>
+<style>
+.tooltip-word{
+color:rgb(97, 97, 97);
+z-index: 1 !important;
+cursor: pointer;
+pointer-events: all;
+z-index: 999999999999999999999999999!important;
+
+}
+.tooltip-word span{
+color:rgb(40, 40, 139);
+z-index: 999999999999999999999999999999999999999999999999999999999 !important;
+background-color: white;
+cursor: pointer;
+position:absolute !important;
+font-size: 16px;
+border-radius:20px;
+height:fit-content;
+z-index: 999999999999999999999999999!important;
+padding:10px;
+margin-left:-70px;
+box-shadow: 2px 5px 6px rgba(0, 0, 0, 0.505);
+margin-top:-60px;
+
+}
+
+.tooltip-text{
+z-index: 1;
+cursor: pointer;
+pointer-events: none;
+color:rgb(189, 88, 21);
+font-size: 16px;
+text-align: left;
+}
+
+.tooltip-text span{
+z-index: 999999999999999999999999999!important;
+cursor: pointer;
+pointer-events: none;
+
+}
+
+</style>
+<style>
+.embodiment{
+width:90vw; display: block;padding: 2vw; margin-left: 2.5vw;
+}
+.header{
+z-index: 99 !important; margin-bottom:3vw; color:white !important; font-family: 600;text-shadow: -2px 8px 8px black; text-align: center; width:55vw;float:left; 
+}
+.laGrid {
+font-size: 12px;
+}
+.panel{
+font-size: 14px;
+}
+.accordion{
+font-size: 14px;
+
+}
+.bodytext{
+font-size: 18px;
+
+}
+.bodytextremarks{
+font-size: 18px;
+
+}
+.entitled{
+font-size: 18px;
+
+}
+.topline{
+font-size: 12px;
+
+}
+.accordion button{
+font-size: 14px;
+
+}
+@media screen and (min-width: 320px) {
+.laGrid  {
+font-size: calc(12px + 6 * ((100vw - 320px) / 680));
+}  
+.panel {
+font-size: calc(14px + 6 * ((100vw - 320px) / 680));
+}
+.entitled {
+font-size: calc(18px + 6 * ((100vw - 320px) / 680));
+}
+.topline {
+font-size: calc(12px + 6 * ((100vw - 320px) / 680));
+}
+.accordion {
+font-size: calc(14px + 6 * ((100vw - 320px) / 680));
+}
+.bodytext {
+font-size: calc(18px + 6 * ((100vw - 320px) / 680));
+line-height: calc(18px + 6 * ((100vw - 320px) / 680));
+}
+.bodytextremarks {
+font-size: calc(18px + 6 * ((100vw - 320px) / 680));
+}
+}
+@media screen and (min-width: 1000px) {
+.laGrid  {
+font-size: 22px;
+}
+.panel {
+font-size: 22px;
+}
+.accordion {
+font-size: 22px;
+}
+.bodytext {
+font-size: 26px;
+}
+.bodytextremarks {
+font-size: 26px;
+line-height: 26px
+}
+.entitled {
+font-size: 28px;
+}
+}
+
+.laGrid{
+display:grid; grid-template-columns: repeat(7, 14.2%);
+overflow: hidden;width:100%
+}
+.gc{ width:100%;overflow: hidden;border-bottom: 2px solid black;padding:1px; border-right:1px solid black; text-align: center;
+
+}
+.Grid_box{
+width:100% !important; border:2px solid black; height:fit-content;overflow: hidden; box-sizing: border-box;
+}
+.btn_popup{
+position:fixed;
+display: block;
+box-sizing: border-box;
+}
+.header1{
+  background-image: url(/HTMLS/AM/ozzy.JPG);background-repeat:no-repeat; text-shadow: -2ps 8px 8px black; box-shadow: -2px 5px 5px rgba(0, 0, 0, 0.639); background-size: 500px 300px;margin-bottom:0.5vw; text-align: center;font-weight: 600; animation:  moveheader 30s ease-in-out alternate-reverse;
+  animation-iteration-count:infinite; background-color: black;
+}
+@keyframes moveheader{
+  0%{
+    background-position: 0% -10%;
+    text-shadow: -2px 8px 8px black;
+  }
+  100%{
+    background-position: 38% 19%;
+    text-shadow: 2px 8px 8px black;
+  }
+}
+</style>
+
+<body>
+
+<div class="btn_popup" style="position:fixed !important; box-sizing: border-box;z-index: 999999999999;"></div>
+<div  class="image-set" >
+<a class="gallery anim3 btn-right" data-magnify="gallery" data-src="" data-caption="move, zoom, resize" data-group="a" href="/images/am/oztira-hick 2.webp" style="top:15px !important; position: fixed !important;">Figs 23-28</a>
+</div>
+<div class="embodiment" style="transform: scale(0.9);">
+
+<!--TOP HEADING-->
+<div style="width:90%;margin-top:-30px;text-align: center;">
+<a class="topline">A digitization of </a>
+<br><a class="entitled">"NEW TASMANIAN SPIDERS OF THE FAMILIES ARCHAEIDAE, CYCLOCTENIDAE, AMAUROBIIDAE AND MICROPHOLCOMMATIDAE"</a> 
+<p class="topline">1981 (pages 61 - 65)<br>  by V Hickman <a class="topline" style="display:inline" href="https://eprints.utas.edu.au/14135/4/1981_Hickman_spiders.pdf">link here</a></p>
+</div>
+
+<!--GENEREAL Amaurobiidae description-->
+<button class="accordion" style="box-shadow: -1px 5px 12px rgba(0, 0, 0, 0.669);margin:1vw; width:90vw; transform: translateX(-2%);">General Amaurobiidae description by Hickman</button>
+<div class="panel" style="border:2px solid black;transform: translateX(-4%) translateY(2vw); box-shadow: -2px 8px 8px rgba(0, 0, 0, 0.573);">
+<div class="bodytext">
+<p>
+This family was established by Thorell (1870) and for many years has included only cribellate forms. Since Lehtinen (1967) published his comprehensive study of the classi- fication of cribellate spiders the cribellate condition can no longer be regarded as diagnostic of the family and many non-cribellate spiders must be included in it. Forster and Wilton (1973) considered that the family should be limited to those genera, which have a simple tracheal system and a sclerotized plate-like median apophysis. In New Zealand most members of this group are ecribellate and include seven genera, among which is the genus Otira. This genus contains forms having the sensory organ known as a tarsal rod. The finding of a Tasmanian species with such an organ appears worth recording.
+
+
+</p></div>
+</div>
+
+<!--OZTIRA BOX HEADING-->
+<div class="headers" style="float:left; color:white;margin-right: 2vw; "><br>
+<div class="header1" style="">
+
+<a class="topline" style="text-shadow: -2px 8px 8px black;text-align: center;padding:15px;margin-top:30px; padding-top:30px">Originally listed as Otira affinis</a>
+<p class="get_gen_spec" alt="spidername" style="font-size:5vw !important;text-shadow: -2px 8px 8px black;padding:10px; mix-blend-mode:difference;">sp:022991</p>
+<div class="bodytext" style="text-shadow: -2ps 8px 8px black;filter: drop-shadow(2px 2px 2px rgba(0, 0, 0, 0.474));">
+  <p class="get_family" style="text-shadow: -2px 8px 8px black;padding:10px;  mix-blend-mode:difference;" >sp:022991</p>
+<div style="font-size: 12px;text-shadow: none;padding:10px; mix-blend-mode:difference;">Image: Milledge</div>
+</div>
+</div>
+</div>
+
+
+<div class="bodytext">
+<p>
+All measurements are in mm<br>
+Carapace light brown with dark lateral margins. Black radial markings on thorax and a dark medial line from AME to thoracic fovea.
+
+Chelicerae, maxillae, labium, sternum and legs light brown. Brown bands on tibiae and metatarsi.     
+
+Abdomen greyish brown with a dorsal median row of five pairs of cream spots, the hind pair being joined together. Sides and ventral surface of abdomen pale brown.
+</p>
+</div>
+
+<!--ACCORDION - MALE-->
+<div class="acc_float" style="width:45%;float:right; top:0;margin-top:-3vw;padding:2vw;justify-content: center;justify-items: center;align-items: center; align-content: center;">
+<button class="accordion" style="box-shadow: -1px 5px 12px black;width:100%;float:right;margin-top:2vh">Male measurement table and spines</button>
+<div class="panel" style="border:2px solid black;justify-content: center;justify-items: center;align-items: center; align-content: center; transform: translateX(-51vw) translateY(2vw); box-shadow: -2px 8px 8px rgba(0, 0, 0, 0.573); padding:10px">
+
+Body length = 2.50, 
+Length of carapace	= 1.32, 
+Width of carapace =	0.97, 
+Length of abdomen =	1.12, 
+Width of abdomen =	0.77. 
+<div class="Grid_box">
+<div class="laGrid">
+<div class="gc">Leg</div>
+<div class="gc">Femur</div>
+<div class="gc">Patella</div>
+<div class="gc">Tibia</div>
+<div class="gc">Meta tarsus</div>
+<div class="gc">Tarsus</div>
+<div class="gc">Total</div>
+
+<div class="gc">1</div>
+<div class="gc">0.96</div>
+<div class="gc">0.41</div>
+<div class="gc">0.97</div>
+<div class="gc">0.7</div>
+<div class="gc">0.55</div>
+<div class="gc">3.59</div>
+
+<div class="gc">2</div>
+<div class="gc">0.86</div>
+<div class="gc">0.41</div>
+<div class="gc">0.71</div>
+<div class="gc">0.52</div>
+<div class="gc">0.48</div>
+<div class="gc">2.98</div>
+
+<div class="gc">3</div>
+<div class="gc">0.75</div>
+<div class="gc">0.3</div>
+<div class="gc">0.58</div>
+<div class="gc">0.79</div>
+<div class="gc">0.47</div>
+<div class="gc">2.89</div>
+
+<div class="gc">4</div>
+<div class="gc">1.27</div>
+<div class="gc">0.41</div>
+<div class="gc">1.1</div>
+<div class="gc">1.23</div>
+<div class="gc">0.69</div>
+<div class="gc">4.7</div>
+
+<div class="gc">Palp</div>
+<div class="gc">0.48</div>
+<div class="gc">0.21</div>
+<div class="gc">0.08</div>
+<div class="gc">-</div>
+<div class="gc">0.49</div>
+<div class="gc">1.26</div>
+
+</div>
+
+</div>
+
+
+Spines are as follows but show some variation in the specimens and also on left and right sides of the one specimen. First leg. Femur dorsal 1-1-1, prolateral 0, retro- lateral 0, ventral 0. Patella dorsal 1 apical, elsewhere 0. Tibia dorsal 1 basal, prolateral 1-1, retrolateral 0, ventral 2-2. Metatarsus dorsal 0, prolateral 1 apical, retrolateral 0, ventral 2-2-2. Second leg. Femur dorsal 1-1-1, prolateral 0, retro- lateral 1, ventral 0. Patella dorsal 1-1, elsewhere 0. Tibia dorsal 0, prolateral 1-1, retrolateral 1-1, ventral 2-2. Metatarsus dorsal 0, prolateral 1-2, retrolateral 0, ventral 2-2-2. Tarsus 0. Third leg. Femur dorsal 1-1-1, prolateral 1 apical, retrolateral 1 apical, ventral 0, Patella dorsal 1-1, elsewhere 0. Tibia dorsal 0-1, Metatarsus dorsal 1-0, prolateral 1-1, Fourth leg. Femur dorsal 1-1-1, prolateral 1-1, retrolateral 1-1, ventral 0-1. retrolateral 1-1-1, ventral 2-2-2. Tarsus 0.1 apical, retrolateral 1 apical, ventral 0. Patella dorsal 0-1, elsewhere 0. Tibia dorsal 1-1, prolateral 1-1, retrolateral 1-1, ventral 2-2-2. Metatarsus dorsal 2-2-2, prolateral 1-1, retrolateral 1-1-1, ventral 2-2-2. Tarsus 0.
+
+
+</div>
+</div>
+
+<div class="bodytext">
+<p>
+Shape of carapace oval, widest between second coxae, narrowed in front to about half maximum width. Fovea longitudinal. Ocular area longer than wide in ratio 6:5. Eight eyes in two strongly procurved rows, the hind row longer than front row in ratio 25:13. Ratio of eyes AME: ALE: PME: PLE 1:4:6:6. 
+The procurvature of hind row is so great that PLE are almost in front of PME. Pigmentation of rims surrounding eyes is so extensive that the ocular area is mainly black (fig.23) 
+
+Chelicerae slightly geniculate, with lateral condyles. Clothed in front with a few long setae. Furrow oblique, promargin with six teeth, the distal four shorter than the others, retromargin with two teeth. Promarginal scopula of ten barbed setae. Fang well curved (fig.24).  Maxillae slightly converging with a dense scopula on inner side of apical half. Apex with a serrula of about 24 teeth. Outer margin slightly curved.
+Labium less than half the length of maxillae; wider than long in ratio 4:3. Front margin slightly excavated, almost straight.
+Sternum shield-shape, straight in front, bluntly pointed between hind coxae. Lightly clothed with barbed hairs that slope inwards.
+</p>
+</div>
+
+<!--JAW 3D-->
+<div class="threeDtext" style="float:left;width:40vw">
+<div class="threeDtext" style="font-size: 12px; float:left;width:40%;border:none;margin-top:-0px">
+3D representation of Fig.24 and cheliceral description<iframe scrolling="no" src="jaw/index.html" style="height:100%; height:30vw;transform: scale(1.4) translateY(-30px)translateX(-10%);float:left "></iframe>
+</div>
+</div>
+
+<div class="bodytext">
+<p>
+Legs in order of length 4.1.2.3; lightly clothed with barbed hairs. Trochanters not notched. Four trichobothria on tibia, metatarsus and tarsus. Sensory rod on all tarsi basal to trichobothria (fig.25). Upper tarsal claws of first and second legs with 7 teeth, those of third and fourth legs with 4 teeth; lower claw of all legs with one tooth.
+
+
+Palp has a pair of short spines on ventral side of trochanter, one 60 pm long and 18 um in maximum width, the other 45 um long and 12 um in greatest width. Each is marked with oblique curved ridges (fig.26). The femur has 1-1 dorsal spines and patella 0-1. Tibia has a group of long bristles on ventral side, and four trichobothria and apophyses on dorsal side (fig.27). The tarsus is spoon-shape, clothed with hairs, and with a few short spines at apex. Genital bulb has a slender terminal apophysis and a narrow elongate conductor, which ends in a small hood-like cover for the short embolus (fig.27).
+
+
+Abdomen oval, integument thin and with barbed hairs. Spinncrets small; anterior pair largest; middle pair fused into one structure with three setae at apex and two spigots on each side; hind pair minute with one spigot. Colulus present and furnished with a few hairs.
+
+</p>
+</div>
+
+<!--ACCORDION FEMALE-->
+<div style="width:auto; display: inline; float: right;width:50%; padding:1vw;margin-right:0vw;justify-content: center;justify-items: center;align-items: center; align-content: center;">
+<button class="accordion" style="box-shadow: -1px 5px 12px rgba(0, 0, 0, 0.669);margin:1vw; width:100%;display: inline;">Female measurement table and spines</button>
+<div class="panel" style="border:2px solid black;transform: translateX(-48vw) translateY(2vw); box-shadow: -2px 8px 8px rgba(0, 0, 0, 0.573);padding-bottom: 2vw;padding-top: 2vw;">
+Body length = 2.51, 
+Length of carapace	= 1.31, 
+Width of carapace =	0.97, 
+Length of abdomen =	1.25, 
+Width of abdomen =	0.80. 
+
+<div class="Grid_box" style="margin-left:0px">
+<div class="laGrid">
+<div class="gc">Leg</div>
+<div class="gc">Femur</div>
+<div class="gc">Patella</div>
+<div class="gc">Tibia</div>
+<div class="gc">Meta tarsus</div>
+<div class="gc">Tarsus</div>
+<div class="gc">Total</div>
+
+<div class="gc">1</div>
+<div class="gc">1.03</div>
+<div class="gc">0.45</div>
+<div class="gc">0.89</div>
+<div class="gc">0.68</div>
+<div class="gc">0.48</div>
+<div class="gc">3.53</div>
+
+<div class="gc">2</div>
+<div class="gc">0.90</div>
+<div class="gc">0.42</div>
+<div class="gc">0.68</div>
+<div class="gc">0.68</div>
+<div class="gc">0.48</div>
+<div class="gc">3.16</div>
+
+<div class="gc">3</div>
+<div class="gc">0.82</div>
+<div class="gc">0.40</div>
+<div class="gc">0.55</div>
+<div class="gc">0.78</div>
+<div class="gc">0.48</div>
+<div class="gc">3.03</div>
+
+<div class="gc">4</div>
+<div class="gc">1.16</div>
+<div class="gc">0.41</div>
+<div class="gc">1.92</div>
+<div class="gc">1.13</div>
+<div class="gc">0.66</div>
+<div class="gc">4.28</div>
+
+<div class="gc">Palp</div>
+<div class="gc">0.46</div>
+<div class="gc">0.25</div>
+<div class="gc">0.25</div>
+<div class="gc">-</div>
+<div class="gc">0.48</div>
+<div class="gc">1.44</div>
+
+</div>
+
+</div>
+Spines show some differences in number and distribution. First leg. Femur dorsal 1-1, prolateral 0-1. Patella dorsal 1-1. Tibia dorsal 0, prolateral 0, retrolateral 0, ventral 2-1p-2-2. Metatarsus dorsal 0, prolateral 1-1, retrolateral 0, ventral 2-2-2. Tarsus 0. Second leg. Femur dorsal 1-1, prolateral o-1, retrolateral 0, ventral 0. Tarsus 0. Patella dorsal 1-1, elsewhere 0. Tibia dorsal 0, prolateral 1-1-1, retro- lateral 0, ventral 1-1-0. Metatarsus dorsal 0, prolateral 1-1, retrolateral 0, ventral 2-2-2. Tarsus 0. Third leg. Femur dorsal 0-1, prolateral 0-1, retrolateral 0, ventral 0. Patella dorsal 1-1, elsewhere 0. Tibia dorsal 0-1, prolateral 1-1, retrolateral 1-1, ventral 1p-1p-2. Metatarsus dorsal 0-1-0. prolateral 1-1-1, retrolateral 1-1, ventral 2-2-1. Tarsus 0. Fourth leg. Femur dorsal 0-1, prolateral 0-1, retrolateral 0-1, ventral 0. Patella dorsal 1-1, elsewhere 0. Tibia dorsal 1-1, prolateral 1-1, retro- lateral 1-1, ventral Ip-1p-2. Metatarsus dorsal 2-2-2, prolateral 1-1, retrolateral 1-1, ventral 2-2-1. Tarsus 0.
+<br><br>
+Palp nearly as long as carapace; clothed with barbed hairs. Spines as follows:- Femur dorsal 0-1-1, elsewhere 0. Patella dorsal 1-1. Tibia dorsal 1-1, prolateral 1, clsewhere 0. Tarsus dorsal 1-1, prolateral 1-1-1, retrolateral 1-1-1, ventral 1-1. Four trichobothria on tibia and three on tarsus. 
+
+
+
+
+</div>
+</div>
+
+<div class="bodytext">
+<p>
+Female resembles male in colour and markings and in most features. Form of epigynum as seen in transparent preparations is shown in fig.28. Spinnerets small; anterior pair two-segmented and with about six spigots. Middle pair 60 um long, fused together to form a single domeshape structure with three setae at the apex and two spigots at each side. Hind spinnerets about 57 um long, conical, with one spigot and a long seta. Colulus and a small tracheal spiracle present. Claw with three teeth.
+
+
+<br><br>
+Type locality: Strathgordon 1 male (holotype), 1 female (paratype), 2 female (paratypes) 16.5.1978 (J.L. Hickman). Other localities in southwestern Tasmania 26 female and 142 immature specimens, Jan-March 1976 and 1977 (C. Howard, I. Hill).
+
+<br><br>
+Habits: The spider occurs in moss and litter in rain-forest areas. Specimens kept in captivity spun no webs and made no egg-sacs during four weeks in April and May. Males appear in late Autumn.
+</p>
+
+<div class="bodytextremarks">
+<div class="bodytext" style="display: inline;">
+<p style="display:inline;">
+Remarks:- Otira affinis [</p></div>
+<div class="bodytext" style="display: inline;">
+<p class="get_gen_spec" style="display: inline;">sp:022991</p></div>
+
+<div class="bodytext" style="display: inline;"><p style="display: inline;">] resembles other members of the genus in having a tarsal rod instead of the usual pedal organ or drum, a similar arrangement of the eyes, the same general form of the epigynum and the peculiar paired spines on the trochanter of the male palp. It differs in having the tarsal rod basal instead of distal to the tarsal trichobothria, and also in the form of the embolus of the genital bulb.
+
+</p></div>
+</div>
+</div>
+
+</div>
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+<br><br>
+
+</p>
+</div>
+<script src="/js/jquery.min.js"></script>
+<script src="/js/vue.min.js"></script>
+<script src="/js/jquery.magnify.js"></script>
+<script>
+async function fetchTaxonomyData() {
+const csvUrl = "https://docs.google.com/spreadsheets/d/e/2PACX-1vT5ZziHAsffXxHzlL5hDNG6O5pBf3NXItfj7RKM06-LT8XCLB7wjOSpv3YhvSB-Qrtcb_YEDhvjclaE/pub?gid=1793549244&single=true&output=csv";
+const response = await fetch(csvUrl);
+const data = await response.text();
+return parseCSV(data);
+}
+
+function parseCSV(data) {
+const rows = data.split("\n").map(row => row.split(","));
+
+// Skip the first row (headers) and extract relevant columns
+const entries = rows.slice(1).map(row => ({
+family: row[0]?.trim(),
+genus: row[1]?.trim(),
+species: row[2]?.trim(),
+speciesNumber: row[12]?.replace(/sp:/, '').trim().padStart(6, '0'), 
+}));
+console.log("Extracted Species Numbers:", entries.map(e => `"${e.speciesNumber}"`));
+console.log("Parsed CSV Entries:", entries); // Debugging log
+return entries;
+}
+
+function updateTaxonomyFields(entries) {
+document.querySelectorAll("p").forEach(p => {
+let text = p.innerText.trim();
+console.log("Processing:", text);
+
+const match = text.match(/sp:(\d+)/);
+if (match) {
+const speciesNum = match[1];
+const entry = entries.find(e => e.speciesNumber === speciesNum);
+
+if (entry) {
+if (p.classList.contains("get_family")) p.innerText = entry.family;
+if (p.classList.contains("get_genus")) p.innerText = entry.genus;
+if (p.classList.contains("get_species")) p.innerText = entry.species;
+if (p.classList.contains("get_fam_gen_spec")) p.innerText = `${entry.family} ${entry.genus} ${entry.species}`;
+if (p.classList.contains("get_gen_spec")) p.innerText = `${entry.genus} ${entry.species}`;
+} else {
+p.innerText = `Unknown Species (${speciesNum})`;
+}
+console.log("Checking for species:", speciesNum, "Found:", entry);
+
+}
+});
+
+}
+
+async function init() {
+const entries = await fetchTaxonomyData();
+updateTaxonomyFields(entries);
+}
+
+init();
+</script>
+
+</body>
+
+
+<script>
+var acc = document.getElementsByClassName("accordion");
+var i;
+
+for (i = 0; i < acc.length; i++) {
+acc[i].addEventListener("click", function() {
+/* Toggle between adding and removing the "active" class,
+to highlight the button that controls the panel */
+this.classList.toggle("active");
+
+/* Toggle between hiding and showing the active panel */
+var panel = this.nextElementSibling;
+if (panel.style.display === "inline-block") {
+panel.style.display = "none";
+} else {
+panel.style.display = "inline-block";
+panel.style.width = "90vw";
+
+}
+
+});
+}
+</script>
+
+</html>

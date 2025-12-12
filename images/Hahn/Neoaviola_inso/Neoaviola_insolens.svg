@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Generator: Adobe Illustrator 24.0.1, SVG Export Plug-In . SVG Version: 6.00 Build 0)  -->
+
+<svg
+   version="1.1"
+   id="Layer_1"
+   x="0px"
+   y="0px"
+   viewBox="0 0 500 500"
+   style="enable-background:new 0 0 500 500;background-color:white"
+   xml:space="preserve"
+   sodipodi:docname="Neoaviola_insolens.svg"
+   inkscape:version="1.4 (86a8ad7, 2024-10-11)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"><defs
+   id="defs14">
+   
+   
+   <rect
+     x="5.2856819" y="5.2856819" width="484.52084" height="53.444117" id="rect24" />
+     
+     
+     <rect x="332.41066" y="383.50559" width="152.69748"
+     height="50.507627"
+     id="rect23" />
+     
+     <rect
+     x="12.458472"
+     y="470.93023"
+     width="463.45515"
+     height="37.790698"
+     id="rect21" />
+     
+     <rect
+     x="9.551495"
+     y="435.21595"
+     width="500.26562"
+     height="51.495017"
+     id="rect17" /><filter
+     style="color-interpolation-filters:sRGB;"
+     inkscape:label="Drop Shadow"
+     id="filter15"
+     x="-0.016941176"
+     y="-0.01125"
+     width="1.048"
+     height="1.031875"><feFlood
+       result="flood"
+       in="SourceGraphic"
+       flood-opacity="0.498039"
+       flood-color="rgb(0,0,0)"
+       id="feFlood14" /><feGaussianBlur
+       result="blur"
+       in="SourceGraphic"
+       stdDeviation="3.000000"
+       id="feGaussianBlur14" /><feOffset
+       result="offset"
+       in="blur"
+       dx="6.000000"
+       dy="6.000000"
+       id="feOffset14" /><feComposite
+       result="comp1"
+       operator="in"
+       in="flood"
+       in2="offset"
+       id="feComposite14" /><feComposite
+       result="comp2"
+       operator="over"
+       in="SourceGraphic"
+       in2="comp1"
+       id="feComposite15" /></filter><filter
+     style="color-interpolation-filters:sRGB;"
+     inkscape:label="Drop Shadow"
+     id="filter23"
+     x="-0.027787879"
+     y="-0.021565063"
+     width="1.0787323"
+     height="1.061101"><feFlood
+       result="flood"
+       in="SourceGraphic"
+       flood-opacity="0.498039"
+       flood-color="rgb(0,0,0)"
+       id="feFlood22" /><feGaussianBlur
+       result="blur"
+       in="SourceGraphic"
+       stdDeviation="3.000000"
+       id="feGaussianBlur22" /><feOffset
+       result="offset"
+       in="blur"
+       dx="6.000000"
+       dy="6.000000"
+       id="feOffset22" /><feComposite
+       result="comp1"
+       operator="in"
+       in="flood"
+       in2="offset"
+       id="feComposite22" /><feComposite
+       result="comp2"
+       operator="over"
+       in="SourceGraphic"
+       in2="comp1"
+       id="feComposite23" /></filter></defs><sodipodi:namedview
+   id="namedview14"
+   pagecolor="#ffffff"
+   bordercolor="#000000"
+   borderopacity="0.25"
+   inkscape:showpageshadow="2"
+   inkscape:pageopacity="0.0"
+   inkscape:pagecheckerboard="0"
+   inkscape:deskcolor="#d1d1d1"
+   inkscape:zoom="1.7027131"
+   inkscape:cx="269.56978"
+   inkscape:cy="327.41863"
+   inkscape:window-width="1788"
+   inkscape:window-height="1377"
+   inkscape:window-x="319"
+   inkscape:window-y="177"
+   inkscape:window-maximized="0"
+   inkscape:current-layer="Layer_1"
+   inkscape:export-bgcolor="#fffffff5" />
+<style
+   type="text/css"
+   id="style1">
+	.st0{fill:none;}
+	.st1{fill:#0814F7;}
+	.st2{font-family:'MyriadPro-Regular';}
+	.st3{font-size:14px;}
+	.st4{fill:#0841F9;}
+	.st5{fill:#0808F7;}
+	.st6{font-size:16px;}
+	.st7{fill:#1206FC;}
+	.st8{fill:#0025FF;}
+	.st9{font-size:11px;}
+</style>
+
+
+<rect
+   x="27"
+   y="7.9"
+   class="st0"
+   width="451"
+   height="274.6"
+   id="rect1" />
+
+
+
+
+
+<rect
+   x="12"
+   y="440.5"
+   class="st0"
+   width="474"
+   height="72"
+   id="rect7" />
+
+
+
+<rect
+   x="273.3"
+   y="376.7"
+   class="st0"
+   width="187.7"
+   height="37.3"
+   id="rect10" />
+
+
+<image
+   width="268.22308"
+   height="379.71545"
+   preserveAspectRatio="none"
+   style="enable-background:new 0 0 500 500;image-rendering:optimizeQuality;opacity:0.39"
+   xlink:href="Neoaviola_insolens_Butler_1929_2.webp"
+   id="image1-4"
+   x="6.0956049"
+   y="50.222172" />
+   
+   <image
+   width="187.39484"
+   height="335.92361"
+   preserveAspectRatio="none"
+   xlink:href="Rinawa_Forster_similar_to_Neoaviola1.webp"
+   id="image1-0"
+   x="312.48621"
+   y="73.243469"
+   style="opacity:0.441" />
+<a
+   id="a25"
+   xlink:href="https://archive.org/details/brignoli-1986"
+   target="new"
+   transform="matrix(0.96782858,0,0,1,-19.596614,0)"><text
+     xml:space="preserve"
+     id="text17"
+     style="text-align:start;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect17);display:inline;fill:#000000"
+     transform="translate(37.343805,19.061252)"><tspan
+       x="9.5507812"
+       y="446.1353"
+       id="tspan2"><tspan
+   style="fill:#0000ff"
+   id="tspan1">Brignoli (1986 paper)</tspan> noted possible synonymy with  ‘Rinawa Forster’ as </tspan></text></a><a
+   id="Take_me_there"
+   xlink:href="https://otagomuseum.nz/assets/publications/Spiders-of-New-Zealand-Part-3-Forster.pdf"
+   target="_new"
+   inkscape:highlight-color="#b7005e"
+   onclick="red black 5px"
+   transform="translate(52.856819,2.3491919)"><text
+     xml:space="preserve"
+     id="text21"
+     style="text-align:start;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect21);display:inline;fill:#000000"><tspan
+       x="12.458984"
+       y="481.84819"
+       id="tspan4">described by <tspan
+   style="fill:#0000ff"
+   id="tspan3">Forster in ‘Spiders of New Zealand, Vol 3</tspan></tspan></text></a>
+   
+   <image
+   width="259.10577"
+   height="333.87335"
+   preserveAspectRatio="none"
+   style="filter:url(#filter23);image-rendering:optimizeQuality"
+   xlink:href="814390E8.webp"
+   id="image1"
+   x="141.96371"
+   y="67.682922"
+   transform="matrix(1,0,0,1.0547059,-12.333258,-13.292837)" /><text
+   xml:space="preserve"
+   id="text23"
+   style="text-align:start;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect23);display:inline;fill:#000000"
+   transform="translate(31.714091,23.491919)"><tspan
+     x="332.41016"
+     y="394.42436"
+     id="tspan5">Rinawa Forster</tspan></text><a
+   id="a15"
+   xlink:href="https://it.wikipedia.org/wiki/Specie_di_Hahniidae#/media/File:Hahnia_helveola1.jpg"
+   target="new"
+   transform="matrix(0.64130887,0,0,0.76445264,-17.685957,124.81393)"><text
+     id="text14"
+     onclick="&lt;a href=&quot;www.google.com&quot; target=&quot;_new&quot;&gt;&lt;/a&gt;"
+     x="296.89401"
+     y="388.64893"><tspan
+       x="296.89401"
+       y="388.64893"
+       class="st8 st2 st9"
+       id="tspan11">Image used is ‘Hahnia helveola’, </tspan><tspan
+       x="291.09399"
+       y="401.84894"
+       class="st8 st2 st9"
+       id="tspan12">from_Zoologische_Staatssammlu</tspan><tspan
+       x="444.79401"
+       y="401.84894"
+       class="st8 st2 st9"
+       id="tspan13">-</tspan><tspan
+       x="317.99402"
+       y="415.04892"
+       class="st8 st2 st9"
+       id="tspan14">ng_Muenchen on Wiki</tspan></text></a><a
+   id="a26"
+   xlink:href="https://archive.org/details/butler-1929"
+   target="new"
+   transform="matrix(0.89408508,0,0,1.0651106,-7.7989621,-1.7329212)"><text
+     xml:space="preserve"
+     id="text24"
+     style="text-align:start;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect24);display:inline;fill:#000000"
+     transform="translate(15.269748,10.571364)"><tspan
+       x="5.2851562"
+       y="16.203658"
+       id="tspan7"><tspan
+   style="fill:#0000aa"
+   id="tspan6">Butler’s  1929 description </tspan>of this species was from a dead, poorly preserved, colour </tspan><tspan
+       x="5.2851562"
+       y="31.203658"
+       id="tspan8">bleached specimen.  No important species-identifying morphology was established</tspan></text></a></svg>

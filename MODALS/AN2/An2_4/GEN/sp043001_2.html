@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+<meta charset="UTF-8">
+<title>gen:03946</title>
+<!---->
+<link href="/CSS/tooltop_accordion_zoom.css" rel="stylesheet">
+<!--
+<link href="https://kre8.github.io/SpidGuid/CSS/tooltop_accordion_zoom.css" rel="stylesheet">-->
+
+<!--
+<script src="https://kre8.github.io/SpidGuid/js/tooltip_dictionary.js"></script>-->
+<script src="/js/tooltip_dictionary.js"></script>
+<style>
+        .tile {
+width: 100%;
+height: 100%;
+margin: auto;
+transition: all 500ms ease-in-out;
+pointer-events: all;
+background-color: white;
+}
+.tiles {
+
+
+cursor: crosshair;
+transition: all 500ms ease-in-out;
+transform: scale(1);
+transform-origin: 0% 0%;
+transform-style: preserve-3d;
+
+pointer-events: all;
+margin: auto;
+margin-left:0vw;
+background-color: white;
+background-size: contain;
+background-repeat: no-repeat;
+background-position: center center;
+animation:fade 3s ease-in-out;
+border:2vw solid white;
+}
+.tiles:hover {
+transform: scale(2);
+transition: unset;
+
+
+}
+.tilefiles {
+
+
+cursor: crosshair;
+transition: all 500ms ease-in-out;
+transform: scale(1);
+transform-origin: 0% 0%;
+transform-style: preserve-3d;
+
+pointer-events: all;
+margin: auto;
+background-size: contain;
+background-repeat: no-repeat;
+background-position: center center;
+animation:fade 3s ease-in-out;
+
+justify-content: center;
+justify-items: center;
+}
+.tilefiles:hover{
+
+transition: 500ms ease;  
+}
+    body{
+    padding-right:4vw;
+    padding-left:2vw
+    
+    }
+    
+    .H_image{
+    content:'Hickman';
+    color:black;
+    font-size: 12px;
+    float:right !important; 
+    width:45vw; height: 60vw;padding-right: 1vw;
+    background-image: url(https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnK9ndzsrJjmBbkIsdD6QfxAQaatpC2stXBk5m-qOTEXuO5Wm02ypJ3ND0wc4ME7b3sgX5nLfDfKh35GlqMwOzXdzUaYmVaWsucnicsr7ytaElwLC0FwN5IH-lr2lHxmRj_XP8ZSX-kDK9U1f0IeL_YRVi2hT8ZBR_eSe-l8ZhrTezjeUH2d-auV2XDlk/s2480/Teg_dom_commonspidersoftasmania_v_hickman.webp);
+    background-size: contain;
+    background-repeat: no-repeat;
+    margin-left: 50vw;
+    background-color: white;
+    padding:1vw;
+    background-position: 0% 40%;
+    }
+    .H_image::after{
+    content:'Hickman';
+    color:black;
+    font-size: 12px;
+    text-align: center;
+    clear: both;
+    }
+    
+    .main_text{
+    padding-right:6vw;
+    padding-left: 2vw;   
+    width:80vw;z-index: 1 !important;
+    margin-left:7.5vw
+    }
+    
+    .tooltip-word{
+    color:rgb(95, 85, 85);
+    transition: all 450ms ease-in-out;
+    z-index: 1 !important;
+    }
+    
+    .tooltip-word span{
+    position:absolute;
+    color:rgb(40, 40, 139);
+    transition: all 350ms ease-in-out;
+    padding:5px;
+    font-style: italic;
+    width:fit-content;
+    background: #827914;
+    background: linear-gradient(1deg,rgba(130, 121, 20, 1) 0%, rgba(240, 225, 117, 1) 26%, rgba(255, 247, 247, 1) 67%, rgba(255, 247, 156, 1) 100%);
+    max-width: 30vw;
+    min-width: 20vw;
+    z-index: 999999999999999 !important;
+    box-shadow: 1px 5px 8px black;
+    text-align: center;
+    animation:glow 1s ease-in-out ;
+    pointer-events: none;
+    animation-timing-function: cubic-bezier(0.075, 0.82, 0.165, 1);
+    border-radius: 10px; transform: translateX(-40px);
+    }
+    
+    @keyframes glow{
+    0%{background: #827914;
+    background: linear-gradient(0deg,rgba(130, 121, 20, 1) 79%, rgba(240, 225, 117, 1) 100%, rgba(255, 247, 247, 1) 100%, rgba(255, 247, 156, 1) 90%);
+    transform: scale(0.5);}
+    100%{background: #827914;
+    background: linear-gradient(1deg,rgba(130, 121, 20, 1) 0%, rgba(240, 225, 117, 1) 26%, rgba(255, 247, 247, 1) 67%, rgba(255, 247, 156, 1) 100%);
+    transform: scale(1) translateX(-40px);}
+    }
+    
+    @media screen and (min-width: 220px) {
+    p {
+    font-size: calc(18px + 6 * ((100vw - 320px) / 680));
+    line-height: 25px;
+    } 
+    .main_text{
+    font-size: calc(18px + 6 * ((100vw - 320px) / 680));
+    line-height: 25px;
+    }
+    }
+    
+    @media screen and (min-width: 1000px) {
+    p {
+    font-size: calc(16px + 6 * ((100vw - 320px) / 680));
+    line-height: 25px;
+    } 
+    .main_text{
+    font-size: calc(16px + 6 * ((100vw - 320px) / 680));
+    line-height: 25px;
+    
+    }
+
+    }
+        .headingtwo{
+        width:100%;
+        text-align: center;
+        font-weight: 900;
+    }
+    .headingthree{
+        width:100%;
+        text-align: center;
+        font-weight: 300;
+    }
+    .tiny{
+        text-align: center;
+        font-size: 12px;
+        border-bottom: 2px solid black;
+    }
+    </style>
+    <style>
+.miniaccordion_item::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.miniaccordion_title::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.miniaccordion__item {
+margin: 5px auto;
+background-color: rgba(255, 192, 203, 0);
+}
+.miniaccordion__item .miniaccordion__title {
+position: relative;
+display: block;
+padding: 13px 60px 15px 13px;
+margin-bottom: 2px;
+color: #202020;
+font-size: 28px;
+text-decoration: none;
+background-color: #eaeaea;
+border-radius: 3px;
+-webkit-transition: background-color 0.2s;
+transition: background-color 0.2s;
+cursor: pointer;
+}
+.miniaccordion__item .miniaccordion__title:hover {
+
+transition: all 0.5s ease-out;
+}
+.miniaccordion__item .miniaccordion-active {
+background-color: #3d538379;
+}
+
+.miniaccordion__title .miniaccordion-active {
+color:white
+}
+.miniaccordion__item .miniaccordion__title .miniaccordion__arrow {
+position: absolute;
+top: 13px; right: 10px;
+display: inline-block;
+vertical-align: middle;
+width: 30px;
+height: 30px;
+text-align: center;
+color: #ffeaea;
+line-height: 30px;
+font-size: 20px;
+font-weight: 700;
+margin-right: 5px;
+background-color: #eafdaa00;
+border-radius: 50%;
+-webkit-transition: all 0.2s ease-out;
+transition: all 0.2s ease-out;
+}
+
+
+.miniaccordion__item .miniaccordion__title{
+text-shadow: -1px 2px 2px rgba(0, 0, 0, 0.648);
+color: #5b5b5b;
+font-weight: 900;
+
+}
+.miniaccordion__item .miniaccordion__rotate {
+transform: rotate(225deg);
+}
+.miniaccordion__item .miniaccordion__content {
+padding: 30px;
+margin-bottom: 2px;
+font-size: 14px;
+display: none;
+background-color: #f3f3f3;
+
+}
+.miniaccordion__item .miniaccordion__arrow-item {
+font-weight: 700;
+}
+.modal-container::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.modal-content::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+/*SUB SUB miniACCORDION*/
+.subacc_btn {
+cursor: pointer;
+-moz-user-select: none;
+-webkit-user-select: none;
+-ms-user-select: none;
+user-select: none;
+}
+
+.subacc_btn + .subacc_content {
+display: none;
+}
+
+.subacc_btn.is-open + .subacc_content {
+display: block;
+width:30vw;
+margin-left:-10vw;
+margin-top:50px;
+
+}
+.btnclose{
+    color:white;margin-top:-60px;position: absolute;margin-left: 100px;pointer-events: none;
+}
+.gridder{
+    display:grid; width:100%; border:2px solid black; height:40vh;grid-template-columns: repeat(4, 20vw);
+}
+.gridder .miniaccordion__item{
+    width:100%; position:relative;
+    display: inline-flex;font-size: 12px;
+    
+}
+.gridder .miniaccordion__item .miniaccordion__title{
+background-color: white;height:inherit;
+    font-size: 12px;
+    width:15vw;
+}
+
+
+.gridder .miniaccordion__item .miniaccordion-active {
+background-color: pink;display: inline;width:0px
+}
+.gridder .miniaccordion__content {
+width:70vw; background-color: rgb(238, 255, 192);left:5vw
+}
+.gridder  .miniaccordion__item .miniaccordion__content .miniaccordion-active {
+display:inline-table;
+border:2px solid red
+}
+.gridder .panel {
+width:60vw; background-color: pink !important;display: inline-flex;overflow: visible;left:20vw
+}
+p{
+    padding-left:6vw;
+    padding-right: 3vw;
+}
+/*-------------------------------------*/
+</style>
+</head>
+<body>
+
+<p>
+    Eperiella hastings, sp. nov.<br><br>
+(Figures 5.103C-D, 5.104-5.105, 5.204)<br><br>
+TYPES: Male holotype from Bug Hole (H-X3), Hastings karst, Tasmania, Australia, from cave wall, 43°23’S, 146°51’E, 21.iv.1988, S. Eberhard (QVM 13:13533); female allotype, same data as holotype (QVM 13: 44521); two female paratypes, same data as holotype (QVM 13: 44522).
+</p>
+<p>
+ETYMOLOGY: The specific epithet is a noun in apposition, taken from the type locality.
+</p>
+<p>
+DIAGNOSIS: Males and females of Eperiella hastings can be distinguished from E. alsophila by the presence of only six vestigial eye spots (Fig. 5.104C). Both sexes can also be recognised by the Tasmanian cave distribution (Fig. 5.204).
+MALE (holotype): Total length 0.77. Carapace 0.41 long, 0.34 wide. 
+</p>
+<p>Abdomen 0.44 long, 0.28 wide. Leg I femur 0.29. Body colour pale cream. Carapace raised anteriorly, not fused to sternum except around petiole; dorsal surface of pars-cephalica slightly convex in lateral view. Eyes reduced to six vestigial eye spots on anterior margin of pars-cephalica. Chelicerae each with bulging anterior projection; promargin with two peg teeth. Legs relatively short (leg I femur - carapace ratio 0.71); macrosetae absent. Abdomen oval, covered with hair-like setae; dorsal scute and lateral sclerotic strips absent. Pedipalpal patella with retrolaterally - directed, hooked lRPA and ornate, ridged cuticular microstructure; tegulum smooth, with curved, marginal ETR; embolus very long (length >> 5x width), coiling 3x around margin of tegulum (Fig. 5.105).
+
+</p>
+
+<p>
+FEMALE (allotype): Total length 0.94. Carapace 0.45 long, 0.32 wide.</p>
+
+<p>
+Abdomen 0.57 long, 0.36 wide. Leg I femur 0.27. Cephalothorax, legs pale tan-yellow;
+abdomen pale cream. Carapace raised anteriorly, not fused to sternum except around petiole; dorsal surface of pars-cephalica slightly convex in lateral view. Eyes reduced to six vestigial eye spots on anterior margin of carapace. Chelicerae without bulging anterior projections; promargin without peg teeth. Legs relatively short (leg I femur - carapace ratio 0.60); macrosetae absent. Abdomen oval, covered with hair-like setae; dorsal scute and lateral sclerotic strips absent. Pedipalp entire, five-segmented. Epigyne with distinctive, ‘drumstick-shaped’ external morphology (Fig. 5.104D); receptacula with globular posterior spermathecae; insemination-ducts coiled around receptacula; fertilisation-ducts ventrally - looped (Figs 5.103C-D).
+</p>
+<p>
+DISTRIBUTION: Known only from the cave Bug Hole in the Hastings karst of southern Tasmania (Fig. 5.204).
+OTHER MATERIAL EXAMINED: None.
+191
+REMARKS: Eperiella hastings is an extremely rare and enigmatic spider from
+the Hastings karst of southern Tasmania (Fig. 5.204). The species has no known close
+relatives in Australasia, and seems congeneric only with E. alsophila from southern
+Chile. The Hastings Caves are home to a significant diversity of troglobitic arthropods
+(Eberhard et al., 1991), and the presence here of this extraordinary species is of the
+greatest biogeographic interest and conservation concern.
+</p>
+
+
+</body>
+<script src="https://kre8.github.io/SpidGuid/js/fetchfam-gen-spec.js"></script>
+</html>

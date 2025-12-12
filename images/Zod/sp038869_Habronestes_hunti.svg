@@ -1,0 +1,297 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+
+<svg
+width="100%" height="100%" viewBox="0 0 500 500" version="1.1" id="svg1" xml:space="preserve" inkscape:version="1.4 (86a8ad7, 2024-10-11)" sodipodi:docname="sp038869_Habronestes_hunti.svg" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" xmlns:svg="http://www.w3.org/2000/svg">
+   
+<sodipodi:namedview
+id="namedview1" pagecolor="#ffffff" bordercolor="#000000" borderopacity="0.25" inkscape:showpageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:deskcolor="#d1d1d1" inkscape:document-units="mm" inkscape:zoom="2.1843715" inkscape:cx="385.23667" inkscape:cy="238.97034" inkscape:window-width="2003" inkscape:window-height="1492" inkscape:window-x="373" inkscape:window-y="0" inkscape:window-maximized="0" inkscape:current-layer="layer1" />
+
+<defs
+id="defs1">
+      <symbol width="400" height="505" viewBox="0 0 400 505" preserveAspectRatio="none" id="image_link"><image x="0" y="0" preserveAspectRatio="none" href="habronestes_hunti_cwpaine_ALA.webp">
+  </image>
+  </symbol>
+  <style>
+    #bye_box * {animation: 10000ms linear infinite normal both running;offset-rotate:0deg}
+
+    #bye_box:hover * {animation-play-state:paused}
+
+    @keyframes keyfranimation{0%{opacity:1}10%{opacity:0}50%{opacity:0}59.83%,100%{opacity:1}}
+
+
+    #hello_box * {animation: 10000ms linear infinite normal both running;offset-rotate:0deg}
+
+
+    @keyframes helloanim{0%{opacity:0}10%{opacity:1}50%{opacity:1}59.83%,100%{opacity:0}}
+
+
+    #text2{
+    font-size:53.3333px;line-height:1.2;font-family:'Blackadder ITC';-inkscape-font-specification:'Blackadder ITC';text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect2);display:inline;fill:#483737;stroke-width:7.55906;stroke-linecap:round;stroke-linejoin:round
+    }
+    #text4{
+    font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:53.3333px;line-height:1.2;font-family:Arial;-inkscape-font-specification:Arial;text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect4);display:inline;fill:#2b2200;stroke-width:7.55906;stroke-linecap:round;stroke-linejoin:round
+    }
+    #text8{font-weight:bold;font-size:18.6667px;line-height:1.2;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect8);display:inline;opacity:1;fill:#ececec;fill-opacity:1;stroke:none;stroke-width:1.00157;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1; animation-name: keyfranimation;}
+
+    #rect8-7{
+    text-decoration:underline;text-decoration-line:underline;display:inline;opacity:1;fill:#f9f9f9;fill-opacity:1;stroke:none;stroke-width:1.24312;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;filter:url(#filter13)
+    }
+    #a7{
+    text-decoration:underline;text-decoration-line:underline;display:inline;fill:#241c1c;fill-opacity:1;filter:url(#filter13)"
+    transform="matrix(0.6152681,0,0,1.5764454,283.23752,-215.98759)
+    }
+    #text20{
+      font-weight:bold;font-size:16px;line-height:1.2;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect20);display:inline;opacity:1;fill:#241c1c;fill-opacity:1;stroke:none;stroke-width:1.00157;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+      transform="matrix(1.0925061,0,0,1.4425646,-6.9730024,-267.53804)
+    }
+    #text21{
+      font-weight:bold;font-size:26.6667px;line-height:1.2;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect21);display:inline;opacity:1;fill:#ffe6d5;fill-opacity:1;stroke:none;stroke-width:1.00157;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1
+    }
+    #a7{
+      text-decoration:underline;text-decoration-line:underline;display:inline;fill:#241c1c;fill-opacity:1;filter:url(#filter13)
+    }
+    #rect1{
+      opacity:1;fill:#f9f9f9;fill-opacity:1;stroke:none;stroke-width:1.24312;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1
+    }
+  </style>
+
+<rect x="960.77656" y="842.94547" width="154.08681" height="128.18986" id="rect4" />
+
+<rect x="173.50951" y="1584.8929" width="738.06285" height="201.99615" id="rect2" />
+
+<filter style="color-interpolation-filters:sRGB;" inkscape:label="Drop Shadow" id="filter2" x="-0.055866165" y="-0.1325555" width="1.0987402" height="1.3052793">
+
+<feFlood result="flood" in="SourceGraphic" flood-opacity="0.850980" flood-color="rgb(0,0,0)" id="feFlood1" />
+<feGaussianBlur result="blur" in="SourceGraphic" stdDeviation="4.000000" id="feGaussianBlur1" />
+<feOffset result="offset" in="blur" dx="-3.000000" dy="3.000000" id="feOffset1" />
+<feComposite
+result="comp1"
+operator="in"
+in="flood"
+in2="offset"
+id="feComposite1" /><feComposite
+result="comp2"
+operator="over"
+in="SourceGraphic"
+in2="comp1"
+id="feComposite2" /></filter><filter
+style="color-interpolation-filters:sRGB;"
+inkscape:label="Drop Shadow"
+id="filter6"
+x="-0.060094063"
+y="-0.083214153"
+width="1.10588"
+height="1.1924327"><feFlood
+result="flood"
+in="SourceGraphic"
+flood-opacity="0.850980"
+flood-color="rgb(0,0,0)"
+id="feFlood5" /><feGaussianBlur
+result="blur"
+in="SourceGraphic"
+stdDeviation="4.000000"
+id="feGaussianBlur5" /><feOffset
+result="offset"
+in="blur"
+dx="-3.000000"
+dy="3.000000"
+id="feOffset5" /><feComposite
+result="comp1"
+operator="in"
+in="flood"
+in2="offset"
+id="feComposite5" /><feComposite
+result="comp2"
+operator="over"
+in="SourceGraphic"
+in2="comp1"
+id="feComposite6" /></filter><filter
+style="color-interpolation-filters:sRGB;"
+inkscape:label="Drop Shadow"
+id="filter13"
+x="-0.053761764"
+y="-0.18308128"
+width="1.0947231"
+height="1.4233755"><feFlood
+result="flood"
+in="SourceGraphic"
+flood-opacity="0.850980"
+flood-color="rgb(0,0,0)"
+id="feFlood12" /><feGaussianBlur
+result="blur"
+in="SourceGraphic"
+stdDeviation="4.000000"
+id="feGaussianBlur12" /><feOffset
+result="offset"
+in="blur"
+dx="-3.000000"
+dy="3.000000"
+id="feOffset12" /><feComposite
+result="comp1"
+operator="in"
+in="flood"
+in2="offset"
+id="feComposite12" /><feComposite
+result="comp2"
+operator="over"
+in="SourceGraphic"
+in2="comp1"
+id="feComposite13" /></filter><filter
+  style="color-interpolation-filters:sRGB"
+  inkscape:label="Drop Shadow"
+  id="filter13-3"
+  x="-0.053761764"
+  y="-0.18308128"
+  width="1.0947231"
+  height="1.4233755"><feFlood
+    result="flood"
+    in="SourceGraphic"
+    flood-opacity="0.850980"
+    flood-color="rgb(0,0,0)"
+    id="feFlood12-6" /><feGaussianBlur
+    result="blur"
+    in="SourceGraphic"
+    stdDeviation="4.000000"
+    id="feGaussianBlur12-1" /><feOffset
+    result="offset"
+    in="blur"
+    dx="-3.000000"
+    dy="3.000000"
+    id="feOffset12-5" /><feComposite
+    result="comp1"
+    operator="in"
+    in="flood"
+    in2="offset"
+    id="feComposite12-4" /><feComposite
+    result="comp2"
+    operator="over"
+    in="SourceGraphic"
+    in2="comp1"
+    id="feComposite13-2" /></filter></defs><g
+inkscape:label="Layer 1"
+inkscape:groupmode="layer"
+id="layer1">
+
+
+
+  <image width="502.77582" height="501.40244" preserveAspectRatio="none" style="image-rendering:optimizeQuality;" xlink:href="Habronestes_hunti_teaa981_iNat_Baehr_2003.webp" id="image1" x="-9" y="110" transform="translate(6.6815656,-108.81971)" />
+    
+             <g id="hello_box" style="animation-name: helloanim;pointer-events:none">
+
+  <text xml:space="preserve" id="text20"><tspan x="28.386914" y="437.42613" id="tspan2">
+  <tspan style="fill:#ffe6d5;pointer-events:none"  id="tspan1">teaa98 iNaturalist</tspan>
+
+  </tspan>
+  </text></g>
+
+    <a id="a4" xlink:href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgzNGc0eeMAtb9jIo14og8W1aFu6RFijXjuhN5ZX5OoT_kd0oqRdg3uVTO0zECT3hdBLMexpwFX8oxgPxLVsRrycLl6FD9wMuSSoSJwTE55XZJFQL8d9ni3Lmp0fHR2JHCGkpv5h25w3e4OF5SqQSFx6NAEl1cV4e-KXMNf-AFE6ERVT1fzAPFMFVo7SvU/s1600/Habronestes_hunti_teaa981_iNat_Baehr_2003.jpg" target="new" xlink:title="Full res...let's go!" transform="translate(-6.6815656,108.81971)" style="display:inline">            
+
+  <text xml:space="preserve" transform="translate(-6.9143291,-80.333073)" id="text21"><tspan x="403.197568" y="383.32028" id="tspan3">🔎</tspan>
+  </text>
+  </a>
+    
+  
+
+<g id="bye_box">
+
+  <use href="#image_link" width="449" height="507" x="-2" style="animation-name: keyfranimation;"></use>
+
+  <text xml:space="preserve" id="text8" transform="translate(-11.630338,-86.845426)" onmousedown="" onmouseover=" onmouseover: style.fill = &quot;#0000ff&quot;" onmouseout=" onmouseout: style.fill = &quot;#ecececff&quot;">
+
+  <tspan x="27.321184" y="456.29081" id="tspan4"><a href="https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEgLbCJxiLoPrC2QdHmqllcLCYwm_2rs7QFd8w7D1zmEKuGGFYxEcWZn7txNHaVwsTdnry0Vs5jnV6xgCm9JOFhfwZXrZs0XVQijUXamG9x4WYCRAGmjisMX4NP0NQ91rnVnluN0IhyphenhyphenP8mSku2OrNWBQu0JgPl4JDKJJS_AwPV2eZd6YgMk7IxLFX6HbsMs/s1600/habronestes_hunti_cwpaine_ALA2.JPG" target="_new">cwpaine ALA</a></tspan>
+
+  </text>
+</g>
+
+
+<rect id="rect8-7" width="234.36731" height="52.435726" x="117.4884" y="249.38254" rx="9.111311" transform="matrix(0.6152681,0,0,1.5764454,283.23752,-215.98759)" />
+       
+<a id="a7" xlink:href="https://www.e-periodica.ch/digbib/view?pid=cnh-001%3A2009%3A0%3A%3A158#162" target="new" onmouseover=" onmouseover: style.fill = &quot;#0000ff&quot;" onmouseout="onmouseout: style.fill = &quot;#2b1100ff&quot;" transform="matrix(0.6152681,0,0,1.5764454,283.23752,-215.98759)">
+       
+<rect
+id="rect1" width="234.36731" height="52.435726" x="117.4884" y="249.38254" rx="9.111311" /></a>
+                <a href="https://inaturalist-open-data.s3.amazonaws.com/photos/177888704/large.jpeg" target="_new"><rect
+         style="opacity:1;fill:#c4959500;fill-opacity:1;stroke:none;stroke-width:1.24312;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+         id="clicker"
+         width="200.36731"
+         height="52.435726"
+         x="7.4884"
+         y="439.38254"
+         rx="9.111311" /></a>
+         <rect
+       style="text-decoration:underline;text-decoration-line:underline;display:inline;opacity:1;fill:#f9f9f9;fill-opacity:1;stroke:none;stroke-width:1.24312;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1;filter:url(#filter13-3)"
+       id="rect8-7-7"
+       width="234.36731"
+       height="52.435726"
+       x="117.4884"
+       y="249.38254"
+       rx="9.111311"
+       transform="matrix(0.71697421,0,0,0.92626687,132.40256,213.97504)" /><a
+       id="a7-9"
+       xlink:href="https://www.e-periodica.ch/digbib/view?pid=cnh-001%3A2009%3A0%3A%3A158#162"
+       target="new"
+       onmouseover=" onmouseover: style.fill = &quot;#0000ff&quot;"
+       onmouseout="onmouseout: style.fill = &quot;#2b1100ff&quot;"
+       style="text-decoration:underline;text-decoration-line:underline;display:inline;fill:#241c1c;fill-opacity:1;filter:url(#filter13-3)"
+       transform="matrix(0.71697421,0,0,0.92626687,132.40256,213.97504)">
+       
+       <rect
+         style="opacity:1;fill:#f9f9f9;fill-opacity:1;stroke:none;stroke-width:1.24312;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+         id="rect5"
+         width="234.36731"
+         height="52.435726"
+         x="117.4884"
+         y="249.38254"
+         rx="9.111311" /></a><text
+       xml:space="preserve"
+       id="text16"
+       style="font-weight:bold;font-size:16px;line-height:1.2;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect16);display:inline;opacity:1;fill:#241c1c;fill-opacity:1;stroke:none;stroke-width:1.00157;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(1.0480231,0,0,1,-9.464338,-5.6623802)"><tspan
+         x="360.68555"
+         y="201.70934"
+         id="tspan5" onmouseover=" onmouseover: style.fill = &quot;#0000ff&quot;" onmouseout="onmouseout: style.fill = &quot;#2b1100ff&quot;" ><a href="https://www.biodiversitylibrary.org/page/59905704#page/114/mode/1up" target="_new">Braehr 2003</a></tspan></text><text
+       xml:space="preserve"
+       id="text17"
+       style="font-weight:bold;font-size:8px;line-height:1.2;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect17);display:inline;opacity:1;fill:#241c1c;fill-opacity:1;stroke:none;stroke-width:1.00157;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(0.91896299,0,0,0.82680377,46.949651,30.329891)"><tspan
+         x="343.55078"
+         y="215.30486"
+         id="tspan6">Revision of the Australian </tspan><tspan
+         x="343.09648"
+         y="224.90487"
+         id="tspan7">Spider Genus Habronestes </tspan><tspan
+         x="353.91172"
+         y="234.50488"
+         id="tspan8">(Araneae: Zodariidae). </tspan><tspan
+         x="338.43555"
+         y="244.10488"
+         id="tspan9">Species of New South Wales </tspan><tspan
+         x="343.55078"
+         y="253.70489"
+         id="tspan10">and the Australian Capital </tspan><tspan
+         x="391.0418"
+         y="263.30489"
+         id="tspan11">Territory </tspan></text><text
+       xml:space="preserve"
+       id="text18"
+       style="font-weight:bold;font-size:8px;line-height:1.2;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect18);display:inline;opacity:1;fill:#241c1c;fill-opacity:1;stroke:none;stroke-width:1.00157;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       transform="matrix(0.83756772,0,0,0.93091073,-61.568773,251.63701)"><tspan
+         x="346.47891"
+         y="235.44744"
+         id="tspan12">Notes on Australian Zodariidae </tspan><tspan
+         x="340.66328"
+         y="245.04745"
+         id="tspan13">(Araneae), II. Redescriptions and </tspan><tspan
+         x="396.25977"
+         y="254.64745"
+         id="tspan14">New Records </tspan></text><text
+       xml:space="preserve"
+       id="text19"
+       style="font-weight:bold;font-size:16px;line-height:1.2;font-family:Arial;-inkscape-font-specification:'Arial Bold';text-align:center;letter-spacing:1.7px;word-spacing:0px;writing-mode:lr-tb;direction:ltr;white-space:pre;shape-inside:url(#rect19);display:inline;opacity:1;fill:#241c1c;fill-opacity:1;stroke:none;stroke-width:1.00157;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:none;stroke-opacity:1"
+       transform="translate(5.0357775,51.273335)"><tspan
+         x="238.70605"
+         y="408.63316"
+         id="tspan15" onmouseover=" onmouseover: style.fill = &quot;#0000ff&quot;" onmouseout="onmouseout: style.fill = &quot;#2b1100ff&quot;" ><a href="https://journals.australian.museum/media/Uploads/Journals/17821/187_complete.pdf" target="_new">Joque 1995</a></tspan></text></g>
+
+
+         </svg>

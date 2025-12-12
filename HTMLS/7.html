@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head><meta name="viewport" content="width=device-width, initial-scale=1"><meta charset="UTF-8">
+<title>7</title>
+<link href="/CSS/rex2.css" rel="stylesheet">
+
+<!--LIGHT/SHINE-->
+<style>
+.canvasframe{
+width:fit-content; height:fit-content; position:absolute;pointer-events: none !important;margin-top:-5vh;z-index: 1 !important;
+}
+.scenelong{
+position: absolute;margin-left:-0.5vw;transform: scale(1.1);margin-top:1vh; width:100%;z-index: 1 !important;
+}
+.shine-layer {
+position: absolute;
+top: 0;
+left: 0;
+width: 100%;
+height: 100%;
+background: linear-gradient(135deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.4) 50%, rgba(255, 255, 255, 0.1));
+pointer-events: none;
+transform: translateX(-100%) translateY(-100%);
+z-index:999;
+filter:blur(4px);
+opacity:0.4;
+}
+html::-webkit-scrollbar {
+width: 0.1px;
+height:100vh;
+display:none;
+pointer-events: none !important;
+}
+body::-webkit-scrollbar {
+width: 0.1px;
+display:none;
+pointer-events: none !important;
+}
+.buffer::-webkit-scrollbar {
+width: 0.1px;
+display:none;
+
+}
+.list::-webkit-scrollbar {
+width: 0.1px;
+display:none;
+pointer-events: none !important;
+}
+.species:nth-child(1) {animation-delay: 0.0s; }
+.species:nth-child(2) {animation-delay: 0.1s; }
+.species:nth-child(3) {animation-delay: 0.2s; }
+.species:nth-child(4) {animation-delay: 0.3s; }
+.species:nth-child(5) {animation-delay: 0.4s; }
+.species:nth-child(6) {animation-delay: 0.5s; }
+.species:nth-child(7) {animation-delay: 0.6s; }
+.species:nth-child(8) {animation-delay: 0.7s; }
+.species:nth-child(9) {animation-delay: 0.8s; }
+.species:nth-child(10) {animation-delay: 0.9s; }
+
+.Fam_Cards:nth-child(1) {animation-delay: 0.0s; }
+.Fam_Cards:nth-child(2) {animation-delay: 0.1s; }
+.Fam_Cards:nth-child(3) {animation-delay: 0.2s; }
+.Fam_Cards:nth-child(4) {animation-delay: 0.3s; }
+.Fam_Cards:nth-child(5) {animation-delay: 0.4s; }
+.Fam_Cards:nth-child(6) {animation-delay: 0.5s; }
+.Fam_Cards:nth-child(7) {animation-delay: 0.6s; }
+.Fam_Cards:nth-child(8) {animation-delay: 0.7s; }
+.Fam_Cards:nth-child(9) {animation-delay: 0.8s; }
+.Fam_Cards:nth-child(10) {animation-delay: 0.9s; }
+</style>
+
+<!--POPUP-->
+<style>
+.closer_two{
+top:0;
+left:0;
+font-size: 20px;
+color:red;
+position: absolute;
+z-index: 99999999999999 !important;
+pointer-events: all;
+cursor: pointer;
+width:70px;
+height:30px;
+}
+/*modal button called popup*/
+.popupmod {
+display: none; 
+position: absolute;
+z-index: 9999999999 !important;left: 0;top:-20px;width: 105vw;margin-left:-2vw;height: 100%;-webkit-backdrop-filter: blur(10px);background-color: rgba(0, 0, 0, 0.795);  
+}
+.popmodinner {
+position: absolute;
+display:block;
+box-sizing: border-box;margin: 5% auto;padding: 20px;width: 100%;height:100%;box-shadow: 0 5px 15px rgba(0,0,0,0.3);z-index: 999 !important;
+}
+.modal_iframe {
+width: 100vw;height: 100vh;border: none;margin-top:-100px;pointer-events: all;transform-origin: center;z-index: 9999 !important;
+}
+.flip{
+animation: flip 1s both ease-in-out;
+}
+
+</style>
+
+<!--MAIN-->
+<style>
+.speciestext{
+opacity:0
+}
+html{
+width:102vw;
+height:100vh;
+overflow: visible;
+position: fixed;
+left:-1.5vw;
+padding:0 !important;
+border:2px solid rgb(0, 34, 255);
+}
+body{
+width:102vw;
+height:100vh;
+overflow: visible;
+position: fixed;
+left:-1.5vw;
+padding:0 !important;
+border:2px solid rgb(0, 34, 255);
+}
+body ul{
+position: relative;
+width:102vw;
+padding:0 !important;
+overflow: visible;
+list-style: none;
+}
+li, .no-result {float: left;
+height:0;
+list-style: none;
+}
+.list {
+display: grid;grid-template-columns: repeat(1, 100%) !important;
+overflow: scroll;
+width: 100vw;
+list-style: none;
+/*also keeps groups apart*/
+margin-left:-20px;
+justify-content: space-around;
+justify-items: center;
+}
+.FamilyGroup {
+width: 100%;grid-template-columns: repeat(4, 23%) !important;position: relative;box-sizing: border-box;overflow: visible;column-gap: 50px;list-style: none;
+}
+.FamilyName {
+line-height: 2em;
+position: relative;margin-top: -20px;
+overflow: visible;color:white;
+border-top:4px solid rgb(168, 123, 26);
+}
+.FamilyName{
+pointer-events: none !important;
+position: absolute;
+text-align: center;
+height:100% !important;
+width:100%;
+font-size: 1.5em;
+font-weight: 700;
+font-weight: bold;
+background-image: linear-gradient(
+to right,
+#dcbe51 0,
+#cba651 22%, 
+#f6ea7a 45%,
+#f4f6c0 50%,
+#f6f67a 55%,
+#ebed70 78%,
+#f9f474 100%
+);
+filter: drop-shadow(-1px 2px 2px rgba(0, 0, 0, 0.701));
+color:transparent;
+-webkit-background-clip:text;
+text-transform: uppercase;
+-webkit-text-stroke: 0.4px  rgba(255, 255, 255, 0.616);
+text-shadow:-2px 3px 3px rgba(62, 40, 10, 0.403);
+-webkit-text-fill-color: linear-gradient(
+to right,
+#46252377 0,
+#160f05 22%,
+#c2822864 45%,
+#524a3875 50%,
+#f67aec 55%,
+#460737 78%,
+#462523 100%
+);;
+}
+.Fam_Cards {
+min-width: 20% !important;
+margin-top:40px;
+/* Set minimum height initially */
+min-height: 180px;
+overflow: hidden; /* Keep overflow hidden by default */
+transition: all 0.3s ease; /* Smooth transition for height changes */
+background-color: rgba(0, 0, 0, 0.61);
+margin-top: 40px;
+box-shadow: -2px 6px 6px rgba(0, 0, 0, 0.3);
+position: relative;
+display: grid;
+margin-left:3vw;
+justify-content: center;
+justify-items: center;
+align-content:space-around;
+border-radius:10px
+}
+.Fam_Cards.expanded {
+/* When the card is expanded, allow the height to grow */
+min-height: auto;
+width:90%;
+height: auto; 
+column-gap: 10px !important;
+overflow: visible; /* Allow species to be visible */
+}
+.Fam_Cards.expanded .species_list{
+transform: scale(0.9) translateX(60px) !important;
+margin-left:50px;
+}
+.Fam_Cards:nth-child(2){
+vertical-align: middle; z-index: 1 !important;
+}
+.Fam_Cards:nth-child(2) img{
+object-position:center;
+object-fit: contain;
+vertical-align: middle; z-index: 1 !important;
+}
+.genustext {
+z-index: 99 !important;
+text-align: center;
+height:fit-content;
+width:80%;
+text-align: center;
+position: absolute;
+background-color: rgba(0, 0, 0, 0.365);
+justify-content: stretch;
+object-fit: scale-down;
+padding:5px;
+margin-top:100px;
+transform:scaleY(1.3);
+pointer-events: all; 
+color:rgb(255, 255, 255);
+font-weight: 700;
+cursor: pointer;
+text-shadow: 1px -1px 1px black;
+border-top:1px solid rgb(200, 200, 200); 
+border-left:1px solid rgb(200, 200, 200); 
+border-bottom:1px solid rgb(143, 143, 143); 
+border-right: 1px solid white;
+filter: drop-shadow(-2px 5px 5px rgba(0, 0, 0, 0.621));
+}
+.gen_image {
+object-fit: cover;
+width: 100%;
+height: 100%;
+position: absolute;
+z-index: 12;
+transition: opacity 0.3s ease; /* Smooth transition for visibility */
+}
+.Fam_Cards.expanded .gen_image {
+opacity: 0; /* Hide image when expanded */
+visibility: hidden; /* Prevent image from affecting layout */
+}
+.Fam_Cards.expanded  .shine-layer{
+opacity: 0; 
+visibility: hidden; 
+}
+.Fam_Cards:not(.expanded) .gen_image {
+opacity: 1; /* Show image when not expanded */
+visibility: visible;
+}
+ul {
+grid-template-columns: repeat(4,20%) !important;display: grid;display:block;position:relative;
+/*this changes fam distance in filter-search*/
+margin-bottom: 120px;
+width:106%;
+padding-left: 20px;
+}       
+.species_list .species{
+position:relative;z-index: 99;width:150px;height:200px;row-gap: 10px;
+}
+.species_list {
+display: none; /* Hide species list initially */
+grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); /* Responsive grid */
+gap: 10px;
+margin-top: 10px;
+justify-content: space-between;
+}
+.species_list .shine-layer{
+display:none
+}
+.species {
+margin-left:20px;
+display: none; /* Hide species by default */
+border-radius:10px;
+}
+.species_list.visible {
+display: grid; /* Show the list when it needs to be visible */
+border-radius:10px
+}
+.species.visible {
+display: block; /* Show species when matched */
+}
+.species .popup{
+position:absolute;
+z-index: 99999999999999999 !important;
+margin-top:-50px
+}
+.popup{
+position: absolute;
+z-index: 99999999999999999999999 !important;
+background-color:rgba(0, 0, 0, 0.632) ;display: block; box-sizing: content-box;width:70px;height:30px;color:white;cursor: pointer;pointer-events: all;
+}
+.species p{
+position: absolute;z-index: 999999999 !important;
+}
+.species_image {
+object-fit: cover;width: 100%; 
+height: 100%; position: relative; z-index: 99999999; box-sizing: border-box;
+}
+#speciesGrid{
+display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;width:90%;
+}
+#speciesModal{
+width:90vw;
+}
+.searcher{
+position:absolute;
+width:50%;
+margin-top:20px;
+z-index: 9999999999 !important;
+pointer-events: all;
+}
+.genustext{
+z-index: 999 !important;
+}
+.cutter{
+display:none;
+}
+.species-item .popup{
+width:20%;
+}
+#speciesGrid .popup{
+grid-template-columns: repeat(4,24%);
+margin-left:0.5%;
+margin-top:-60px;
+cursor: pointer;
+transition: all 250ms ease-in-out;
+position:fixed
+}
+#speciesGrid .popup:hover{
+transform: scale(1.1);
+transition: all 250ms ease-in-out;
+
+
+}
+.mysearch{
+    z-index: 99999999999999999999999999999999999999999999999999 !important;position:absolute;pointer-events: all;margin-top:5px;box-shadow: -2px 5px 5px rgba(0, 0, 0, 0.705);padding:10px;background-color: #160f056c;margin-left:67%;font-weight: 700;color:white;text-align: center;font-size: 1em;border-radius: 40px;text-shadow: 1px 0.5px o.5px white;
+}
+.shadowman{
+    height:100vh; width:100vw;z-index: 99999;position:absolute
+}
+</style>
+
+<!--Species_list modal-->
+<style>
+    .rex{
+        background-color: white !important;position:absolute;margin-left:0%;height:30px;width:70px;z-index: 99;
+    }
+    .rex2{
+        background-color: white !important;position:absolute;float:right;height:30px;width:70px;margin-left:8%;z-index: 99;
+    }
+.modal::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.popupmod::-webkit-scrollbar {
+width: 0.1px;pointer-events: none !important;display:none;
+}
+.modal {
+display: none; 
+position: fixed;
+z-index: 100 !important;
+top:0;pointer-events: all;width: 108vw;height: 100%; outline: 20px solid rgba(0, 0, 0, 0.354);background-color: rgba(0, 0, 0, 0);z-index: 99 !important;
+}
+.close {
+color: #aaa;float: right;font-size: 28px;font-weight: bold;pointer-events: all;z-index: 99999999999999 !important; background-color: rgba(255, 255, 255, 0); width:50px;height:50px;position:relative;top:20px;left:50px;color:rgb(92, 92, 92); font-size: 3em;
+}
+.close:hover,
+.close:focus {
+color: black;text-decoration: none;cursor: pointer;pointer-events: all;z-index: 999 !important;
+}
+@keyframes mod_in{
+0%{
+margin-left:100%;
+
+height:0%;
+}
+100%{
+margin-left:0%;
+height:100%;
+
+}
+}
+@keyframes img_in{
+0%{
+margin-left:-100%;
+transform: translateX(-100vw);
+height:0%;
+}
+100%{
+margin-left:0%;
+height:100%;
+transform: translateX(0vw);
+}
+}
+@keyframes flip{
+0%{
+transform: rotateY(-180deg) scaleY(0);
+opacity:0;
+}
+100%{
+
+}
+}
+#speciesModal{
+width:100vw;z-index: 999 !important;overflow: scroll;position:fixed;
+}
+#speciesGrid{
+display: grid; 
+grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px;width:90vw;
+grid-template-rows: repeat(auto-fill, minmax(200px, 1fr))
+;border-radius: 20px;
+position:fixed;
+z-index: 99;
+background-color: #ffffff;
+padding:20px;
+margin-left:-5vw;
+box-shadow: -2px 12px 12px rgba(0, 0, 0, 0.735);
+}
+.species-item{
+justify-content: center;
+justify-items: center;
+}
+.species-item p{
+opacity: 0;
+}
+.species-item .popup{
+width:20%;
+}
+#speciesGrid .popup{
+grid-template-columns: repeat(4,24%);
+margin-left:0.5%;
+margin-top:-60px;
+cursor: pointer;
+transition: all 250ms ease-in-out;
+
+
+}
+#speciesGrid .popup:hover{
+transform: scale(1.1);
+transition: all 250ms ease-in-out;
+}
+.modal-content {
+background-color: #ffffff;
+padding-bottom: 50px;
+width:90%;
+margin-left:0%;
+border-radius: 30px;
+padding-left:8%;
+margin-top:50px;
+z-index: 1100 !important;
+display:block;
+position: absolute;
+box-sizing: border-box;
+box-shadow: -2px 12px 12px rgba(0, 0, 0, 0.735);
+
+
+}
+.modal-content img{
+box-shadow: -2px 5px 5px rgba(0, 0, 0, 0.432);
+animation: img_in 1s ease-in-out;  
+transition: all 1s ease-in-out;
+z-index: 100 !important;z-index: 99;
+}
+.buffer{
+width:100vw;height:100vh;pointer-events: all;position:fixed;top:0;z-index: 999 !important;overflow: scroll;
+}
+.filter-buttons{
+position:absolute;
+z-index: 999999999;
+height:50px;
+width:100%;
+pointer-events: all;
+}
+button.active {
+background-color: #007bff;
+color: white;
+}
+.filter{
+pointer-events: all;
+cursor: pointer;
+}
+.key{
+display:none;
+}
+@keyframes introme{
+        0%{
+            border-radius: 50%;
+            filter: blur(50px);
+            transform: scale(0);
+        }
+        100%{
+            border-radius: 0%;
+            filter: blur(0px);
+            transform: scale(1);
+        }
+    }
+</style>
+
+
+<!--?======================================================================-->
+</head>
+
+<body class="body">
+<div class="rex" ></div>
+<div class="rex2" style=""></div>
+<!--3D BACKGROUND_CANVAS-->
+<div class="canvasframe">
+<canvas class="scenelong" id="canvas2"></canvas>
+</div>
+<!--?======================================================================-->
+<div class="shade shadowman">
+
+<!--?======================================================================-->
+<input type="text" id="myInput" placeholder="Search " class="mysearch">
+<button class="popup">spiderkeypopup</button>
+
+<span class="buffer">
+<div class="list " id="family-list" >
+<li style="height:5vh;float:right"></li>
+</div>
+</span>
+
+<div id="speciesModal" class="modal" style="z-index: 9999;position:fixed">
+<div class="modal-content" >
+<span class="close">&times;</span>
+<div id="speciesGrid" ></div>
+</div>
+</div>
+
+
+<x class="ACTIN">
+<!--KEY-->
+<div class="popupmod" id="spiderkeypopup" fetchpriority="low" loading="lazy" style="background-color: transparent;pointer-events: none;-webkit-backdrop-filter: blur(50px);width:103%;animation:introme 250ms ease-in-out">
+    <div class="popmodinner" style="background-color: rgba(0, 0, 0, 0.18);pointer-events: none;-webkit-backdrop-filter: blur(40px);width:103%;margin-left:-1vw;">
+   
+    <iframe class="modal_iframe anim5" loading="lazy" src="8.html" style="margin-top:-40px;-webkit-backdrop-filter: blur(40px);background-color: rgba(0, 0, 0, 0.511);width:103%;margin-left:-1.5%"></iframe>
+    <button class="closer_two" style="margin-left:80%">X </button>
+    </div>
+   
+    </div>
+    </div>
+    
+<!--Act Count-->
+<div class="popupmod" id="ACT_Info" fetchpriority="low" loading="lazy">
+<div class="popmodinner">
+<span class="library_bag">
+<iframe class="modal_iframe anim5" loading="lazy" src="HTMLS/ACTIN/ACTIN_counts.html"></iframe>
+<button class="closer_two">X </button>
+</div>
+</span>
+</div>
+</div>
+
+<!--Act Library-->
+<div class="popupmod" id="Act_lib" fetchpriority="low" loading="lazy">
+<div class="popmodinner" >
+<iframe scrolling="no" loading="lazy" class="modal_iframe anim5" src="HTMLS\ACTIN\Actin_library\Actin_library.html" style="overflow: visible;"></iframe>
+<button class="closer_two">X </button>
+</div>  
+</div>
+
+<!--Act 3D-->
+<div class="popupmod" id="Act_3d" fetchpriority="low" loading="lazy">
+<div class="popmodinner" >
+<iframe scrolling="no" loading="lazy" class="modal_iframe anim5" src="/HTMLS/ACTIN/ACT_3D/ACT_index.html" style="overflow: visible;"></iframe>
+<button class="closer_two">X </button>
+</div>  
+</div>
+
+<!--Misulena bradleyi-->
+<div class="popupmod"  id="Missulena bradleyi" >
+<div class="popmodinner" >
+<iframe class="modal_iframe"  src="HTMLS/ACTIN/ACTIN_MODALS/Missulena bradleyi.html"></iframe><button class="closer_two" style="pointer-events: all;cursor: pointer;">X</button>
+</div>
+</div>
+<!--Misulena granulosa-->
+<div class="popupmod"  id="Missulena granulosa" fetchpriority="low">
+<div class="popmodinner">
+<iframe class="modal_iframe anim5" loading="lazy" src="HTMLS/ACTIN/ACTIN_MODALS/Mis_gran.html"></iframe><button class="closer_two">X </button>
+</div>
+</div>
+
+<!--Misulena insignis-->
+<div class="popupmod"  id="Missulena insignis" fetchpriority="low">
+<div class="popmodinner">
+<iframe class="modal_iframe anim5" loading="lazy" src="HTMLS/ACTIN/ACTIN_MODALS/Mis_ins.html"></iframe><button class="closer_two">X </button>
+</div>
+</div>
+<!--Misulena occatoria-->
+<div class="popupmod"  id="Missulena occatoria" fetchpriority="low">
+<div class="popmodinner" >
+<iframe class="modal_iframe anim5" loading="lazy" src="HTMLS/ACTIN/ACTIN_MODALS/Mis_occ.html"></iframe><button class="closer_two">X </button>
+</div>
+</div>
+<!--Misulena pruinosa-->
+<div class="popupmod"  id="Missulena pruinosa" fetchpriority="low">
+<div class="popmodinner">
+<iframe class="modal_iframe anim5" loading="lazy" src="HTMLS/ACTIN/ACTIN_MODALS/Mis_pruin.html"></iframe><button class="closer_two">X </button>
+</div>
+</div>
+<!--Misulena reflexa-->
+<div class="popupmod"  id="Missulena reflexa" fetchpriority="low">
+<div class="popmodinner">
+<iframe class="modal_iframe anim5" loading="lazy" src="HTMLS/ACTIN/ACTIN_MODALS/Mis_ref.html"></iframe><button class="closer_two">X </button>
+</div>
+</div>
+
+</x>
+
+</div>
+
+<!--  ~=========================================  -->
+<!--  ~===== ===== SCRIPTS  ========   ======== ====== =========  -->
+
+<sss>
+
+
+<!--FILTER KEY-->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+const filters = []; // Array to store active filters
+const filterButtons = document.querySelectorAll('.filter');
+const speciesItems = document.querySelectorAll('.species');
+const famCards = document.querySelectorAll('.Fam_Cards');
+const clearButton = document.getElementById('clear-filters');
+
+// Function to apply filters based on the 'key' text
+function applyFilters() {
+console.log("Active filters:", filters); // Log active filters
+
+// Hide all species and collapse all Fam_Cards initially
+speciesItems.forEach(species => species.style.display = 'none');
+famCards.forEach(card => {
+card.classList.remove('expanded'); // Collapse all Fam_Cards
+card.querySelector('.gen_image').style.display = 'block'; // Show images back
+});
+
+if (filters.length === 0) {
+speciesItems.forEach(species => species.style.display = 'block');
+return;
+}
+
+famCards.forEach(card => {
+let hasVisibleSpecies = false;
+
+// Check each species in this family card
+card.querySelectorAll('.species').forEach(species => {
+const keyText = species.querySelector('.key').textContent.toLowerCase();
+console.log("Checking species key text:", keyText); // Log key text for each species
+
+const matches = filters.every(filter => keyText.includes(filter)); // Check if species matches all filters
+console.log("Matches:", matches); // Log whether it matches or not
+
+if (matches) {
+console.log("Match found:", keyText); // Log when a match is found
+species.style.display = 'block'; // Show matching species
+hasVisibleSpecies = true;
+} else {
+species.style.display = 'none'; // Hide non-matching species
+}
+});
+
+if (hasVisibleSpecies) {
+// Expand the family card if it contains matching species
+card.classList.add('expanded');
+card.querySelector('.gen_image').style.display = 'none'; // Hide image while expanded
+}
+});
+}
+// Handle filter button clicks
+filterButtons.forEach(button => {
+button.addEventListener('click', function() {
+const filterValue = this.getAttribute('data-filter').toLowerCase();
+
+if (filters.includes(filterValue)) {
+// Remove filter if already active
+filters.splice(filters.indexOf(filterValue), 1);
+this.classList.remove('active');
+} else {
+// Add filter if not active
+filters.push(filterValue);
+this.classList.add('active');
+}
+
+applyFilters(); // Reapply filters after any change
+});
+});
+
+// Handle clear button click
+clearButton.addEventListener('click', () => {
+filters.length = 0; // Clear all filters
+filterButtons.forEach(button => button.classList.remove('active')); // Unselect all buttons
+speciesItems.forEach(species => species.style.display = 'block'); // Show all species
+famCards.forEach(card => {
+card.classList.remove('expanded'); // Collapse all Fam_Cards
+card.querySelector('.gen_image').style.display = 'block'; // Show images back
+});
+});
+});
+</script>
+
+
+
+
+<x class="blanks">
+
+<script>
+setTimeout(function () {
+const genustextElements = document.querySelectorAll('.genustext');
+genustextElements.forEach(element => {
+if (element.textContent.endsWith('aaa_Library')) {
+element.style.opacity = '0';
+}});}, 3000);
+</script>
+
+<script>
+setTimeout(function () {
+const genustextElements = document.querySelectorAll('.Buzz');
+genustextElements.forEach(element => {
+if (element.textContent.endsWith('0/5')) {
+element.style.opacity = '0';}});}, 3000);
+</script>
+
+<script>
+setTimeout(function () {
+
+const genustextElements = document.querySelectorAll('.genustext');
+
+
+genustextElements.forEach(element => {
+if (element.textContent.endsWith('aaa_3d')) {
+
+element.style.opacity = '0';
+}
+});
+}, 3000);
+
+</script>
+
+<script>
+setTimeout(function () {
+const genustextElements = document.querySelectorAll('.genustext');genustextElements.forEach(element => {
+if (element.textContent.endsWith('aa')) {element.style.opacity = '0';}});}, 3000);
+</script>
+
+</x>
+
+<!--3D ENVIRONMENT-->
+<script type="module" >
+
+//console.clear();
+const textureLoader = new THREE.TextureLoader()
+const normalTexture = textureLoader.load('')
+const canvas = document.querySelector('canvas.scenelong')
+THREE.ShaderChunk.shadowmap_pars_fragment = THREE.ShaderChunk.shadowmap_pars_fragment.replace( 'return shadow;', 'return max( 10.5, shadow );' );
+
+import { GLTFLoader } from "https://cdn.jsdelivr.net/npm/three@0.121.1/examples/jsm/loaders/GLTFLoader.js";
+
+const scene = new THREE.Scene()
+
+const sizes = {
+width: window.innerWidth,
+height: window.innerHeight
+}
+
+window.addEventListener('resize', () =>
+{
+
+sizes.width = window.innerWidth
+sizes.height = window.innerHeight
+camera.aspect = sizes.width / sizes.height
+camera.updateProjectionMatrix()
+
+
+renderer.setSize(sizes.width, sizes.height)
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1))
+})
+
+const camera = new THREE.PerspectiveCamera(48, sizes.width / sizes.height, 10.3, 320)
+camera.position.x = 1.5
+camera.position.y = -1
+camera.position.z = 33
+scene.add(camera)
+
+const renderer = new THREE.WebGLRenderer({
+canvas: canvas,
+antialias: true,
+alpha: true
+})
+
+renderer.setSize(sizes.width, sizes.height)
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1))
+renderer.outputEncoding = THREE.sRGBEncoding;
+
+const geometry = new THREE.Geometry( .3, 64, 64 );
+
+
+const material = new THREE.MeshStandardMaterial()
+material.metalness = 0.01
+material.roughness = 0.02
+material.normalMap = normalTexture;
+material.color = new THREE.Color(0x292929)
+
+const sphere = new THREE.Mesh(geometry,material)
+scene.add(sphere)
+
+const loader = new GLTFLoader();
+let myModel;
+loader.load('Background/untitled3.gltf', function ( gltf ) {
+myModel = gltf.scene;
+scene.add(myModel);
+gltf.animations; 
+gltf.scene;
+gltf.scenes; 
+gltf.cameras; 
+gltf.asset; 
+},
+
+
+);
+document.addEventListener('mousemove', onDocumentMouseMove)
+
+let mouseX
+let mouseY
+
+let targetX
+let targetY
+
+const windowHalfX = window.innerWidth / 1
+const windowHalfY = window.innerHeight / 1
+
+function onDocumentMouseMove (event) {
+
+mouseX = (event.clientX - windowHalfX)
+mouseY = (event.clientY - windowHalfY)
+
+}
+
+
+const clock = new THREE.Clock()
+//this bit controls how far mouse move yaws model
+
+function animate () {
+targetX = mouseX * .00003
+targetY = mouseY * .00005
+
+const elapsedTime = clock.getElapsedTime()
+
+
+sphere.rotation.x = 0 * elapsedTime
+sphere.rotation.y = 0 * elapsedTime
+
+sphere.rotation.x += 2 * (targetY - sphere.rotation.x)
+sphere.rotation.y += 1.5 * (targetX - sphere.rotation.y)
+
+if (myModel){
+
+myModel.rotation.set(targetY, targetX, myModel.rotation.z);
+
+}
+
+renderer.render(scene, camera)
+
+window.requestAnimationFrame(animate)
+function myFunction(x) {
+if (x.matches) { 
+targetY = mouseY * .00005;
+} else {
+targetY = mouseY * .000001;
+}
+}
+
+var x = window.matchMedia("(max-width: 110vw)")
+myFunction(x) 
+x.addListener(myFunction) 
+
+}
+animate()
+sphere.position.x = 5
+sphere.position.y = 2
+sphere.position.z = 2
+
+
+
+
+
+
+
+
+
+
+
+
+</script>
+
+⁡⁣⁢⁣<!--^SHADOWS-->⁡⁡
+<script>
+(function () {
+
+'use strict';
+
+var spotAreaElem,
+spotIndicatorElem,
+spotShadowElem,
+spotRotateElem;
+
+function getSpotElems() {
+spotAreaElem = document.getElementsByClassName("spot-area");
+spotShadowElem = document.getElementsByClassName("shade");
+spotRotateElem = document.getElementsByClassName("spot-rotate");
+spotIndicatorElem = document.getElementsByClassName("spot-indicator");
+}
+
+getSpotElems();
+
+var indicatorOverlays = document.getElementsByClassName("spot-indicator-overlay"),
+spotShadowInstance = [],
+spotRotateInstance = [],
+spotIndicatorInstance = [],
+shadowDist = [],
+indicator = [],
+scrollTimer = null,
+elems = {
+spotShadow: spotShadowElem,
+spotRotate: spotRotateElem,
+spotIndicator: spotIndicatorElem,
+spotArea: spotAreaElem
+},
+i;
+var spotFPS = 25,
+shadowBlur = 94;
+
+var mouseX,
+mouseY;
+function getMousePosition(event) {
+mouseX = event.clientX;
+mouseY = event.clientY;
+}
+function throttle(delay, callback) {
+var previousCall = new Date().getTime();
+return function () {
+var time = new Date().getTime();
+if ((time - previousCall) >= delay) {
+previousCall = time;
+callback.apply(null, arguments);
+}
+};
+}
+function SpotInstance(elem) {
+this.elem = elem;
+this.elemX = elem.getBoundingClientRect().left + (elem.offsetWidth / 2);//make shadow move left and right
+this.elemY = elem.getBoundingClientRect().top + (elem.offsetHeight / 2);
+this.getRadians = function () {
+var rad = Math.atan2(this.elemY - mouseY, mouseX - this.elemX);
+return rad;
+};
+this.getAngle = function () {
+var angle = -Math.round(this.getRadians() * 300 / Math.PI) / 100;
+if (angle < 0) {
+angle += 360;
+}
+return angle;
+};
+this.getDistance = function () {
+var dist = Math.round(Math.sqrt(Math.pow(mouseX - this.elemX, 2) + Math.pow(this.elemY - mouseY, 2)));
+return dist;
+};
+}
+function createSpotInstances() {
+for (i = 1; i < elems.spotIndicator.length; i += 2) {
+spotIndicatorInstance[i] = new SpotInstance(elems.spotIndicator[i]);
+}
+for (i = 0; i < elems.spotShadow.length; i += 4) {
+spotShadowInstance[i] = new SpotInstance(elems.spotShadow[i]);
+}
+for (i = 0; i < elems.spotRotate.length; i += -1) {
+spotRotateInstance[i] = new SpotInstance(elems.spotRotate[i]);
+}
+for (i = 0; i < spotIndicatorInstance.length; i += 2) {
+indicator[i] = document.createElement("div");
+indicator[i].className = "spot-indicator-overlay";
+indicator[i].style.cssText = "display:table; position:absolute; pointer-events:none;transition:all 0.5ms ease" + (window.scrollX + spotIndicatorInstance[i].elem.getBoundingClientRect().left) + "transition:all 0.5ms ease" + (window.scrollY + spotIndicatorInstance[i].elem.getBoundingClientRect().top) + "transition:all 0.5ms ease" + spotIndicatorInstance[i].elem.offsetHeight + "transition:all 0.5ms ease" + spotIndicatorInstance[i].elem.offsetWidth + "px;  outline:15px solid rgba(0,200,0,0.3); outline-offset:15px; background:rgba(0,0,0,0.2);pointer-events:none;transition:all 0.5ms ease "
+document.body.appendChild(indicator[i]);
+}
+}
+function initiateSpotEffects(event) {
+getMousePosition(event);
+for (i = 0; i < spotShadowInstance.length; i += 3) {
+shadowDist[i] = Math.round(spotShadowInstance[i].getDistance() / shadowBlur);
+if (spotShadowInstance[i].getDistance() > 3) {
+spotShadowInstance[i].elem.style.webkitFilter = "drop-shadow(" + shadowDist[i] * -Math.round(Math.cos(spotShadowInstance[i].getRadians()) * -8) / -4 + "px " + shadowDist[i] * Math.round(Math.sin(spotShadowInstance[i].getRadians()) * 8) / -3 + "px " + shadowDist[i] + "transition:all 0.5ms ease";
+spotShadowInstance[i].elem.style.filter = "drop-shadow(" + shadowDist[i] * -Math.round(Math.cos(spotShadowInstance[i].getRadians()) * 50) / -12 + "px " + shadowDist[i] * Math.round(Math.sin(spotShadowInstance[i].getRadians()) * -7) / 2 + "px " + shadowDist[i] + "px rgba(0,0,0,0.8))";
+} else {
+spotShadowInstance[i].elem.style.webkitFilter = "none";
+spotShadowInstance[i].elem.style.filter = "none";
+
+}
+}
+for (i = 0; i < spotRotateInstance.length; i += 1) {
+spotRotateInstance[i].elem.style.transform = "rotate(" + spotRotateInstance[i].getAngle() + "deg)";
+}
+}
+function updateIndicatorInfo() {
+for (i = 0; i < spotIndicatorInstance.length; i += 1) {
+indicator[i].innerHTML = spotIndicatorInstance[i].getDistance() + "px " + spotIndicatorInstance[i].getAngle() + "º";
+}
+}
+function clearAllEffects() {
+for (i = 0; i < spotShadowInstance.length; i += 1) {
+spotShadowInstance[i].elem.style.filter = "none";
+spotShadowInstance[i].elem.style.pointerEvents= "none";
+spotShadowInstance[i].elem.style.webkitFilter = "none";
+spotShadowInstance[i].elem.style.transition= "all 0.5ms ease";
+}
+for (i = 0; i < spotRotateInstance.length; i += 1) {
+spotRotateInstance[i].elem.style.transform = "rotate(360deg);";
+}
+while (indicatorOverlays[0]) {
+indicatorOverlays[0].parentNode.removeChild(indicatorOverlays[0]);
+}
+}
+if (elems.spotArea[0]) {
+for (i = 0; i < elems.spotArea.length; i += 2) {
+elems.spotArea[i].onmousemove = throttle(100 / spotFPS, function (event) {
+initiateSpotEffects(event);
+updateIndicatorInfo();
+});
+}
+} else {
+window.onmousemove = throttle(100 / spotFPS, function (event) {
+initiateSpotEffects(event);
+updateIndicatorInfo();
+});
+}
+
+window.onload = function () {
+createSpotInstances();
+};
+
+window.onresize = function () {
+clearAllEffects();
+createSpotInstances();
+};
+
+window.onscroll = function () {
+if (scrollTimer !== null) {
+clearTimeout(scrollTimer);
+}
+scrollTimer = setTimeout(function () {
+clearAllEffects();
+createSpotInstances();
+}, 20);
+};
+
+function killSpot() {
+spotIndicatorInstance = [];
+spotShadowInstance = [];
+spotRotateInstance = [];
+}
+
+var innerCircle = document.getElementById("circle1"),
+outerCircle = document.getElementById("circle2");
+
+var innerShadow = document.getElementById("innershadow"),
+innerRotation = document.getElementById("innerrotation"),
+innerIndicator = document.getElementById("innerindicator"),
+outerShadow = document.getElementById("outershadow"),
+outerRotation = document.getElementById("outerrotation"),
+outerIndicator = document.getElementById("outerindicator"),
+shadowBlurControl = document.getElementById("shadowblurControl");
+
+
+
+
+}());
+</script>
+
+<!--LILT-->
+<script >
+const tiltElement = document.querySelector('.body');
+
+
+document.addEventListener('mousemove', (e) => {
+const tiltContainer = document.querySelector('.list'); // Select the main container
+const tiltElements = document.querySelectorAll('.shine-layer'); // Select all shine layers
+
+if (!tiltContainer) return; // Make sure the container exists
+const containerRect = tiltContainer.getBoundingClientRect();
+
+const containerWidth = tiltContainer.offsetWidth;
+const containerHeight = tiltContainer.offsetHeight;
+const centerX = containerWidth / 0.2;
+const centerY = containerHeight / 0.2;
+const mouseX = e.clientX;
+const mouseY = e.clientY;
+const screenHeight = window.innerWidth;
+const screenWidth = window.innerWidth;
+let angleX = (centerY - mouseY) / centerY * 2;
+let angleY= (centerY - mouseY) / centerY * 2;
+
+const shineX = (mouseX / containerRect.width) * 100;
+const shineY = (mouseY / containerRect.height) * 100;
+
+tiltElements.forEach((shineLayer) => {
+shineLayer.style.transform = `translateX(${shineX}%) translateY(${shineY}%)`;
+
+if (screenWidth > 1150) {
+angleY = (mouseX - centerX) / centerX * 10; // Adjust this value for faster movement
+} else {
+angleY = (mouseX - centerX) / centerX * 10; // Adjust this value for faster movement
+}
+
+if (screenWidth > 1250) {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+} else {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+}
+
+if (screenWidth > 1350) {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+} else {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+}
+if (screenWidth > 1450) {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+} else {
+angleY = (mouseX - centerX) / centerX * 17; // Adjust this value for faster movement
+}
+tiltElement.style.transform = `rotateX(${angleX}deg) rotateY(${angleY}deg)`;
+});
+});
+</script>
+
+<!--POPUP-->
+<script>
+// Separate script to manage popups independently
+document.addEventListener('DOMContentLoaded', function() {
+// Listen for clicks on any element with class 'popup'
+document.body.addEventListener('click', function(event) {
+if (event.target.classList.contains('popup')) {
+const popupId = event.target.textContent;  // Get button text (popup ID)
+openPopup(popupId);
+}
+});
+// Function to open the popup
+function openPopup(popupId) {
+const popup = document.getElementById(popupId);
+if (popup) {
+// Hide all currently open popups
+const openPopups = document.querySelectorAll('.popupmod');
+openPopups.forEach(p => p.style.display = 'none');  // Hide all popups
+// Show the clicked popup
+popup.style.display = 'block';
+// Close popup on button click (separate listener inside popup)
+const closeButton = popup.querySelector('.closer_two');
+if (closeButton) {
+closeButton.addEventListener('click', function() {
+popup.style.display = 'none';  // Close the popup
+});
+}
+} else {
+console.error(`Popup with ID '${popupId}' not found.`);
+}
+}
+});
+</script>
+
+<!--SPECIES MODAL-->
+<script>
+function toggleSpeciesVisibility(genusItem) {const speciesItems = genusItem.querySelectorAll('.species');const isSpeciesVisible = speciesItems.length > 0 && speciesItems[0].style.display === 'block';speciesItems.forEach(speciesItem => {speciesItem.style.display = isSpeciesVisible ? 'none' : 'block';});}
+function attachGenusClickHandlers() {const genusTexts = document.querySelectorAll('.genustext');}document.addEventListener('DOMContentLoaded', () => {attachGenusClickHandlers();});
+function refreshEventHandlers() {attachGenusClickHandlers();}
+</script>
+
+
+<!--FETCH-->
+<script>
+const onlineCsvUrl = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSwx26Sgtp2RGR3Si-7N4D3EXjwmfuLkz8ZxDLAzRkxtZG9nDCGgAvUgP4SGecix7377_FeYVhc5-qu/pub?gid=0&single=true&output=csv';
+async function fetchCSV(url) {const response = await fetch(url);const data = await response.text();return data;}
+function parseCSV(data) {const rows = data.split('\n').map(row => row.split(','));return rows;}
+function generateHTML(families) {
+const familyList = document.getElementById('family-list');
+for (const familyName in families) {
+const familyData = families[familyName];
+const familyGroup = document.createElement('ul');
+familyGroup.className = 'FamilyGroup';
+const familyNameItem = document.createElement('li');
+familyNameItem.className = 'FamilyName';
+familyNameItem.textContent = familyName;
+familyGroup.appendChild(familyNameItem);
+const generaMap = {};familyData.forEach(row => {const genus = row[1];if (!generaMap[genus]) {generaMap[genus] = [];}generaMap[genus].push(row);});
+for (const genus in generaMap) {
+const generaData = generaMap[genus];
+const famCard = document.createElement('li');
+famCard.className = 'Fam_Cards';
+const genusText = document.createElement('p');
+genusText.className = 'genustext';
+genusText.textContent = genus;
+// Add shine layer and modal button (if necessary)
+const shineLayer = document.createElement('div');
+shineLayer.className = 'shine-layer';
+famCard.appendChild(shineLayer);
+const authorLayer = document.createElement('div');
+authorLayer.className = 'author';
+famCard.appendChild(authorLayer);
+const genkey = document.createElement('p');
+genkey.className = 'key';
+genkey.textContent =generaData[0][6];
+famCard.appendChild(genkey);
+const modalButton = document.createElement('div');
+modalButton.className = 'modal_button';
+famCard.appendChild(modalButton);
+// Add event listener to open modal with species details
+genusText.addEventListener('click', () => openSpeciesModal(generaData));
+const img = document.createElement('img');
+img.className = 'gen_image'; 
+img.src = generaData[0][3];  // Column 4 for image URL
+famCard.appendChild(genusText);
+famCard.appendChild(img);
+// Species_list
+const speciesList = document.createElement('ul');
+speciesList.className = 'species_list';
+generaData.forEach(species => {
+const speciesItem = document.createElement('li');
+speciesItem.className = 'species';
+const speciesText = document.createElement('p');
+speciesText.className = 'speciestext';
+speciesText.textContent = species[2]; //Col3
+speciesItem.appendChild(speciesText);
+const specKey = document.createElement('p');
+specKey.className = 'key'; 
+specKey.textContent = species[6];  // Col7 text
+speciesItem.appendChild(specKey);
+const speciesImg = document.createElement('img');
+speciesImg.className = 'species_image'; 
+speciesImg.src = species[3];  // Col4 url
+speciesItem.appendChild(speciesImg);
+const modalButton = document.createElement('button');
+modalButton.className = 'popup';
+modalButton.textContent = species[2]; //Col3
+speciesItem.appendChild(modalButton);
+speciesList.appendChild(speciesItem);});
+famCard.appendChild(speciesList);
+familyGroup.appendChild(famCard);}
+familyList.appendChild(familyGroup);}
+// click handlers for genustexts after HTML populated
+refreshEventHandlers();}
+
+
+function openPopup(popupId) {const popup = document.getElementById(popupId);
+if (popup) {popup.style.display = 'block';
+const closeButton = popup.querySelector('.closer_two');
+if (closeButton) {closeButton.addEventListener('click', () => {popup.style.display = 'none';});}} 
+else {console.error(`Popup with ID '${popupId}' not found.`);}}
+//FILTER FUNCTION
+function filterItems() {
+const input = document.getElementById('myInput').value.toLowerCase();
+const items = document.querySelectorAll('.FamilyGroup');
+items.forEach(item => {
+const familyName = item.querySelector('.FamilyName').textContent.toLowerCase();
+let matchFound = false; 
+const genusItems = item.querySelectorAll('.Fam_Cards');
+genusItems.forEach(genusItem => {
+const genusName = genusItem.querySelector('.genustext').textContent.toLowerCase();
+const speciesItems = genusItem.querySelectorAll('.species');
+const speciesList = genusItem.querySelector('.species_list');
+let genusMatch = false;
+let speciesMatch = false;
+// Hide species and reset card size initially
+genusItem.classList.remove('expanded');
+speciesList.classList.remove('visible');
+speciesItems.forEach(speciesItem => speciesItem.classList.remove('visible'));
+if (input === '') {
+// Reset to default view when no input
+genusItem.style.display = '';  
+matchFound = true;
+} else {
+// Check if genus or any species match the input
+genusMatch = genusName.includes(input);
+speciesMatch = Array.from(speciesItems).some(speciesItem => speciesItem.querySelector('.speciestext').textContent.toLowerCase().includes(input));
+if (genusMatch || speciesMatch) {
+matchFound = true;  
+genusItem.style.display = ''; // Show genus item
+speciesList.classList.add('visible'); // Show species list
+genusItem.classList.add('expanded'); // Expand the Fam_Cards
+// Show matched species
+speciesItems.forEach(speciesItem => {
+if (speciesItem.querySelector('.speciestext').textContent.toLowerCase().includes(input)) {
+speciesItem.classList.add('visible');
+}
+});
+} else {
+genusItem.style.display = 'none'; // Hide genus if no match
+}
+}
+});
+// Show the family group only if a match is found
+item.style.display = matchFound ? '' : 'none';
+});
+}
+async function main() {const csvData = await fetchCSV(onlineCsvUrl);const parsedData = parseCSV(csvData);const families = {};parsedData.forEach(row => {const familyName = row[0];
+if (!families[familyName]) {families[familyName] = [];}families[familyName].push(row);});
+generateHTML(families);
+document.getElementById('myInput').addEventListener('input', filterItems);
+}main();
+function openSpeciesModal(generaData) {
+const modal = document.getElementById('speciesModal');
+const speciesGrid = document.getElementById('speciesGrid');
+//STRUCTURE FOR SPECIES MODAL
+speciesGrid.innerHTML = '';
+// Populate the modal with species names and images
+generaData.forEach(species => {
+const speciesItem = document.createElement('div');
+speciesItem.className = 'species-item';
+const popup= document.createElement('button');
+popup.className = 'popup';
+popup.textContent = species[5]; 
+const speciesText = document.createElement('p');
+speciesText.textContent = species[2]; 
+const speciesImg = document.createElement('img');
+speciesImg.src = species[3]; // URL from row 3
+speciesImg.style.width = '100%'; 
+const spiderkey = document.createElement('div');
+spiderkey.className = 'key';
+spiderkey.textContent = species[6]; //Col7
+speciesItem.appendChild(spiderkey);
+speciesItem.appendChild(speciesText);
+speciesItem.appendChild(speciesImg);
+speciesItem.appendChild(popup);
+speciesGrid.appendChild(speciesItem);});
+// Show the modal
+modal.style.display = "block"; }
+// Close modal
+document.querySelector('.close').onclick = function() {
+document.getElementById('speciesModal').style.display = "none";};
+// Close modal 
+window.onclick = function(event) {
+const modal = document.getElementById('speciesModal');
+if (event.target === modal) {
+modal.style.display = "none";}};
+
+
+
+</script>
+
+
+
+<script src='js/js2/three.min.js'></script>
+
+</sss>
+<!---->
+</body>

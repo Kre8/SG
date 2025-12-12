@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en" ><head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<title>Grid</title>
+<head>
+<style>
+    .laGrid {
+  font-size: 7px;
+}
+@media screen and (min-width: 320px) {
+    .laGrid  {
+    font-size: calc(7px + 6 * ((100vw - 320px) / 680));
+  }
+}
+@media screen and (min-width: 1000px) {
+    .laGrid  {
+    font-size: 22px;
+  }
+}
+.laGrid{
+    display:grid; grid-template-columns: repeat(7, 14.2%);
+ overflow: hidden;margin-left:-5px;
+}
+.gc{ width:100%;overflow: hidden;border-bottom: 2px solid black;padding:1px; border-right:1px solid black; text-align: center;
+
+}
+.Grid_box{
+    width:40vw; border:2px solid black; height:fit-content;overflow: hidden;
+}
+</style>
+
+</head>
+<body>
+
+<div class="Grid_box">
+<div class="laGrid">
+    <div class="gc">Leg</div>
+    <div class="gc">Femur</div>
+    <div class="gc">Patella</div>
+    <div class="gc">Tibia</div>
+    <div class="gc">Meta tarsus</div>
+    <div class="gc">Tarsus</div>
+    <div class="gc">Total</div>
+
+    <div class="gc">1</div>
+    <div class="gc">1.03</div>
+    <div class="gc">0.45</div>
+    <div class="gc">0.89</div>
+    <div class="gc">0.68</div>
+    <div class="gc">0.48</div>
+    <div class="gc">3.53</div>
+
+    <div class="gc">2</div>
+    <div class="gc">0.90</div>
+    <div class="gc">0.42</div>
+    <div class="gc">0.68</div>
+    <div class="gc">0.68</div>
+    <div class="gc">0.48</div>
+    <div class="gc">3.16</div>
+
+    <div class="gc">3</div>
+    <div class="gc">0.82</div>
+    <div class="gc">0.40</div>
+    <div class="gc">0.55</div>
+    <div class="gc">0.78</div>
+    <div class="gc">0.48</div>
+    <div class="gc">3.03</div>
+
+    <div class="gc">4</div>
+    <div class="gc">1.16</div>
+    <div class="gc">0.41</div>
+    <div class="gc">1.92</div>
+    <div class="gc">1.13</div>
+    <div class="gc">0.66</div>
+    <div class="gc">4.28</div>
+
+    <div class="gc">Palp</div>
+    <div class="gc">0.46</div>
+    <div class="gc">0.25</div>
+    <div class="gc">0.25</div>
+    <div class="gc">-</div>
+    <div class="gc">0.48</div>
+    <div class="gc">1.44</div>
+
+</div>
+
+</div>
+
+
+
+
+
+</body>
+</html>

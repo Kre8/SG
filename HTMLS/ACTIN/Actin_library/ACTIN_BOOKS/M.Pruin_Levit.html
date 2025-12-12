@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en" >
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<title>Missulena_pruinosa</title><link href="/CSS/tip_info_sz.css" rel="stylesheet">
+<script src="/js/tooltip_dictionary.js"></script>
+<link href="/css/jquery.magnify.css" rel="stylesheet">
+
+<head>
+
+<!--Keep this bit as it differs from linked CSS-->
+<style>
+/*Side buttons*/
+.gallery{
+font-size: 15px;
+text-align: center; 
+background-color: rgb(112, 112, 112);
+padding-top: 5px;
+padding-left:2px; padding-right:2px;
+filter:drop-shadow(0px 8px 8px rgba(0, 0, 0, 0.482));
+color:white;
+padding-bottom: 5px;
+border-radius: 20px;
+border-top:2px solid white;
+border-right:1px solid white;
+border-left:1px solid rgb(50, 68, 69);
+border-bottom: 2px solid rgb(29, 39, 29);
+text-shadow: 1px -1px 1px black;  transform: scale(1);
+transition: all 250ms ease-in-out;
+word-wrap: break-word;
+width:40px;
+z-index: 9999999999999999;
+}
+.gallery:hover{
+transform: scale(0.9);
+transition: all 250ms ease-in-out;
+filter:drop-shadow(0px 5px 5px rgba(0, 0, 0, 0.79));
+}
+
+
+
+.image-set img {
+display: block;
+}
+
+.image-set a {
+display: inline-block;
+cursor: pointer;
+}
+
+
+.container {
+grid-template-columns: repeat(1, 100%);margin: auto;width:10vw; align-items: center;justify-content: center;justify-items: center;align-content: center;position: relative;background-color: white;
+}
+.box .container{
+position:fixed;
+z-index: 99999 !important;
+
+
+}
+.magnify-modal {
+position: absolute;
+z-index: 999999999999999999999999999999999999999999999 !important;
+width: 90vw;
+box-shadow: 0px 18px 18px rgba(0, 0, 0, 0.452);
+filter: drop-shadow(0px 18px 18px rgba(0, 0, 0, 0.452));
+height: 90vh;
+background-color: #ffffff;
+background-color: rgb(255, 255, 255);
+-webkit-box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.3);
+box-shadow: 0 0 3px 1px rgba(0, 0, 0, 0.3);
+cursor: default;
+}
+
+</style>
+<!--MAIN-->
+<style>
+html{
+width:100%;
+padding:n1;
+height:100%;
+margin:0;
+}
+
+.poster2{
+background-image: url(/images/act/act5/mis2.webp);
+background-repeat: no-repeat;
+background-size: 100% auto;
+background-position:center top;
+
+height:102vh;
+width:102vw;
+position: absolute;
+
+margin-left:-1vw;
+}
+.centered{
+width:100vw; height:100vh;     
+align-content:center; display:grid; grid-template-columns: repeat(2, 40%);
+column-gap: 2vw;
+justify-content: center;
+justify-items: center;
+
+}
+.centered .modal-button{
+grid-template-columns: repeat(2,40%);
+align-content:center;
+width:100%;
+text-align: center;
+}
+.modal-button{
+width:30vw;
+height:6vh;
+color:white;
+display: inline;
+position: relative;
+margin:auto;
+border:n1;
+background-color: transparent;
+
+pointer-events: all;
+
+font-size: 18px;
+transition: all 250ms ease-in-out;
+
+}
+.main_name{
+
+padding-top: 20px;
+}
+.modal-button .main_name{
+width:100%;
+height:100%;
+background-color: rgba(237, 237, 237, 0.466);
+box-shadow: -2px 5px 6px black;
+border-top: 2px solid white;
+
+border-radius: 10px;
+align-content: center;
+margin-top:-4vh !important;
+color:black;
+text-shadow: -1px 1px 1px white;
+
+}
+.modal-button p:hover{
+transform: scale(0.95);
+transition: all 250ms ease-in-out;
+}
+.title_sz{
+box-sizing: border-box;
+width:100%;
+height:100%;
+position: relative;
+pointer-events: n1;
+}
+.button2{
+
+flex-basis: 100%;text-align: center;
+z-index: 99;width:82vw;margin: auto;border:n1;border-radius: 30px;
+margin-top: -10vh;
+color:white;
+padding-top: 10px;
+text-shadow: 0px 3px 3px black;
+pointer-events: n1;
+border:n1;
+background-color: transparent;
+}
+h1{
+text-align: center;
+width:100%;
+line-height: 0%;
+}
+.Wom{
+font-size: 2vw;
+}
+.Mis{
+font-size: 6vw;
+font-weight: 700;
+line-height: 1px;
+}
+.rev{
+line-height: 10px;font-size: 16px;
+font-weight: 700;
+font-stretch: expanded;
+}
+.walk{
+width:100%; text-align: center;line-height: 0px;font-style: italic;font-size: 10px;transform:translateY(-0.5vh)
+}
+.small{
+font-size:14px;
+font-style: italic;
+
+}
+.top_hdr{
+position:absolute; z-index: 999 !important;width:98vw;height:fit-content;background-color: #ffffff;
+margin-top:-1vh;
+margin-left:1vw;
+border-radius:30px; text-align: center;
+padding-top: 2vh;filter:drop-shadow(0px 5px 5px rgba(0, 0, 0, 0.822));
+z-index: 9 !important;
+}
+.drop_hd{
+text-align: center; width:100%;font-size: 28px !important;border-bottom: 2px solid black; color:rgb(74, 17, 17)
+}
+
+</style>
+<style>
+
+
+.header1{
+width:50%;
+float:left;
+text-align: center;
+
+}
+.header2{
+width:48%;
+float:right;
+border:1px solid black;
+box-shadow: -1px 4px 12px black;
+background-color: white;
+}
+.mask{
+width:100%;
+height:300px;
+overflow: hidden;
+background-color: white;
+}
+.main_text{
+width:94vw;
+margin:auto;
+font-size: 18px;
+
+}
+.main_text p{
+width:94vw;
+margin:auto;
+
+
+}
+.headers{
+height:320px;
+width:100%;
+border-bottom: 2px solid black;
+position: relative;
+}
+.poster3{
+position:absolute;
+width:102%;
+margin-left:-1%;
+margin-top:-12vh;
+height:700vh;
+background: linear-gradient(90deg, rgba(222, 222, 222, 0.32) 0%, rgba(255, 250, 241, 0.53) 11%, rgba(255,250,239,1) 32%, rgba(67, 67, 67, 0.345) 50%, rgba(45, 34, 3, 0.24) 50%, rgba(255,255,255,1) 73%, rgba(254, 254, 253, 0.333) 90%, rgba(245, 238, 225, 0.279) 100%);z-index: -1 !important;opacity:0.6
+}
+.poster4{
+position:absolute;
+width:102%;
+margin-top:-1vh;
+margin-left:-1%;
+height:700vh;
+z-index: -2 !important;
+}
+
+</style>
+
+<!--MQ WIDTH-->
+<style>
+@media (min-width: 100px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 100';
+}
+.header1 {
+font-size: 11px !important;
+padding-right: 20px;
+height:0vh !important;
+
+}
+.header1 p{
+font-size: 11px !important;
+padding-right: 20px;
+
+}
+.mask img{
+transform: scale(1.3) translateY(0px) ;
+}
+.header1 h1{
+font-size: 8px !important;
+padding-right: 20px;
+
+}
+.main_text{
+width:100%;
+padding-right:50px;
+}
+.header2{
+height:230px
+}
+
+}
+@media (min-width: 212px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 212';
+}
+.header1 {
+font-size: 9px !important;
+padding-right: 0px;
+height:1vh !important;
+margin-top: 15vh !important;
+width: 100%;
+
+}
+.header1 p{
+font-size: 11px !important;
+padding-right: 0px;
+
+}
+.mask img{
+transform: scale(1.3) translateY(0px) ;
+}
+.header1 h1{
+font-size: 8px !important;
+padding-right: 20px;
+
+}
+.main_text{
+width:100%;
+padding-right:50px;
+}
+.header2{
+position: absolute;
+height:130px;
+margin-left: 50%;
+}
+
+}
+@media (min-width: 312px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 312';
+}
+.header1 p{
+font-size: 13px !important;
+padding-right: 20px;
+
+}
+.mask img{
+transform: scale(1) translateY(0px) ;
+height:200px
+}
+.mask{
+height:170px
+}
+.header1 h1{
+font-size: large !important;
+padding-right: 20px;
+
+}
+.main_text{
+width:100%;
+
+padding-right:50px;
+}
+.header2{
+height:180px !important;
+}
+.headers{
+height:320px !important;
+}
+
+}
+@media (min-width: 412px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 412';
+}
+.header1{
+position: relative;
+margin-left:4vw !important;
+margin-top:-5vh !important;
+width:40vw;
+
+
+}
+.header1 p{
+position: relative;
+
+}
+
+.header1 h1{
+font-size: 26px !important;
+
+}
+.header2{
+height:210px !important;
+position: relative;
+}
+.mask img{
+transform: scale(1.) translateY(50px) ;
+}
+.main_text{
+width:100%;
+padding-right:50px;
+}
+.headers{
+height:50px !important;
+border:none ;
+}
+
+}
+@media (min-width: 512px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 512';
+}
+.header1{
+position: relative;
+margin-left:-20vw !important;
+margin-top:-1vh !important;
+
+
+}
+.header1 p{
+position: relative;
+
+}
+
+.header1 h1{
+font-size: 36px !important;
+
+}
+.header2{
+height:210px !important;
+position: relative;
+}
+.mask img{
+transform: scale(1.) translateY(50px) ;
+}
+.main_text{
+width:100%;
+padding-right:50px;
+}
+.headers{
+height:50px !important;
+border:none ;
+}
+
+}
+@media (min-width: 1450px) {
+.rex{
+background-color: rgba(230, 12, 81, 0.559);
+}
+.rex::after{
+content:'W 1450';
+}
+}
+</style>
+
+<!--MQ HEIGHT-->
+<style>
+@media (min-height: 100px){
+.rex4{
+background-color: rgb(252, 3, 3);
+transform: translateY(-30vh) !important;
+}
+.rex4::after{
+content:'H 100';
+transform: translateY(-30vh) !important;
+}
+
+.magnify-modal{
+transform: scaleY(0.8) translateY(-0px) translateX(-0.5vw)!important;
+}
+.header1{
+transform: scale(0.5) translateY(-35vh);
+}
+.gallery{
+transform: scale(0.5) translateX(-5vw);
+}
+}
+@media (min-height: 200px){
+.rex4{
+background-color: rgb(252, 3, 3);
+transform: translateY(-30vh) !important;
+}
+.rex4::after{
+content:'H 200';
+transform: translateY(-30vh) !important;
+}
+
+.magnify-modal{
+transform: scaleY(0.8) translateY(-0px) translateX(-0.5vw)!important;
+}
+.header1{
+transform: scale(0.8) translateY(-20vh);
+}
+.gallery{
+transform: scale(0.5) translateX(-8vw);
+}
+}
+
+@media (min-height: 300px){
+.rex4{
+background-color: rgb(252, 3, 3);
+transform: translateY(-18vh) !important;
+}
+.rex4::after{
+content:'H 300';
+}
+
+
+.magnify-modal{
+transform: scale(0.8) translateY(-15vh) translateX(0vw)!important;
+}
+.header1{
+transform: scale(0.9) translateY(-4vh);
+}
+.gallery{
+transform: scale(0.7) translateX(-5vw) translateY(-1vhvh);
+}
+}
+
+@media (min-height: 400px){
+.rex4{
+background-color: rgb(252, 3, 3);
+transform: translateY(-25vh) !important;
+}
+.rex4::after{
+content:'H 400';
+}
+
+.magnify-modal{
+transform: scale(0.83) translateY(-13vh) translateX(0vw)!important;
+}
+.header1{
+transform: scale(0.9);
+}
+.gallery{
+transform: scale(0.7) translateX(-2vw) translateY(1vh);
+}
+}
+@media (min-height: 500px){
+.rex4{
+background-color: rgb(252, 3, 3);
+transform: translateY(-30vh) !important;
+}
+.rex4::after{
+content:'H 500';
+}
+
+
+.magnify-modal{
+transform: scale(0.83) translateY(-1vh) translateX(0vw)!important;
+}
+.header1{
+transform: scale(1.2) translateY(0vh);
+}
+}
+@media (min-height: 600px){
+.rex4{
+background-color: rgb(252, 3, 3);
+transform: translateY(-30vh) !important;
+}
+.rex4::after{
+content:'H 600';
+}
+
+.magnify-modal{
+transform: scale(0.88) translateY(-1vh) translateX(0vw)!important;
+}
+
+}
+@media (min-height: 700px){
+.rex4{
+background-color: rgb(252, 3, 3);
+transform: translateY(-1vh) !important;
+}
+.rex4::after{
+content:'H 700';
+}
+.rex{
+transform: translateY(10vh) !important;   
+}
+
+.magnify-modal{
+transform: scaleY(0.9) translateY(-1vh) translateX(2vw)!important;
+}
+.header1{
+transform: scale(1.5) translateY(4vh);
+}
+}
+@media (min-height: 800px){
+.rex4{
+background-color: rgb(252, 3, 3);
+transform: translateY(10vh) !important;
+}
+.rex4::after{
+content:'H 800';
+}
+
+.magnify-modal{
+transform: scaleY(0.9) translateY(-1vh) translateX(0vw)!important;
+}
+
+}
+</style> 
+
+<style>
+.top_2col_grid{
+    display:grid; grid-template-columns: repeat(2,30% 70%);padding:10px;column-gap: 1vw;
+}
+.btn_popup{
+    position:relative;width:20vw;align-items: center;align-content:flex-start;vertical-align: middle;height:inherit
+}
+.image-set{
+    position:relative;width:20vw;margin: auto;height: 100%;align-items: center;align-content:flex-start;vertical-align: middle;
+}
+.gallery{
+    width:25vw;align-items: center;align-content:flex-start;vertical-align: middle;height:inherit;font-size: 22px;padding:5px;
+}
+.pru_mask::-webkit-scrollbar{
+background-color: transparent;
+display:none;
+--scrollbarBG: rgba(16, 18, 19, 0.472);
+--thumbBG: #90a4ae00;
+height:0.001px;
+pointer-events: none !important;
+opacity:0;
+background-color: #00000000;
+}
+.pru_mask::-webkit-scrollbar-track-piece{
+width: 0.01px;
+pointer-events: none !important;
+background-color: transparent;
+display:none;
+height:0.001px;
+--scrollbarBG: #cfd8dc00;
+--thumbBG: #90a4ae00;opacity:0;
+background-color: #00000000
+}
+.pru_mask::-webkit-scrollbar-track{
+width: 0.01px;
+pointer-events: none !important;
+background-color: transparent;
+display:none;
+height:0.001px;
+--scrollbarBG: #cfd8dc00;
+--thumbBG: #90a4ae00;
+opacity:0;
+background-color:#00000000;
+}
+.pru_mask{
+    position:relative;float:right;
+    width:35vw; height:30vh;
+    overflow-x: hidden;padding:10px; overflow-y: visible;   filter:drop-shadow(1px 5px 5px black); margin:10px
+}
+.pru{
+    background-image:url(/images/act/m.prui_kingbrown87_ALA.webp); background-size:contain;background-repeat: no-repeat;background-position: 50% 25%;margin-top:10px;position:relative;float:right;font-size: 10px;text-align: center;width:35vw; height:44vh;
+background-color: transparent;
+}
+.pru_text{
+    background-color: white;padding:5px; border-radius:20px; font-size: 14px; box-shadow: 1px 2px 2px black;
+}
+</style>
+</head>
+
+
+<body style="padding:1vw;width:96vw" >
+    <!--<rex> 
+<div class="rex_box" style="position: absolute;display: inline;box-sizing: border-box;">
+
+<div class="rex" style=" margin-left:10vw !important;color:white; width:20vw;position:absolute;z-index: 99999999;"></div>
+
+<div class="rex4" style="position:absolute;z-index: 99999999; margin-left:10vw !important;color:aqua"></div>
+
+</div> 
+--> 
+
+<div class="poster3" style="z-index: -1 !important;"></div>
+<div class="poster4" style="z-index: -2 !important;"></div>
+
+<div class="top_2col_grid" >
+<div class="btn_popup">
+<div  class="image-set">
+<a class="gallery anim3" data-magnify="gallery" data-src="" data-caption="pg_391" data-group="a" href="/images/act/Mis_pru_levitt_pg_1.webp">View Original pages                </a>
+<a class="gallery anim4" data-magnify="gallery" data-src="" data-caption="pg_392" data-group="a" href="/images/act/Mis_pru_levitt_pg_2.webp" style="display:none">
+</a>
+<a class="gallery anim5" data-magnify="gallery" data-src="" data-caption="pg_393" data-group="a" href="/images/act/Mis_pru_levitt_pg_3.JPG" style="display:none">
+</a>
+</div>
+</div>
+<p class="intro" style="position:relative; text-align: justify">
+This is a digitization of Vera Levitt-Gregg's research: 'A new species of Missulena (Ctenizidae - Araneae).'  First appearing in 'Australian Zoologist' vol.13, 1966, pages 391-393.  External link <a href="https://www.biodiversitylibrary.org/item/119448#page/7/mode/1up" target="_new">here</a></p><br></div>
+</div>
+
+
+
+
+
+<div class="main_text"style="z-index: 99 !important;padding-right:2vw; padding-left:2vw;width:92vw;margin:auto; font-size:1.5em">
+<br>
+
+
+
+
+<h3 style="width:100%; text-align: center;">
+    <p style="text-align: center; width:100%;">MISSULENA PRUINOSA, sp. nov. </p></h3>
+
+<p  style="font-size: 12px !important; line-height: 12px !important;">All measurements are in millimeters<br>
+⌀ = diameter<br>
+This paper describes a new species of spider of the genus Missulena Walckenaer, 1805 (Ctenizidae - Araneae).  When right or left hand is mentioned it should be borne in mind that the spider was examined facing away from the Observer, and the position calculated when looking down on the dorsal surface.  </p>
+
+<br>
+    <div class="pru_mask">
+    <div class="pru" > <a class="pru_text" href="https://bie.ala.org.au/species/https://biodiversity.org.au/afd/taxa/922f57f2-6348-4bdc-b324-35d04813f8bd" target="_new">kingbrown87 _ALA</a>
+</div></div>
+
+<p style="margin-top:-4vh;">
+    <br>
+DESCRIPTION <br>Holotype: Male. </p>
+
+<br>
+<p>
+Cephalothorax broadly ovate, black, shining, devoid of hairs, finely granular, rear margin slightly incised; 6.3 wide x 5.5 long. Thoracic fovea strongly procurved, deep, with a shallow groove running from the fovea to the posterior margin. Radial grooves wanting. 
+</p>
+
+<br>
+<p>
+Pars-cephalica high, rising steeply from pars-thoracica. Ocular area 4 wide x 1 long. AME on raised tubercle, each eye 0.4⌀, half their ⌀ apart. ALE elliptical, raised, their longest ⌀ 0.5, separated from AME by 1.5. PLE slightly raised, elliptical, longest ⌀ 0.3.  PME rounded, but truncated posteriorly, greatest ⌀ 0.2, separated from each other by 2.1 (Fig. 2). Anterior row of eyes slightly recurved, posterior row strongly recurved. Anterior margin of PME almost level with posterior margin of AME. 
+</p>
+
+<br>
+<p>
+Chelicerae black, granulated, shining, devoid of hairs on dorsal surface except on apex, robust, curving downwards, with 3 small teeth followed by 5 large and 3 small on inner margin of furrow on ventral surface, and 9 very small teeth followed by 2 large on outer margin, counted from the base towards the apex (Fig. 1). Rastellum consisting of 10 large spines, concolorous with chelicerae. Fang curved and shining, 2.5 long. 
+
+<img src="/images/act/mis_pru_2.webp" style="width:40%;   box-shadow: -1px 4px 12px black;float:right;margin-left:20px; margin-bottom:20px;margin-top:20px;">
+</p>
+
+<br>
+<p>
+Labium much longer than broad, 1 wide x 1.8 long, oval, dark brown, devoid of spines but sparsely covered with brown hairs. 
+</p>
+
+<br>
+<p>
+Maxillae almost square, with large lobe at anterior angle, dark brown, with scopula of reddish hairs on anterior margin. 
+</p>
+
+<br>
+<p>
+Sternum 3.5 long x 3.6 wide, dark brown. Posterior sigillae deep, but ill-defined; remaining pairs of sigillae indistinct. 
+</p>
+
+<br>
+<p>
+Legs, 4-1-2-3, dark brown, with a scopula of light brown hairs on ventral surface of both metatarsi and tarsi of legs 3 and 4; 3 claws on each tarsus, 1 or 2 pectinations on superior claws, the number varying even on the same leg on the opposite side; inferior claw with 1 pectination (Fig.3). 
+</p>
+
+<br>
+<p>
+Spines. A distinct pad of spines resembling an accessory rastellum on anterior side of patella 1, a smaller pad of spines on patella 2. Whole of dorsal surface of patella 3 covered with spines; only 1-2 spines on patella 4. All tibiae, metatarsi and tarsi with long spines. No spines on femurs. Palpi dark brown, the tibiae having long hairs but no spines. Genital bulb light brown, with style rounded, tapering and darker towards apex (Fig.4). 
+</p>
+
+<br>
+<p>
+Abdomen, 7 long, obovate, overhanging base of cephalothorax, whitish on the dorsal surface, sparsely covered with extremely short, dark brown spine-like hairs on the anterior side, becoming longer towards posterior. Ventral surface grey with whitish mottling, covered with long brown hairs; sides concolorous with ventral surface. 
+</p>
+
+<br>
+<p>
+Spinnerets, superior spinnerets short, 1st segment longest, last shortest and conical. Inferior spinnerets narrow, cylindrical. 
+</p>
+
+<br>
+<div class="after" style="width:100%; height:fit-content; box-sizing: border-box;border:2px solid black; padding:10px;font-size: 12px;">
+<i>
+<p style="width:100%">
+MATERIAL EXAMINED—Three specimens of this spider have been seen by me, but only 1 is available for description. It was captured at Angurugu Mission, Groote Eylandt in the Gulf of Carpentaria on the 23rd November, 1965, by Miss D. C. Levitt. The Holotype is lodged in the Australian Museum, Sydney, registered no. K. 68,593.  
+</p>
+
+<br>
+<p style="width:100%">
+DISCUSSION—The specimen described above differs from all described species of Missulena in colouring and in the pectinations on the tarsal claws, and from all except Missulena bradleyi Rainbow in the hairs on the abdomen. It differs from all except Missulena occatoria Walckenaer and M. bradleyi in the spining of the legs. Although it is closest to the latter spider, it is distinguished by the dentition of the chelicerae, and the spines forming the rastellum of M. pruinosa are shorter than those of M. bradleyi.  <br><br>
+ACKNOWLEDGEMENT—I wish to thank my husband, M. H. Gregg, for the drawings accompanying this paper. 
+<br><br>
+</p></i>
+</div>
+
+
+</div>  
+
+
+
+
+<br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+
+
+
+<!--FOR zoomable side popups-->
+<script src="/js/jquery.min.js"></script>
+<script>
+window.jQuery || document.write('<script src="js/vendor/jquery-1.12.4.min.js"><\/script>')
+</script>
+<script src="/js/vue.min.js"></script>
+<script src="/js/jquery.magnify.js"></script>
+</body>
+
+</html>
